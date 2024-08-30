@@ -1,0 +1,152 @@
+<?php
+
+namespace App\Http\Controllers\admin;
+
+use Validator;
+use App\Http\Controllers\Controller;
+use App\Models\Smmproviders;
+use Illuminate\Http\Request;
+
+class SmmproviderController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $this->authorize('view-any',Smmproviders::class);
+        $providers = Smmproviders::latest()->get();
+        return view('admin.apiproviders.smmproviders.index',compact('providers'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        $this->authorize('create',Smmproviders::class);
+        return view('admin.apiproviders.smmproviders.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+
+            'name'=>'required',
+            'url'=>'required',
+            'token'=>'required',
+
+        ]);
+        if ($validator->fails()) {
+
+            $msg = '';
+
+            $msg = $validator->errors();
+
+            $ret['msg'] = 'warning';
+
+            $ret['message'] = $msg;
+            
+            return response()->json($ret);
+
+        }else{
+        
+            $smmprovider = Smmproviders::create([
+                'name'=>$request->name,
+                'url'=>rtrim($request->url,"/"),
+                'token'=>$request->token,
+                'automatic_every'=>$request->automatic_every,
+                'automatic_price_update'=>$request->automatic_every == 'none' ? 'no' : $request->automatic_price_update
+            ]);
+            if ($smmprovider) {
+               
+                return response()->json(['msg' => 'success', 'message' => 'good']);
+            }
+
+            return response()->json(['msg' => 'warning', 'message' => 'Data Gagal']);
+        }
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        $smmprovider = Smmproviders::find($id);
+        $this->authorize('update',$smmprovider);
+        
+        if ($smmprovider) {
+            return view('admin.apiproviders.smmproviders.edit',compact('smmprovider'));
+        }
+        return redirect()->route('admin.smmproviders.index');
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        $smmprovider = Smmproviders::find($id);
+        $this->authorize('update',$smmprovider);
+
+        $validator = Validator::make($request->all(), [
+
+            'url'=>'required',
+            'token'=>'required',
+
+        ]);
+        if ($validator->fails()) {
+
+            $msg = '';
+
+            $msg = $validator->errors();
+
+            $ret['msg'] = 'warning';
+
+            $ret['message'] = $msg;
+            
+            return response()->json($ret);
+
+        }else{
+        
+             $update = $smmprovider->update([
+                'url'=>rtrim($request->url,"/"),
+                'token'=>$request->token,
+                'automatic_every'=>$request->automatic_every,
+                'automatic_price_update'=>$request->automatic_every == 'none' ? 'no' : $request->automatic_price_update
+            ]);
+            if ($update) {
+               
+                return response()->json(['msg' => 'success', 'message' => 'good']);
+            }
+
+            return response()->json(['msg' => 'warning', 'message' => 'Data Gagal']);
+        }
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        $smmprovider = Smmproviders::find($id);
+        $this->authorize('delete',$smmprovider);
+        if ($smmprovider) {
+            $smmprovider->delete();
+
+            return redirect('/admin/smmproviders')->with('success','تم حدف مزود الخدمة');
+        }
+        return redirect()->route('admin.companies.index');
+    }
+}

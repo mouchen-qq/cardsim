@@ -1,0 +1,220 @@
+<?php
+
+namespace App\Http\Controllers\user;
+
+use Validator;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+
+class SettingController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //$orders = Orders::where('user_id',Auth::id())->latest()->get();
+        return view('user.setting');
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+          $validator = Validator::make($request->all(), [
+
+            'phone' => 'nullable',
+        ]);
+        if ($validator->errors()->has(['phone'])) {
+
+            $msg = '';
+
+            $msg = $validator->errors()->first();
+
+            $ret['msg'] = 'warning';
+
+            $ret['message'] = $msg;
+            
+            return response()->json($ret);
+
+        }else{
+        
+            if ($request->email_auth != 'on') {
+                $request->merge(['email_auth' => 'off']);
+            }
+         
+            $user = auth()->user()->update([
+                'phone' => $request->phone,
+                'email_auth' => $request->email_auth,
+            ]);
+            
+            if ($user) {
+                return response()->json(['msg' => 'success', 'message' => 'تم تحديت البيانات بنجاح']);
+            }
+            return response()->json(['msg' => 'warning', 'message' => 'خدت خطأ ما']);
+            
+        }  
+        
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+    public function change_password(Request $request)
+    {
+    
+
+
+        
+
+        $validator = Validator::make($request->all(), [
+
+            'old_password' => 'required',
+            'new_password' => 'required|confirmed',
+        ]);
+        if ($validator->errors()->hasAny(['old_password', 'new_password'])) {
+
+            $msg = '';
+
+            $msg = $validator->errors()->first();
+
+            $ret['msg'] = 'warning';
+
+            $ret['message'] = $msg;
+            
+            return response()->json($ret);
+
+        }else{
+
+            if(!Hash::check($request->old_password, auth()->user()->password)){
+                return response()->json(['msg' => 'warning', 'message' => 'كلمة السر القديمة غير صحيحة']);
+            }
+    
+            $user = Auth::user();
+            DB::table('sessions')->where('user_id',$user->id)->delete();
+            $user = auth()->user()->update([
+                'password' => Hash::make($request->new_password),    
+                'remember_token' => null
+            ]);
+            
+            if ($user) {
+                return response()->json(['msg' => 'success', 'message' => 'تم تعديل كلمة السر بنجاح']);
+            }
+            return response()->json(['msg' => 'warning', 'message' => 'Data Gagal']);
+            
+        }  
+    }
+    public function profile_image(Request $request){
+        $validator = Validator::make($request->all(), [
+
+            'image'=> 'required|image|mimes:png,jpg,jpeg|max:1024',
+
+        ]);
+        if ($validator->fails()) {
+
+            $msg = '';
+
+            $msg = $validator->errors();
+
+            $ret['msg'] = 'warning';
+
+            $ret['message'] = $msg;
+            
+            return response()->json($ret);
+
+        }else{
+            $user = Auth::user();
+            //process upload from filepond
+            $file = $request->file('image');
+            $filename = hexdec(uniqid()) . '.' . $file->extension();
+            Session::put('filename', $filename); //save session filename
+            Storage::disk('public_profiles')->put($filename, file_get_contents($file));
+    
+            $user->update([
+                'image' => $filename
+            ]);
+            
+            return 'success';
+        }
+        
+    }
+    public function destroy_profile_image(Request $request){
+        $user = Auth::user();
+     
+        $path = public_path() . '/profiles/' . $user->image;
+
+     
+        if (File::exists($path)) {
+            File::delete($path);
+
+            $user->update([
+                'image' => ''
+            ]);
+
+            return 'success';
+        }else {
+            return 'not found';
+        }
+    }
+    public function destmage(Request $request){
+        $user = Auth::user();
+     
+        $path = public_path() . '/profiles/' . $user->image;
+
+     
+        if (File::exists($path)) {
+            File::delete($path);
+
+           
+        }
+        $user->update([
+            'image' => ''
+        ]);
+
+        return 'success';
+    }
+}

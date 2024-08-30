@@ -1,0 +1,132 @@
+<?php
+namespace App\Console\Commands;
+
+use App\Models\Orders;
+use App\Models\Smmproviders;
+use App\Models\A2zproviders;
+use Illuminate\Console\Command;
+use App\apis\smsnumbers\smsnumbers;
+use Illuminate\Support\Facades\Log;
+use App\apis\apiproviders\apiproviders;
+use App\apis\a2zproviders\ApiA2zProviders;
+
+class CheckOrdersStatus extends Command
+{
+    /**
+     * The name and signature of the console command.
+     *
+     * @var string
+     */
+    protected $signature = 'check status';
+
+    /**
+     * The console command description.
+     *
+     * @var string
+     */
+    protected $description = 'Command description';
+
+    /**
+     * Execute the console command.
+     */
+    public function handle()
+    {
+        $oredrs = Orders::whereHas('product.company', function($query){
+            $query->where('type','=','apis')
+                    ->orWhere('type','=','numbers');
+        })
+        ->where('api_orderid','!=','')
+        ->where('status', '=', 'pending')
+        ->get();
+        if (count($oredrs) > 0) {
+            $a2zproviders_array = a2zproviders_names();
+           foreach( $oredrs as $order ){
+               
+                $status = 'pending';
+                $smmproviders = Smmproviders::where('name',$order->product->selected_api)->first();
+                if ($order->product->selected_api == 'xpcard') {//XPCARD API 
+                    $status = get_xpcard_status($order->api_orderid);
+                  
+                }elseif ($order->product->selected_api == 'roodcard') {
+                    $status = get_roodcard_status($order->api_orderid);
+                }elseif ($order->product->selected_api == 'mzg') {
+                  $status = get_mzg_status($order->api_orderid);
+                }elseif ($order->product->selected_api == 'foxegame') {
+                  $status = get_foxegame_status($order->api_orderid);
+                }elseif ($order->product->selected_api == 'smsactivate') {
+                    $getstatus = smsnumbers::get_status(get_setting('sms_act_url'),get_setting('sms_act_token'),$order->api_orderid);
+                    
+                    if ($getstatus == 'STATUS_CANCEL') {
+                        $status = 'reject';
+                    }elseif(str_contains($getstatus, ':')){//STATUS_OK:12957
+                        $array = explode(":", $getstatus);
+                        if ($array[0] == "STATUS_OK") {
+                            $smscode = $array[1];
+                            $status = 'completed';
+                            
+                            $order->update([
+                                'number_smscode' => $smscode
+                            ]);
+                        }
+                    }
+                }elseif ($order->product->selected_api == 'smshub') {
+                    $getstatus = smsnumbers::get_status(get_setting('sms_hub_url'),get_setting('sms_hub_token'),$order->api_orderid);
+                    if ($getstatus == 'STATUS_CANCEL') {
+                        $status = 'reject';
+                    }elseif(str_contains($getstatus, ':')){//STATUS_OK:12957
+                        $array = explode(":", $getstatus);
+                        if ($array[0] == "STATUS_OK") {
+                            $smscode = $array[1];
+                            $status = 'completed';
+
+                            $order->update([
+                                'number_smscode' => $smscode
+                            ]);
+                        }
+                    }
+                }elseif (!empty($a2zproviders_array) && in_array($order->product->selected_api,$a2zproviders_array)) {
+        
+                    $a2zproviders = A2zproviders::where('name',$order->product->selected_api)->first();
+                    $api = new ApiA2zProviders($a2zproviders->url,$a2zproviders->token);
+                   
+                    $result = $api->check_status($order->api_orderid);
+                    if ($result->status == 'OK') {
+                        $result = $result->data;
+                        $result_status = $result[0]->status;
+
+                         if ($result_status == 'wait') {
+                            $status ='pending';
+                        }elseif($result_status == 'accept'){
+                            $status ='completed';  
+                        }elseif($result_status == 'reject'){
+                            $status ='reject';  
+                        }else{
+                            $status ='processing';  
+                        }
+                    }
+                }elseif ($smmproviders->name != null) {
+        
+                    $api = new apiproviders($smmproviders->url,$smmproviders->token);
+                   
+                    $result = $api->status($order->api_orderid);//"order": 5000000374
+                
+                    if (!empty($result->status)) {
+                        if ($result->status == 'Canceled') {
+                            $status = 'reject';
+                        }elseif($result->status == 'Completed' || $result->status == 'Partial'){
+                            $status = 'completed';
+                        }
+                    }
+                }
+
+                if ($status == 'reject') {
+
+                    order_reject($order);
+
+                }elseif ($status == 'completed') {
+                    order_confirm($order);
+                } 
+           }
+        }
+    }
+}
