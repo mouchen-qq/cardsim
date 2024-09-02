@@ -27,6 +27,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('2fa', 'TwoFAController@index')->name('2fa.index');
     Route::post('2fa', 'TwoFAController@store')->name('2fa.post');
     Route::get('2fa/reset', 'TwoFAController@resend')->name('2fa.resend');
+    Route::get('google-authenticator', 'TwoFAController@googleTwo')->name('google.2fa');
+    Route::post('google-authenticator-check', 'TwoFAController@google2fastore')->name('google.check');
 });    
 //Google login
 Route::post('login/onetap', 'SocialiteLoginController@one_tap_google')->name('logins.post');
@@ -49,6 +51,7 @@ Route::prefix('admin')->middleware(['isAdmin','last.seen','status'])->name('admi
     Route::resource('/distributor', 'admin\DistController');
     //admins
     
+    Route::post('items-sorts', 'admin\AdminController@sort_items')->name('sort_items');
     Route::post('/change-status', 'admin\AdminController@change_data_status')->name('change_data_status');
     Route::resource('/admins', 'admin\AdminController');
     //companies
@@ -127,7 +130,7 @@ Route::prefix('admin')->middleware(['isAdmin','last.seen','status'])->name('admi
 
 //------ users -------------
 
-Route::prefix('panel')->middleware(['isUser','2fa','verified','last.seen','status'])->name('user.')->group(function () {
+Route::prefix('panel')->middleware(['isUser','2fa','verified','last.seen','status','G2fa'])->name('user.')->group(function () {
     Route::get('/', 'user\DashboardController@index')->name('home');
     Route::post('/read-alert', 'user\DashboardController@read_alert')->name('read_alert');
     Route::post('/mark-as-read', 'user\DashboardController@make_all_read')->name('make_all_read');
@@ -148,6 +151,7 @@ Route::prefix('panel')->middleware(['isUser','2fa','verified','last.seen','statu
     Route::post('/invoices-search', 'user\invoicesController@invoices_search')->name('invoices_search');
     Route::resource('/invoices', 'user\invoicesController');
     Route::get('/transactions', 'user\invoicesController@transactions')->name('transactions');
+    Route::post('/verify-google-two', 'user\SettingController@verify_google_two')->name('verify_google_two');
     Route::post('/change-password', 'user\SettingController@change_password')->name('change_password');
     Route::post('/profile-image', 'user\SettingController@profile_image')->name('profile_image');
     Route::delete('/destory-profile-image', 'user\SettingController@destroy_profile_image')->name('destroy_profile_image');

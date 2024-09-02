@@ -20,7 +20,7 @@ class CategoryController extends Controller
     public function index()
     {
         $this->authorize('view-any',Categories::class);
-        $categories = Categories::latest()->get();
+        $categories = Categories::orderBy('sortby')->get();
         return view('admin.categories.index',compact('categories'));
     }
 

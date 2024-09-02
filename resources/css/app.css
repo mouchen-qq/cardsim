@@ -53,14 +53,10 @@ th, td {
 }
 button.plus,
 button.minus{
-    background: #6366f1;
     transition: .2s;
     /* color: white; */
 }
-button.plus:hover,
-button.minus:hover{
-    background: #8486fd;
-}
+
 button.plus svg,
 button.minus svg{
     color: white;
@@ -305,7 +301,7 @@ div#data_table_paginate {
     top: 0;
     width: 100%;
     font-size: 14px;
-    background: #957affeb;
+    background: #393939eb;
     padding: 2px;
     text-align: center;
     color: white;
@@ -455,8 +451,9 @@ ul.pagination li.page-item a.page-link {
 .custom_checkbox label:active:after {
     width: 60ox;
 }
-.home-menu li a.active{
- background: #4e50af;   
+.home-menu li a.active,
+.home-menu li a:hover{
+ background: #ffffff57;   
 }
 .mobile-overlows{
     display: none;

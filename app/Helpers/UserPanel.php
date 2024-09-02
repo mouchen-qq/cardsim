@@ -98,13 +98,13 @@ class UserPanel
                                 <div class="md:ml-5">
                                     <label for="quantity" class="dark:text-gray-200 block mb-2 text-sm text-right font-medium text-rose-500"><span class="">أقل كمية '. $data->minimum .'</span> - <span>أقصى كمية '. $data->maximum .'</span></label>
                                     <span class="flex" title="يمكنك أيضا كتابة الكمية">
-                                        <button class="minus px-2" type="button" >
+                                        <button class="bg-indigo-500 hover:opacity-80 minus px-2" type="button" >
                                             <svg class="w-6 text-gray-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M18 12H6"></path>
                                             </svg>
                                         </button>
                                         <input style="direction: ltr;" id="quantity_dashboard" name="quantity" type="number" class="checkout_quantity md:w-28 w-full outline-none bg-indigo-500 text-center text-white text-md block p-2.5 " name="quantity" value="'.$data->minimum.'" min="'. $data->minimum .'" max="'. $data->maximum .'" step="1" placeholder="" inputmode="numeric" autocomplete="off">
-                                        <button class="plus px-2" type="button">
+                                        <button class="bg-indigo-500 hover:opacity-80 plus px-2" type="button">
                                             <svg class="w-6 text-gray-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6"></path>
                                             </svg>
@@ -113,7 +113,7 @@ class UserPanel
                                 </div>
                                 <div class="">
                                     <label for="total" class="dark:text-gray-200 block mb-2 text-sm text-right font-medium text-gray-900 ">المجموع</label>
-                                    <input type="text" id="total" disabled class="total_price_checkout outline-none bg-indigo-500    text-white text-md focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 " value="'.rtrim(rtrim(sprintf('%.8F', $temptotal), '0'), ".").'" >
+                                    <input type="text" id="total" disabled class="total_price_checkout outline-none bg-indigo-500 text-white text-md block w-full p-2.5 " value="'.rtrim(rtrim(sprintf('%.8F', $temptotal), '0'), ".").'" >
                                 </div>
                             </div>
                         </div>';
@@ -123,7 +123,7 @@ class UserPanel
                                 <label for="total_price" class="dark:text-gray-200 block mb-2 text-sm text-right font-medium text-gray-900 ">'.$data->custom_field.' <span class="text-rose-500">(إجباري)</span></label>
                                 <div class="relative">
                                     '. ($data->check_player_enable == 'on' ? '<a href="javascript:void(0)" data-value="'.$data->id.'" class="search_for_player bg-indigo-500 absolute border-[6px] border-white dark:border-gray-800"> <div class="search_player_icon"></div> </a>' : '') .'
-                                    <input type="text" name="custom_field" id="total_price" class="dark:text-gray-200 dark:bg-indigo-500 dark:border-gray-600 outline-none bg-indigo-500 border border-gray-300 text-white text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 " placeholder="'.$data->custom_field.'" required>
+                                    <input type="text" name="custom_field" id="total_price" class="dark:text-gray-200 dark:bg-indigo-500 dark:border-gray-600 outline-none bg-indigo-500 border border-gray-300 text-white text-sm block w-full p-2.5 " placeholder="'.$data->custom_field.'" required>
                                 </div>
                             </div>';
                         }
@@ -131,11 +131,11 @@ class UserPanel
                             $return .= '<div class="custom_fileds mt-4">
                                 <label for="field_result" class="block mb-2 text-sm text-right font-medium text-rose-500 "> '. ($data->check_player_required == 'yes' ? 'يرجى التحقق من ' . $data->custom_field . ' قبل إرسال الطلب' : '') .'</label>
                                 <div class="relative">
-                                    <input type="text" readonly name="field_name" id="field_result" class="dark:text-gray-200 dark:bg-indigo-500 dark:border-gray-600 outline-none bg-indigo-500 border border-gray-300 text-white text-sm focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 " >
+                                    <input type="text" readonly name="field_name" id="field_result" class="dark:text-gray-200 dark:bg-indigo-500 dark:border-gray-600 outline-none bg-indigo-500 border border-gray-300 text-white text-sm block w-full p-2.5 " >
                                 </div>
                             </div>';
                         }
-                        $return .= '<button type="submit" id="saveBtn" class="px-5 py-2.5 my-7 w-full text-white bg-indigo-500 hover:bg-indigo-600 duration-300 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm text-center "> 
+                        $return .= '<button type="submit" id="saveBtn" class="px-5 py-2.5 my-7 w-full text-white bg-indigo-500 hover:opacity-80 duration-300 font-medium rounded-lg text-sm text-center "> 
                             <svg class="inline w-5 h-5 ml-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"></path>
                             </svg> 
@@ -202,7 +202,7 @@ class UserPanel
                                 <tr>
                                     <td class="w-24 md:text-sm text-xs pb-2">تفاصيل الطلب :</td>
                                     <td class="md:text-sm text-xs pb-2">
-                                    <a href="javascript:void(0)" data-id="'.$item->id.'" class="show_details inline-block p-2 focus:ring-2 focus:ring-indigo-300 hover:bg-indigo-400 duration-200 bg-indigo-500 rounded-lg">
+                                    <a href="javascript:void(0)" data-id="'.$item->id.'" class="show_details inline-block p-2 hover:opacity-80 bg-indigo-500 rounded-lg">
                                             <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"></path>
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
@@ -226,7 +226,7 @@ class UserPanel
       
         $return = '';
         $return .= '<div class="flex justify-between">
-        <h3 class="flex text-indigo-600 text-lg font-semibold mb-3 ">
+        <h3 class="flex text-indigo-500 text-lg font-semibold mb-3 ">
             <svg class="w-5 ml-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"></path>
               </svg>

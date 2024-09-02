@@ -52,8 +52,8 @@
                 <div class="swiper-button-prev"></div>
             </div>
     <div class="tabs-btn flex justify-center mt-10 gap-5">
-        <a href="{{route('user.dist.profits.index')}}" class="{{ (request()->is('*/profits')) ? 'bg-indigo-500 border border-indigo-500 text-white' : 'text-indigo-500' }} duration-300  outline-none hover:bg-indigo-400 hover:text-white font-medium rounded-lg text-sm px-6 py-1.5">الأرباح</a>
-        <a href="{{route('user.dist.operations')}}" class="{{ (request()->is('*/operations')) ? 'bg-indigo-500 border border-indigo-500 text-white' : 'text-indigo-500'}} duration-300 outline-none hover:bg-indigo-400 hover:text-white font-medium rounded-lg text-sm px-6 py-1.5">العمليات</a>
+        <a href="{{route('user.dist.profits.index')}}" class="{{ (request()->is('*/profits')) ? 'bg-indigo-500 border  text-white' : 'text-indigo-500' }} duration-300  outline-none hover:opacity-80 hover:text-white font-medium rounded-lg text-sm px-6 py-1.5">الأرباح</a>
+        <a href="{{route('user.dist.operations')}}" class="{{ (request()->is('*/operations')) ? 'bg-indigo-500 border  text-white' : 'text-indigo-500'}} duration-300 outline-none hover:opacity-80 hover:text-white font-medium rounded-lg text-sm px-6 py-1.5">العمليات</a>
     </div>
     <div class="bg-white dark:bg-gray-800 p-3 rounded-2xl shadow-xl mt-5">
         <div class="md:flex items-center justify-between">

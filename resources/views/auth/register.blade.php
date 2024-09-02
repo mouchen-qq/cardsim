@@ -4,7 +4,7 @@
 <section>
     <div class="">
         <div class="grid md:grid-cols-2 gap-10 h-screen ">
-            <div class="bg-indigo-600 rounded-3xl m-5 md:block hidden"></div>
+            <div class="bg-indigo-500 rounded-3xl m-5 md:block hidden"></div>
             <div class="m-5 lg:p-20 md:p-18 flex items-center justify-center">
                 <div class="w-full">
                     <div class="flex justify-center mb-3">
@@ -49,12 +49,12 @@
                                 {{ get_captcha() }}
                             </button>
                             <div class="relative w-full">
-                                <input  type="search" id="search-dropdown" name="simple_captcha" class="@error('simple_captcha') !border-red-500 @enderror block p-2.5 w-full z-20 text-md text-gray-900 bg-gray-50 rounded-e-lg border-s-gray-50 border-s-2 border border-gray-300 focus:ring-blue-500 focus:border-indigo-600 dark:bg-gray-700 dark:border-s-gray-700  dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:border-blue-500" placeholder="ضع إجابتك هنا"  />
+                                <input  type="search" id="search-dropdown" name="simple_captcha" class="@error('simple_captcha') !border-red-500 @enderror block p-2.5 w-full z-20 text-md text-gray-900 bg-gray-50 rounded-e-lg border-s-gray-50 border-s-2 border border-gray-300 focus:border-indigo-600 dark:bg-gray-700 dark:border-s-gray-700  dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:border-blue-500" placeholder="ضع إجابتك هنا"  />
                             </div>
                         </div>
                         @error('simple_captcha')<span class="text-red-500 block" role="alert">{{ $message }}</span>@enderror
                         <div>
-                            <input type="submit" name="submit" id="submit" class="mt-5 font-semibold duration-300 cursor-pointer dark:hover:bg-gray-600 bg-indigo-600 hover:bg-indigo-500 border border-gray-300 sm:text-sm rounded-lg focus:ring-primary-600 block w-full p-3.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 text-white dark:focus:ring-blue-500 dark:focus:border-gray-200 mb-4" value="إنشاء حساب">
+                            <input type="submit" name="submit" id="submit" class="mt-5 font-semibold duration-300 cursor-pointer dark:hover:bg-gray-600 bg-indigo-500 hover:opacity-80 border border-gray-300 sm:text-sm rounded-lg focus:ring-primary-600 block w-full p-3.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 text-white dark:focus:ring-blue-500 dark:focus:border-gray-200 mb-4" value="إنشاء حساب">
                         </div>
                     
 

@@ -32,7 +32,7 @@ class Categories extends Model
         'slug',
         'image', 
         'status', 
-        'sortby',
+        'sortby'
     ];
 
     public function getImageUrlAttribute(){
@@ -41,4 +41,7 @@ class Categories extends Model
         
     }
     
+    public function company(){
+        return $this->hasMany('App\Models\Company','category_id', 'id');
+    }
 }

@@ -148,7 +148,7 @@ button.swal2-cancel.swal2-styled.swal2-default-outline {
                                         <h3 class="text-md font-medium dark:text-gray-300 mb-1">رمز الوصول (API Token)  <a class="mb-3 text-blue-500  text-sm" target="_blank" href="{{get_setting('api_documentation')}}"> Api Documentaion</a></h3>
                                         <div class="relative md:col-span-2 col-span-4">
                                             <input type="search" readonly value="{{auth()->user()->api_key}}" class="block pl-20 generate-access-token w-full p-4 md:text-sm text-xs text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
-                                            <button style="width: 75px;height: 33px;" type="button" id="generate_access_token" class="text-white absolute end-2.5 bottom-2.5 bg-indigo-600 hover:bg-indigo-700 font-medium rounded-lg text-sm">توليد</button>
+                                            <button style="width: 75px;height: 33px;" type="button" id="generate_access_token" class="text-white absolute end-2.5 bottom-2.5 bg-indigo-500 hover:opacity-80 font-medium rounded-lg text-sm">توليد</button>
                                         </div>
                                     </div>
                                 @endif
@@ -159,7 +159,15 @@ button.swal2-cancel.swal2-styled.swal2-default-outline {
                                     </div>
                                     <label for="name" class="text-sm font-medium text-gray-900 dark:text-white">المصادقة التنائية</label>
                                 </div>
-                                <button type="submit" id="saveBtn1" class="text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">حفظ البيانات</button>
+
+                                <div class="mb-6">
+                                    <div class="custom_checkbox inline-block" >
+                                        <input @checked(auth()->user()->googlefactor == '1') type="checkbox" name="googlefactor" class="hidden google_witch" id="google_witch" /><label for="google_witch">Toggle</label>
+                                    </div>
+                                    <label for="name" class="text-sm font-medium text-gray-900 dark:text-white">Google Authenticator</label>
+                                </div>
+
+                                <button type="submit" id="saveBtn1" class="mt-5 text-white bg-indigo-500 hover:opacity-80 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">حفظ البيانات</button>
                                 
                             </form>
                         </div>
@@ -200,7 +208,7 @@ button.swal2-cancel.swal2-styled.swal2-default-outline {
                                         <input type="password" name="new_password_confirmation" id="simple-search" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pr-9 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" required>
                                     </div>
                                 </div>
-                                <button type="submit" id="saveBtn" class="text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">تغيير كلمة السر</button>
+                                <button type="submit" id="saveBtn" class="text-white bg-indigo-500 hover:opacity-80 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">تغيير كلمة السر</button>
                             </form>
                         </div>
                     </div>
@@ -210,12 +218,74 @@ button.swal2-cancel.swal2-styled.swal2-default-outline {
         </div>
     </div>
 </section>
-<div class="order_details hidden" >
-    <div class="close_order_details fixed left-0 top-0 bottom-0 right-0 z-40 bg-black opacity-30"></div>
-    <div style="transform: translateX(-100%);" class="overflow-x-auto order_details_content bg-white duration-200 dark:bg-gray-800 md:p-10 p-4 fixed lg:w-1/3 md:w-2/5 sm:w-2/3 w-4/5  left-0 top-0 bottom-0 z-50 rounded-tr-3xl rounded-br-3xl">
-       
-    </div>
-</div>
+ <!-- Main modal -->
+ @if (auth()->user()->googlefactor != '1')
+ <div id="staticModal" class="fixed hidden top-0 left-0 right-0 z-50 w-full p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full justify-center items-center flex">
+    <div modal-backdrop="" class="close_modal bg-gray-900 bg-opacity-50 dark:bg-opacity-80 fixed inset-0 z-1"></div>
+      <div class="relative w-full max-w-2xl max-h-full">
+          <!-- Modal content -->
+          <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+              <!-- Modal header -->
+              <div class="rounded-xl modal_loading hidden dark:bg-gray-800" ><div class="lds-ripple"><div></div><div></div></div></div>
+              <div class="flex items-start justify-between p-4 border-b rounded-t dark:border-gray-600">
+                <h3 class="text-xl font-medium text-gray-900 dark:text-white">
+                   Google Authenticator
+                </h3>
+                <button type="button" class="close_modal text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 mr-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white" data-modal-hide="staticModal">
+                    <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+                    </svg>
+                    <span class="sr-only">Close</span>
+                </button>
+            </div>
+            <form class="p-4" id="googlecode_check_form" action="{{route('user.verify_google_two')}}" autocomplete="off" autocapitalize="false">
+                @php
+                            $google2fa = app('pragmarx.google2fa');
+                                                
+                            $registration_data = $google2fa->generateSecretKey();
+                            
+                            $QR_Image = $google2fa->getQRCodeInline(
+                                config('app.name'),
+                                auth()->user()->email,
+                                $registration_data
+                            );
+
+                        @endphp
+                        <h6 class="text-center">يرجى تحميل التطبيق <a class="text-indigo-500" target="_blank" href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=en_US">من هنا </a> والتقاط الرمز</h6>
+                        <div class="flex justify-center">
+                            <div class="inline-block border border-gray-300 my-3">
+                                {!! $QR_Image !!}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 justify-center">
+                            <div class="border-b border-gray-400 w-10"></div>
+                            <div class="font-medium">أو</div>
+                            <div class="border-b border-gray-400 w-10"></div>
+                        </div>
+                        <div class="">
+                            <div class="md:w-52 w-full mb-4 m-auto"> 
+                                <label for="code" class="text-sm">نسخ الرمز</label>
+                                <input type="text" name="google2fa_secret"   value="{{$registration_data}}" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white" readonly >
+                            </div>
+                            <div class="w-full max-w-sm m-auto mb-3">
+                                <div class="mb-2 flex justify-between items-center">
+                                    
+                                    <label for="insert_code" class="text-sm font-medium text-gray-900 dark:text-white">إدخال الرمز <span class="error-text text-red-500"></span></label>
+                                </div>
+                                <div class="flex items-center ">
+                                    <div class="relative w-full">
+                                        <input id="insert_code" name="insert_code" type="text" required class="type_code rounded-s-lg bg-gray-50 border border-e-0 border-gray-300 text-gray-500 dark:text-gray-400 text-sm block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 " />
+                                    </div>
+                                    <button class="z-0 flex-shrink-0 rounded-e-xl inline-flex items-center py-2.5 px-4 text-sm font-medium text-center text-white bg-indigo-500 hover:opacity-80">تحقق</button>
+                                </div>
+                            </div>
+                        </div>
+            </form>
+          </div>
+      </div>
+  </div>
+ @endif
+ 
 @endsection
 @push('js')
 <script src="{{asset('assets/js/sweetalert2.min.js')}}"></script>
@@ -338,7 +408,7 @@ $("html").on('submit','#addForm1', function(e) {
                 window.location.href = '{{route('user.settings.index')}}';
                 })
             }, 1000);
-            
+
             
             }
         },
@@ -418,6 +488,46 @@ $('html').on('click','#generate_access_token',function(){
         }
     });
 });
+$('.google_witch').on('change',function () {
+    if(this.checked) {
+        $('#staticModal').toggleClass('hidden');
+    }
+})
+$('html').on('click','.close_modal',function(){
+    $('#staticModal').toggleClass('hidden');
+    $('.google_witch').prop('checked',false)
+  });
+  $("html").on('submit','#googlecode_check_form', function(e) {
+          e.preventDefault();
+          var link = $("#googlecode_check_form").attr('action');
+          $('.modal_loading').fadeIn();
+          $('.error-text').html('');
+          $.ajax({
+              url: link,
+              headers: {
+                  'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+              },
+              type: "POST",
+              data: new FormData(this),
+              processData: false,
+              contentType: false,
+              success: function(response) {
+                setTimeout(function() { 
+                    $('.modal_loading').fadeOut();
+                    if (response.message == 'success') {
+                        window.location.href = '{{route('user.settings.index')}}';
+                    }else{
+                       
+                        $('.error-text').html(response.message);
+                    }
+                    
+                }, 500);
+              },
+              error: function(response) {
+                 
+              }
+          });
+      });    
     </script>
 @endpush
 

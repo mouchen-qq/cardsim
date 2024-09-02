@@ -44,15 +44,15 @@
                         <i class="ri ri-arrow-right-s-line side-menu__angle"></i>
                     </a>
                     <ul class="slide-menu child1">
+                        @can('view-any', App\Models\Categories::class)
+                        <li class="slide"><a href="{{route('admin.categories.index')}}" class="side-menu__item">التصنيفات</a></li>
+                        @endcan
                         @can('view-any', App\Models\Company::class)
                           <li class="slide"><a href="{{route('admin.companies.index')}}" class="side-menu__item">الشركات</a></li>
                         @endcan
                         @can('view-any', App\Models\Products::class)
                           <li class="slide"><a href="{{route('admin.products.index')}}" class="side-menu__item">المنتجات</a></li>
                         @endcan
-                        @can('view-any', App\Models\Categories::class)
-                        <li class="slide"><a href="{{route('admin.categories.index')}}" class="side-menu__item">التصنيفات</a></li>
-                         @endcan
                         @can('view-any', App\Models\CompanyNotes::class)
                         <li class="slide"><a href="{{route('admin.notes.index')}}" class="side-menu__item">الملاحظات</a></li>
                         @endcan

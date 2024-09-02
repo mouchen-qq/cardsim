@@ -16,16 +16,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   @stack('css')
-   <link href="{{ asset('build/assets/app-f7b5e548.css?v=1.996') }}" rel="stylesheet">
-
+   
+   <link href="{{ asset('build/assets/app-f1e63994.css') }}" rel="stylesheet">
 
    <script>
-     (function(){let onpageLoad=localStorage.getItem("theme")||"";if(onpageLoad!=''){let element=document.querySelector("html");element.classList.add(onpageLoad)}})();function themeToggle(){document.querySelector(".darkmode-button").classList.toggle("dark");let element=document.querySelector("html");element.classList.toggle("dark");let theme=localStorage.getItem("theme");if(theme&&theme==="dark"){localStorage.setItem("theme","")}else{localStorage.setItem("theme","dark")}}
-     
-    
+     (function(){let onpageLoad=localStorage.getItem("theme")||"";if(onpageLoad!=''){let element=document.querySelector("html");element.classList.add(onpageLoad)}})();function themeToggle(){document.querySelector(".darkmode-button").classList.toggle("dark");let element=document.querySelector("html");element.classList.toggle("dark");let theme=localStorage.getItem("theme");if(theme&&theme==="dark"){localStorage.setItem("theme","")}else{localStorage.setItem("theme","dark")}}     
   </script>
 </head>
 <body class="bg-gray-50 font-tajawal dark:bg-gray-900 ">
+    <style>
+        .bg-indigo-500{
+            background-color: {{get_setting('website_color')}}
+        }
+        .text-indigo-500{
+            color: {{get_setting('website_color')}}
+        }
+        .border-indigo-500{
+            border-color: {{get_setting('website_color')}} !important;
+        }
+        .status-tabs .active, 
+        .status-tabs > div:hover {
+            background: {{get_setting('website_color')}} !important;
+        }
+        .show {
+            display: block;
+        }
+    </style>
     <!-- Navbar -->
     <nav class="fixed z-10 w-full top-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-600">
         <div class="container mx-auto">
@@ -218,64 +234,64 @@
         </div>
         <ul class="p-2 py-5 relative h-full pt-16">
             <li>
-                <a href="{{route('user.home')}}" class="{{ (request()->is('panel')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white hover:bg-indigo-400 text-md duration-500 rounded-xl dark:hover:bg-gray-700">
+                <a href="{{route('user.home')}}" class="{{ (request()->is('panel')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white text-md duration-500 rounded-xl dark:hover:bg-gray-700">
                     <img class="w-5 h-5"  src="{{asset('assets/images/icons/home.svg')}}" alt="Home icon">
                     <span class="mr-2">الرئيسية</span>
                 </a>
             </li>
             <li>
-                <a href="{{route('user.orders.index')}}" class="{{ (request()->is('*/orders')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white hover:bg-indigo-400 text-md duration-500 rounded-xl dark:hover:bg-gray-700">
+                <a href="{{route('user.orders.index')}}" class="{{ (request()->is('*/orders')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white text-md duration-500 rounded-xl dark:hover:bg-gray-700">
                     <img class="w-5 h-5"  src="{{asset('assets/images/icons/order.svg')}}" alt="Home icon">
                     <span class="mr-2">الطلبات</span>
                 </a>
             </li>
             <li>
-                <a href="{{route('user.invoices.index')}}" class="{{ (request()->is('*/invoices')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white hover:bg-indigo-400 text-md duration-500 rounded-xl dark:hover:bg-gray-700">
+                <a href="{{route('user.invoices.index')}}" class="{{ (request()->is('*/invoices')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white text-md duration-500 rounded-xl dark:hover:bg-gray-700">
                     <img class="w-5 h-5"  src="{{asset('assets/images/icons/wallet_menu.svg')}}" alt="Home icon">
                     <span class="mr-2">الفواتير</span>
                 </a>
             </li>
             @if (auth()->user()->role_as == "distributor")
             <li>
-                <a href="{{route('user.dist.customers.index')}}" class="{{ (request()->is('*/customers')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white hover:bg-indigo-400 text-md duration-500 rounded-xl dark:hover:bg-gray-700">
+                <a href="{{route('user.dist.customers.index')}}" class="{{ (request()->is('*/customers')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white text-md duration-500 rounded-xl dark:hover:bg-gray-700">
                     <img class="w-5 h-5"  src="{{asset('assets/images/icons/distributor.svg')}}" alt="Home icon">
                     <span class="mr-2">العملاء</span>
                 </a>
-            </li>
+            </li> 
             <li>
-                <a href="{{route('user.dist.profits.index')}}" class="{{ (request()->is('*/profits') || request()->is('*/operations')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white hover:bg-indigo-400 text-md duration-500 rounded-xl dark:hover:bg-gray-700">
+                <a href="{{route('user.dist.profits.index')}}" class="{{ (request()->is('*/profits') || request()->is('*/operations')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white text-md duration-500 rounded-xl dark:hover:bg-gray-700">
                     <img class="w-5 h-5"  src="{{asset('assets/images/icons/money.svg')}}" alt="Home icon">
                     <span class="mr-2">الأرباح</span>
                 </a>
             </li>
             
             <li>
-                <a href="{{route('user.dist.vouchers.index')}}" class="{{ (request()->is('*/vouchers')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white hover:bg-indigo-400 text-md duration-500 rounded-xl dark:hover:bg-gray-700">
+                <a href="{{route('user.dist.vouchers.index')}}" class="{{ (request()->is('*/vouchers')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white text-md duration-500 rounded-xl dark:hover:bg-gray-700">
                     <img class="w-5 h-5 invert"  src="{{asset('assets/images/icons/coupon1.svg')}}" alt="Home icon">
                     <span class="mr-2">القسائم</span>
                 </a>
             </li>
             @endif
             <li>
-                <a href="{{route('user.transactions')}}" class="{{ (request()->is('*/transactions')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white hover:bg-indigo-400 text-md duration-500 rounded-xl dark:hover:bg-gray-700">
+                <a href="{{route('user.transactions')}}" class="{{ (request()->is('*/transactions')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white text-md duration-500 rounded-xl dark:hover:bg-gray-700">
                     <img class="w-5 h-5" src="{{asset('assets/images/icons/money.svg')}}" alt="Home icon">
                     <span class="mr-2">سجل العمليات</span>
                 </a>
             </li>
             <li>
-                <a href="{{route('user.distributors')}}" class="{{ (request()->is('*/our-distrubitor')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white hover:bg-indigo-400 text-md duration-500 rounded-xl dark:hover:bg-gray-700">
+                <a href="{{route('user.distributors')}}" class="{{ (request()->is('*/our-distrubitor')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white text-md duration-500 rounded-xl dark:hover:bg-gray-700">
                     <img class="w-5 h-5"  src="{{asset('assets/images/icons/distributor.svg')}}" alt="Home icon">
                     <span class="mr-2">وكلاؤنا</span>
                 </a>
             </li>
             <li>
-                <a href="{{route('user.support')}}" class="{{ (request()->is('*/support')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white hover:bg-indigo-400 text-md duration-500 rounded-xl dark:hover:bg-gray-700">
+                <a href="{{route('user.support')}}" class="{{ (request()->is('*/support')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white text-md duration-500 rounded-xl dark:hover:bg-gray-700">
                     <img class="w-5 h-5"  src="{{asset('assets/images/icons/support.svg')}}" alt="Home icon">
                     <span class="mr-2">الدعم الفني</span>
                 </a>
             </li>
             <li class="absolute bottom-2 right-0 p-2 w-full ">
-                <a href="{{route('user.settings.index')}}" class="{{ (request()->is('*/settings')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white hover:bg-indigo-400 text-md duration-500 rounded-xl dark:hover:bg-gray-700">
+                <a href="{{route('user.settings.index')}}" class="{{ (request()->is('*/settings')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white text-md duration-500 rounded-xl dark:hover:bg-gray-700">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
@@ -304,7 +320,7 @@
            </a>
         </div>
         <div class="text-center relative flex justify-center items-end">
-            <a href="{{route('user.home')}}" class="absolute -top-9 bg-indigo-600 active:bg-indigo-700 !outline !outline-4 !outline-indigo-300 rounded-full p-5">
+            <a href="{{route('user.home')}}" class="absolute -top-9 bg-indigo-500 !outline !outline-4 !outline-indigo-300 rounded-full p-5">
                 <img class="w-5 h-5 m-auto dark:invert-1" src="{{asset('assets/images/icons/home.svg')}}" alt="Home icon">
             </a>
         </div>

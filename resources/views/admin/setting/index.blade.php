@@ -30,12 +30,7 @@
                 <button type="button" class="hs-tab-active:bg-primary hs-tab-active:border-primary hs-tab-active:text-white dark:hs-tab-active:bg-primary dark:hs-tab-active:border-primary dark:hs-tab-active:text-white -mr-px py-3 px-3 inline-flex items-center gap-2 bg-gray-50 text-sm font-medium text-center border text-gray-500 rounded-sm hover:text-gray-700 dark:bg-black/20 dark:border-white/10 dark:text-white/70 dark:hover:text-gray-300" id="profile-settings-item-3" data-hs-tab="#profile-settings-3" aria-controls="profile-settings-3" role="tab">
                   <i class="ri ri-lock-line"></i> معلومات الإيميل
                 </button>
-                <button type="button" class="hs-tab-active:bg-primary hs-tab-active:border-primary hs-tab-active:text-white dark:hs-tab-active:bg-primary dark:hs-tab-active:border-primary dark:hs-tab-active:text-white -mr-px py-3 px-3 inline-flex items-center gap-2 bg-gray-50 text-sm font-medium text-center border text-gray-500 rounded-sm hover:text-gray-700 dark:bg-black/20 dark:border-white/10 dark:text-white/70 dark:hover:text-gray-300" id="profile-settings-item-4" data-hs-tab="#profile-settings-4" aria-controls="profile-settings-4" role="tab">
-                    <i class="ri ri-lock-line"></i> مزودي الخدمة
-                  </button>
-                  <button type="button" class="hs-tab-active:bg-primary hs-tab-active:border-primary hs-tab-active:text-white dark:hs-tab-active:bg-primary dark:hs-tab-active:border-primary dark:hs-tab-active:text-white -mr-px py-3 px-3 inline-flex items-center gap-2 bg-gray-50 text-sm font-medium text-center border text-gray-500 rounded-sm hover:text-gray-700 dark:bg-black/20 dark:border-white/10 dark:text-white/70 dark:hover:text-gray-300" id="profile-settings-item-4" data-hs-tab="#profile-settings-5" aria-controls="profile-settings-5" role="tab">
-                      <i class="ri ri-lock-line"></i> ترتيب الشركات 
-                    </button>
+              
               </nav>
             </div>
           </div>
@@ -47,7 +42,7 @@
                 <div class="box border-0 shadow-none mb-0">
                   <div class="box-header">
                     <h5 class="box-title leading-none flex"><i class="ri ri-shield-user-line ltr:mr-2 rtl:ml-2"></i> الإعدادات العامة</h5>
-                  </div>
+                  </div> 
                   <div class="box-body">
                     <div>
                       <div class="grid lg:grid-cols-2 gap-6">
@@ -63,14 +58,25 @@
                               <label class="ti-form-label mb-0">وصف قصير</label>
                               <input type="text" name="website_descr" value="{{$settings->value('website_descr')}}" class="my-auto ti-form-input" placeholder="وصف قصير">
                           </div>
-                          <h4 class="col-span-2 font-semibold">- تفعيل التصنيفات</h4>
-                          <div class="space-y-2 mb-5">
-                            <select class="ti-form-select " name="enable_categories" >
-                                
-                                <option @selected($settings->value('enable_categories') == 'active') value="active">تفعيل</option>
-                                <option @selected($settings->value('enable_categories') == 'inactive') value="inactive">إيقاف</option>
-                            </select>
-                        </div>
+                          <div>
+                            <h4 class="col-span-2 font-semibold mb-2">- تفعيل التصنيفات</h4>
+                            <div class="space-y-2 mb-5">
+                              <select class="ti-form-select " name="enable_categories" >
+                                  
+                                  <option @selected($settings->value('enable_categories') == 'active') value="active">تفعيل</option>
+                                  <option @selected($settings->value('enable_categories') == 'inactive') value="inactive">إيقاف</option>
+                              </select>
+                            </div>
+                          </div>
+                          @if (auth()->user()->role_as == 'superadmin')
+                            <div>
+                              <h4 class="col-span-2 font-semibold mb-2">- لون الموقع</h4>
+                              <div class="space-y-2 mb-5">
+                                <input type="color" class="w-32 p-2 h-10" name="website_color" value="{{$settings->value('website_color')}}">
+                              </div>
+                            </div>
+                          @endif
+                          
                           <h4 class="col-span-2 font-semibold">- الفواتير</h4>
 
                           <div class="space-y-2 md:col-span-1 col-span-2">
@@ -196,69 +202,7 @@
                   </div>
                 </div>
             </div>
-              <div id="profile-settings-4" class="hidden" role="tabpanel" aria-labelledby="profile-settings-item-4">
-                <div class="box border-0 shadow-none mb-0">
-                  <div class="box-header">
-                    <h5 class="box-title leading-none flex"><i class="ri ri-shield-user-line ltr:mr-2 rtl:ml-2"></i>مزودي الخدمة APIS</h5>
-                  </div>
-                  <div class="box-body">
-                    <div class="grid lg:grid-cols-2 gap-6">
-                        <div class="space-y-2 ">
-                            <label class="ti-form-label mb-0">XPCARD TOKEN</label>
-                            <input type="text" name="xpcard" class="my-auto ti-form-input" placeholder="" value="{{$settings->value('xpcard')}}">
-                        </div>
-                        <div class="space-y-2 ">
-                            <label class="ti-form-label mb-0">Roodcard TOKEN</label>
-                            <input type="text" name="roodcard" class="my-auto ti-form-input" placeholder="" value="{{$settings->value('roodcard')}}">
-                        </div>
-                        <h4 class="col-span-2 font-semibold">Sms Activate</h4>
-                        <div class="grid lg:grid-cols-2 gap-6">
-                          <div class="space-y-2 ">
-                            <label class="ti-form-label mb-0">الرابط</label>
-                            <input type="text" name="sms_act_url" class="my-auto ti-form-input" placeholder="https://example.org" value="{{$settings->value('sms_act_url')}}">
-                          </div>
-                          <div class="space-y-2 ">
-                            <label class="ti-form-label mb-0">TOKEN</label>
-                            <input type="text" name="sms_act_token" class="my-auto ti-form-input" placeholder="xxxxxxxxxxxxxxxxxxxxx" value="{{$settings->value('sms_act_token')}}">
-                          </div>
-                        </div>
-                        <h4 class="col-span-2 font-semibold">smsHub</h4>
-                        <div class="grid lg:grid-cols-2 gap-6">
-                          <div class="space-y-2 ">
-                            <label class="ti-form-label mb-0">الرابط</label>
-                            <input type="text" name="sms_hub_url" class="my-auto ti-form-input" placeholder="https://example.org" value="{{$settings->value('sms_hub_url')}}">
-                          </div>
-                          <div class="space-y-2 ">
-                            <label class="ti-form-label mb-0">TOKEN</label>
-                            <input type="text" name="sms_hub_token" class="my-auto ti-form-input" placeholder="xxxxxxxxxxxxxxxxxxxxx" value="{{$settings->value('sms_hub_token')}}">
-                          </div>
-                        </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              <div id="profile-settings-5" class="hidden" role="tabpanel" aria-labelledby="profile-settings-item-5">
-                <div class="box border-0 shadow-none mb-0">
-                  <div class="box-header">
-                    <h5 class="box-title leading-none flex"><i class="ri ri-shield-user-line ltr:mr-2 rtl:ml-2"></i>ترتيب الشركات</h5>
-                  </div>
-                  <div class="box-body">
-                    <div class="grid lg:grid-cols-2 gap-6">
-                        <div class="drag_company">
-                          @if (count($company) > 0)
-                              @foreach ($company as $comp)
-                                  <div data-id="{{$comp->id}}" class="flex bg-gray-200 dark:bg-gray-900 shadow-md rounded-sm p-3 text-md mb-2 item_drag_company">
-                                    <i class="ri-menu-line ml-2"></i>
-                                    <span>{{$comp->name}}</span>
-                                  </div>
-                              @endforeach
-                          @endif
-                        </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+             
             </div>
             <div class="box-footer text-end space-x-3 rtl:space-x-reverse">
               <button type="submit" name="" class="ti-btn m-0 ti-btn-soft-primary"><i class="ri ri-refresh-line"></i> تحديت البيانات </button>

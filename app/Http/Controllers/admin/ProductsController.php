@@ -34,7 +34,7 @@ class ProductsController extends Controller
         $active = Products::where('status','active')->count();
         $inactive = Products::where('status','inactive')->count();
 
-        $products = Products::latest()->paginate();
+        $products = Products::orderBy('sortby')->paginate();
         
         if(request()->ajax()) {
             $products = Products::query();
@@ -62,7 +62,10 @@ class ProductsController extends Controller
                     $query->where('status','new');
                 }, '<', 5);
             }
-            $products = $products->latest()->paginate();
+
+            $perPage = $request->perPage ?? '15';
+            $products = $products->orderBy('sortby')->paginate($perPage);
+
             if ($products->count() > 0) {
                 $msg = AdminPanel::products_table($products);
             
@@ -352,7 +355,7 @@ class ProductsController extends Controller
                     $data .= '<label class="ti-form-label mb-0">إختر الدولة </label>';
                     $data .= '<select name="api_number_country" class="ti-form-select choices-apis1" data-trigger >';
                         $data .= '<option value="">إختر الدولة ...</option>';
-                        $data .= smsnumber_country(get_setting('sms_act_url'),get_setting('sms_act_token'),$product->api_number_country);
+                        $data .= smsnumber_country(get_custom_api_data('smsactivate')->url,get_custom_api_data('smsactivate')->token,$product->api_number_country);
                     $data .= '</select>';
                 $data .= '</div>'; 
             $data .='</div>';
@@ -369,7 +372,7 @@ class ProductsController extends Controller
                     $data .= '<label class="ti-form-label mb-0">إختر الدولة </label>';
                     $data .= '<select name="api_number_country" class="ti-form-select choices-apis1" data-trigger >';
                         $data .= '<option value="">إختر الدولة ...</option>';
-                        $data .= smsnumber_country(get_setting('sms_act_url'),get_setting('sms_act_token'),$product->api_number_country);
+                        $data .= smsnumber_country(get_custom_api_data('smshub')->url,get_custom_api_data('smshub')->token,$product->api_number_country);
                     $data .= '</select>';
                 $data .= '</div>';
             $data .='</div>';

@@ -322,8 +322,11 @@ class ApiCheckoutOrder
                 }
             }
         }elseif ($product->company->type == 'numbers') {
-            if ($product->selected_api == 'smsactivate' && $product->api_number_service != null && $product->api_number_country != null) {//Create order sms-activate
-                $buynumber = smsnumbers::buy_number(get_setting('sms_act_url'),get_setting('sms_act_token'),$product->api_number_service,$product->api_number_country);
+            if ($product->selected_api == 'smsactivate' && $product->api_number_service != null && $product->api_number_country != null) {
+
+                $smsactivate = get_custom_api_data('smsactivate');
+                $buynumber = smsnumbers::buy_number($smsactivate->url,$smsactivate->token,$product->api_number_service,$product->api_number_country);
+
                 if (str_contains($buynumber, ':')) {
                     $array = explode(":", $buynumber);
                     $api_orderid = $array[1];//order id
@@ -334,7 +337,10 @@ class ApiCheckoutOrder
                     $rejected_message = 'There are no numbers currently';
                 }
             }elseif ($product->selected_api == 'smshub' && $product->api_number_service != null && $product->api_number_country != null) {
-                $buynumber = smsnumbers::buy_number(get_setting('sms_hub_url'),get_setting('sms_hub_token'),$product->api_number_service,$product->api_number_country);
+                $smshub = get_custom_api_data('smshub');
+                
+                $buynumber = smsnumbers::buy_number($smshub->url,$smshub->token,$product->api_number_service,$product->api_number_country);
+                        
                 
                 if (str_contains($buynumber, ':')) {
 

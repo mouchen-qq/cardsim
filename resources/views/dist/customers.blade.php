@@ -38,7 +38,7 @@
         <div class="md:flex items-center justify-between">
             <h3 class="flex items-center font-semibold text-xl my-3 dark:text-gray-200"><img class="w-6 h-6 ml-2 invert dark:invert-0" src="{{asset('assets/images/icons/distributor.svg')}}" alt="customers"> العملاء</h3>
             <div class="text-left">
-                    <a href="# " class="show_modal flex mb-2 md:mb-0 duration-300 md:inline-flex items-center text-white bg-indigo-600 border border-indigo-600 outline-none hover:bg-indigo-500 font-medium rounded-lg text-sm px-2 py-1.5 ">
+                    <a href="# " class="show_modal flex mb-2 md:mb-0 duration-300 md:inline-flex items-center text-white bg-indigo-500   outline-none hover:opacity-80 font-medium rounded-lg text-sm px-2 py-1.5 ">
                         <svg class="w-5 h-5 ml-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z"></path>
                           </svg>
@@ -146,7 +146,7 @@
                     <input type="text" name="adress" class="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 dark:shadow-sm-light">
                 </div>
                 <div class="text-center">
-                    <button type="submit" id="buying_card" class="w-full md:w-2/4 text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-indigo-600 dark:hover:bg-indigo-700 dark:focus:ring-indigo-800">إنشاء الحساب</button>
+                    <button type="submit" id="buying_card" class="w-full md:w-2/4 text-white bg-indigo-500 hover:opacity-80 font-medium rounded-lg text-sm px-5 py-2.5 text-center ">إنشاء الحساب</button>
                 </div>
             </form>
             

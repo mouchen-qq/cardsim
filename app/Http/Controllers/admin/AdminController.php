@@ -185,4 +185,18 @@ class AdminController extends Controller
             'status' => $request->type
         ]);
     }
+    public function sort_items(Request $request)
+    {
+        if (!empty($request->value)) {
+            $model_name = $request->modal;
+            foreach ($request->value as $key => $value) {
+                $model_name::where('id',$value)->update([
+                    'sortby' => $key
+                ]);
+            }
+            return 'good';
+        }
+
+        return 'not';
+    }
 }

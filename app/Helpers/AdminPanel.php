@@ -151,7 +151,8 @@ class AdminPanel {
    public static function products_table($products){
         $return = '';
         foreach ($products as $item) {
-            $return .= '<div class="odd:bg-gray-100 odd:dark:bg-gray-900 even:bg-white even:dark:bg-gray-800" >
+            $return .= '<div class="odd:bg-gray-100 odd:dark:bg-gray-900 even:bg-white even:dark:bg-gray-800 item_drag_company" data-id="'.$item->id.'">
+
                         <div data-id="'.$item->id.'" class="order-wrapper flex justify-around py-2 items-center  cursor-pointer px-2 order-datatable-td">
                             <div class="order-tracking">
                                 <span class="">#'.$item->id.' </span><br>
@@ -247,7 +248,7 @@ class AdminPanel {
     public static function companies_table($companies){
         $return = '';
         foreach ($companies as $item) {
-            $return .= '<div class="odd:bg-gray-100 odd:dark:bg-gray-900 even:bg-white even:dark:bg-gray-800" >
+            $return .= '<div class="odd:bg-gray-100 odd:dark:bg-gray-900 even:bg-white even:dark:bg-gray-800 item_drag_company" data-id="'.$item->id.'">
                         <div data-id="'.$item->id.'" class="order-wrapper flex justify-around py-2 items-center  cursor-pointer px-2 order-datatable-td">
                             <div class="order-tracking">
                                 <span class="">#'.$item->id.' </span><br>

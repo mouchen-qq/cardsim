@@ -318,7 +318,7 @@
                         <p class="dark:text-gray-300">{!! $alerts[0]->content !!}</p>
                     </div>
                     <div class="text-center">
-                        <button type="submit" data-id="{{$alerts[0]->id}}" id="readed" class="w-full md:w-2/4 text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center dark:bg-indigo-600 dark:hover:bg-indigo-700 dark:focus:ring-indigo-800">مقروء</button>
+                        <button type="submit" data-id="{{$alerts[0]->id}}" id="readed" class="w-full md:w-2/4 text-white bg-indigo-500 hover:opacity-80 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center dark:bg-indigo-600 dark:hover:bg-indigo-700 dark:focus:ring-indigo-800">مقروء</button>
                     </div>
                 </div>
           </div>

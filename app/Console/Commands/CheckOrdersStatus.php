@@ -54,7 +54,9 @@ class CheckOrdersStatus extends Command
                 }elseif ($order->product->selected_api == 'foxegame') {
                   $status = get_foxegame_status($order->api_orderid);
                 }elseif ($order->product->selected_api == 'smsactivate') {
-                    $getstatus = smsnumbers::get_status(get_setting('sms_act_url'),get_setting('sms_act_token'),$order->api_orderid);
+                    
+                    $smsactivate = get_custom_api_data('smsactivate');
+                    $getstatus = smsnumbers::get_status($smsactivate->url,$smsactivate->token,$order->api_orderid);
                     
                     if ($getstatus == 'STATUS_CANCEL') {
                         $status = 'reject';
@@ -70,7 +72,8 @@ class CheckOrdersStatus extends Command
                         }
                     }
                 }elseif ($order->product->selected_api == 'smshub') {
-                    $getstatus = smsnumbers::get_status(get_setting('sms_hub_url'),get_setting('sms_hub_token'),$order->api_orderid);
+                    $smshub = get_custom_api_data('smshub');
+                    $getstatus = smsnumbers::get_status($smshub->url,$smshub->token,$order->api_orderid);
                     if ($getstatus == 'STATUS_CANCEL') {
                         $status = 'reject';
                     }elseif(str_contains($getstatus, ':')){//STATUS_OK:12957

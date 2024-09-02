@@ -89,7 +89,7 @@
                       </svg>
                       شحن الرصيد
                 </h3>
-                <button type="submit" id="saveBtn" class="p-2 text-white bg-indigo-500 hover:bg-indigo-600 duration-300 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm text-center "> 
+                <button type="submit" id="saveBtn" class="p-2 text-white bg-indigo-500 hover:opacity-80 duration-300 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm text-center "> 
                     <svg class="inline w-5 h-5 ml-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"></path>
                       </svg>
@@ -186,7 +186,7 @@
                 </div>
           
                 <div class="text-center">
-                    <button type="submit" id="check_card" class="w-full md:w-2/4 text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-indigo-600 dark:hover:bg-indigo-700 dark:focus:ring-indigo-800">التحقق من القسيمة</button>
+                    <button type="submit" id="check_card" class="w-full md:w-2/4 text-white bg-indigo-500 hover:opacity-80 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-gray-500 dark:hover:bg-gray-600 duration-200 ">التحقق من القسيمة</button>
                 </div>
             </form>
             

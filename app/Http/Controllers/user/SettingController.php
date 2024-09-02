@@ -217,4 +217,34 @@ class SettingController extends Controller
 
         return 'success';
     }
+
+    public function verify_google_two(Request $request){
+        $google2fa = app('pragmarx.google2fa');
+        $user = Auth::user();
+        $request->validate([
+            'google2fa_secret' => 'required|string',
+            'insert_code' => 'required|string',
+        ]);
+
+        // Verify the 2FA code
+        $valid = $google2fa->verifyKey($request->google2fa_secret, $request->insert_code);
+        if ($valid) {
+            $user->update([
+                'googlefactor' => '1',
+                'google2fa_secret' => $request->google2fa_secret,
+            ]);
+            $request->session()->put('2fa_authenticated', true);    
+            return response()->json(['message' => 'success']);
+        } else {
+            return response()->json(['message' => 'يرجى إدخال رمز صحيح']);
+        }
+  }
+  public function cancel_google_two(){
+    $user = Auth::user();
+    $user->update([
+        'googlefactor' => '0',
+        'google2fa_secret' => null,
+    ]);
+    return redirect()->back()->with('success', "تم إلغاء التحقق");
+  }
 }

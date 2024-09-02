@@ -13,7 +13,7 @@
                 <div class="flex justify-between">
                     <h3 class="text-md p-2 font-medium mb-2 dark:text-white">تعديل بيانات الحساب : {{$customer->name}}</h3>
                     <div>
-                        <a href="{{route('user.dist.customers.index')}}" class="inline-block p-2 focus:ring-2 focus:ring-indigo-300 hover:bg-indigo-500 duration-200 bg-indigo-600 rounded-lg">
+                        <a href="{{route('user.dist.customers.index')}}" class="inline-block p-2 focus:ring-2 focus:ring-indigo-300 hover:opacity-80 duration-200 bg-indigo-500 rounded-lg">
                             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12h-15m0 0l6.75 6.75M4.5 12l6.75-6.75"></path>
                             </svg>
@@ -44,7 +44,7 @@
                                 <input type="text" value="{{$customer->adress}}" name="adress" class="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 dark:shadow-sm-light">
                             </div>
                             <div class="">
-                                <button type="submit" id="saveBtn1" class="w-full md:w-full text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-indigo-600 dark:hover:bg-indigo-700 dark:focus:ring-indigo-800">تعديل الحساب</button>
+                                <button type="submit" id="saveBtn1" class="w-full md:w-full text-white bg-indigo-500 hover:opacity-500 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-indigo-600 dark:hover:bg-indigo-700 dark:focus:ring-indigo-800">تعديل الحساب</button>
                             </div>
                         </form>
                     </div>

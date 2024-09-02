@@ -7,14 +7,18 @@ use Hamcrest\Type\IsNumeric;
 
 class roodcard {
 
+    protected $apiurl;
     protected $apitoken;
 
     public function __construct()
 
     {
+  
         //get api token
-        $settings = new Settings();
-        $this->apitoken = $settings->value('roodcard');
+        $roodcard = get_custom_api_data('roodcard');
+
+        $this->apiurl = $roodcard ? $roodcard->url : '';
+        $this->apitoken = $roodcard ? $roodcard->token : '';
 
        
     }
@@ -40,24 +44,23 @@ class roodcard {
         return $response;
     }
     public function getBalance() {
-            
       
-                $token = $this->apitoken;
-    
-                $ch = curl_init('https://roodcard.com/api/balance');
-                curl_setopt($ch, CURLOPT_RETURNTRANSFER, TRUE);
-                curl_setopt($ch, CURLOPT_POST, TRUE);
-                curl_setopt($ch, CURLOPT_HTTPHEADER, array(
-                    "Content-Type: application/json",
-                    "Authorization: $token"
-                ));
-    
-                $response = curl_exec($ch);
-                curl_close($ch);
-                $products=json_decode($response, true)['balance'] ?? array();
-                return $products;
-    
-        }
+            $token = $this->apitoken;
+
+            $ch = curl_init('https://roodcard.com/api/balance');
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, TRUE);
+            curl_setopt($ch, CURLOPT_POST, TRUE);
+            curl_setopt($ch, CURLOPT_HTTPHEADER, array(
+                "Content-Type: application/json",
+                "Authorization: $token"
+            ));
+
+            $response = curl_exec($ch);
+            curl_close($ch);
+            $products=json_decode($response, true)['balance'] ?? array();
+            return $products;
+
+    }
     public function getProducts() {
         
   

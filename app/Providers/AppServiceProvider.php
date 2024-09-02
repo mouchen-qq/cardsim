@@ -31,25 +31,25 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrap();
         
+        if (Schema::hasTable('settings')) {
+            Config::set('mail.mailers.smtp.host', get_setting('mail_host'));
 
-        Config::set('mail.mailers.smtp.host', get_setting('mail_host'));
+            Config::set('mail.mailers.smtp.port', get_setting('mail_port'));
 
-        Config::set('mail.mailers.smtp.port', get_setting('mail_port'));
+            Config::set('mail.mailers.smtp.username', get_setting('mail_username'));
 
-        Config::set('mail.mailers.smtp.username', get_setting('mail_username'));
+            Config::set('mail.mailers.smtp.password', get_setting('mail_pass'));
 
-        Config::set('mail.mailers.smtp.password', get_setting('mail_pass'));
+            Config::set('mail.mailers.smtp.encryption', get_setting('mail_encrypt'));
 
-        Config::set('mail.mailers.smtp.encryption', get_setting('mail_encrypt'));
+            Config::set('mail.mailers.smtp.transport', 'smtp');
 
-        Config::set('mail.mailers.smtp.transport', 'smtp');
+            Config::set('mail.from.address', get_setting('mail_from'));
 
-        Config::set('mail.from.address', get_setting('mail_from'));
-
-        Config::set('services.google.client_id', get_setting('google_client_id'));
-        Config::set('services.google.client_secret', get_setting('google_client_secret'));
-        Config::set('services.google.redirect', get_setting('google_redirect_url'));
-        
+            Config::set('services.google.client_id', get_setting('google_client_id'));
+            Config::set('services.google.client_secret', get_setting('google_client_secret'));
+            Config::set('services.google.redirect', get_setting('google_redirect_url'));
+        }
 
         schema::defaultStringLength(191);
 

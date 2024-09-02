@@ -75,6 +75,12 @@
     }
    
  }
+ .sortable .sort_button{
+  background: #4bcb50;
+ }
+ .sortable .item_drag_company{
+  border: 1px solid #6f6f6f;
+ }
 </style>
 <div class="grid grid-cols-12 gap-x-5">
   <div class="col-span-12 md:col-span-4 xxl:col-span-4">
@@ -149,9 +155,16 @@
             <div class="md:flex justify-between mb-2 mt-2 " style="flex-direction: row-reverse;padding: 0 9px;">
               <div class="flex mb-2">
                 <input autocomplete="off"  type="text" class="table_search_users pt-2 pb-2 md:w-72 w-100 ti-form-input " name="filer_search" placeholder="بحت" >
-              
+                <select name="show_all" id="" class="table_per_page ti-form-select md:w-28 w-24 text-xs mr-2">
+                  <option value="15">عرض 15</option>
+                  <option value="50">عرض 50</option>
+                  <option value="100">عرض 100</option>
+                  <option value="200">عرض 200</option>
+                  <option value="500">عرض 500</option>
+                </select>
               </div>
-              <div>
+              <div class="actions">
+                <button type="button" class="ti-btn ti-btn-danger sort_button"><svg class="w-5 h-5" data-slot="icon" fill="none" stroke-width="1.5" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M3 4.5h14.25M3 9h9.75M3 13.5h5.25m5.25-.75L17.25 9m0 0L21 12.75M17.25 9v12"></path> </svg></button>
               </div>
             </div>
             <div class="order_loader" style="display: none">
@@ -165,7 +178,7 @@
                 <div>الكمية</div>
                 <div>الفئة</div>
             </div>
-            <div class="table-content" data-id="{{$companies->count()}}">
+            <div class="table-content drag_company" data-id="{{$companies->count()}}">
             @if ($companies->count() > 0)
               {!! App\Helpers\AdminPanel::companies_table($companies) !!}
             @else
@@ -183,24 +196,77 @@
 @push('js')
 <script src="{{asset('assets/js/glightbox.min.js')}}"></script>
 
+<script src="https://unpkg.com/sortablejs-make/Sortable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-sortablejs@latest/jquery-sortable.js"></script>
+
 <script>
+
+let isSortableEnabled = false;
+
+$('.drag_company').sortable({
+    group: 'list',
+    animation: 200,
+    ghostClass: 'ghost',
+    onSort: reportActivity,
+    disabled: !isSortableEnabled
+}); 
+$('html').on('click','.sort_button',function () {
+  isSortableEnabled = !isSortableEnabled;
+  $('.drag_company').sortable('option', 'disabled', !isSortableEnabled);
+
+  if (isSortableEnabled) {
+    $('.box-body').addClass('sortable');
+  }else{
+    $('.box-body').removeClass('sortable');
+  }
+  
+})
+function reportActivity() {
+  var product_list=Array();
+  $('.item_drag_company').each(function () {
+    product_list.push($(this).attr('data-id'));
+  });
+  
+  $.ajax({
+      url: "{{route('admin.sort_items')}}",
+      headers: {
+          'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+      },
+      type: "POST",
+      data:{
+      "_token": "{{ csrf_token() }}",
+      value:product_list,
+      modal:"App\\Models\\Company",
+      },
+      success: function(response) {
+       
+      }
+  });
+
+}
   var lightbox1 = GLightbox({
-    selector: ".gallery",
-	skin: "single",
-	draggable: false,
-	keyboardNavigation: false,
-	touchNavigation: false,
+      selector: ".gallery",
+      skin: "single",
+      draggable: false,
+      keyboardNavigation: false,
+      touchNavigation: false,
   });
 
   var url = '{{route('admin.companies.index')}}'; 
   function get_parm(){
     const searchtext = $('.table_search_users').val();
+    const perPage = $('.table_per_page').val();
     return {
             "_token": "{{ csrf_token() }}",
-            search:searchtext
+            search:searchtext,
+            perPage:perPage
             };
   } 
-
+  $('html').on('change','.table_per_page' , function () {
+        var parms = get_parm();
+        get_full_data(1,parms,url); 
+    });
+    
   (function () {
     "use strict";
 

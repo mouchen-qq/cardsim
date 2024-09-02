@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
  
-     <link href="{{ asset('build/assets/app-f7b5e548.css') }}" rel="stylesheet">
+     <link href="{{ asset('build/assets/app-f1e63994.css') }}" rel="stylesheet">
     <script>
      (function(){let onpageLoad=localStorage.getItem("theme")||"";if(onpageLoad!=''){let element=document.querySelector("html");element.classList.add(onpageLoad)}})();function themeToggle(){document.querySelector(".darkmode-button").classList.toggle("dark");let element=document.querySelector("html");element.classList.toggle("dark");let theme=localStorage.getItem("theme");if(theme&&theme==="dark"){localStorage.setItem("theme","")}else{localStorage.setItem("theme","dark")}}
      
@@ -41,6 +41,22 @@
     </script>
 </head>
 <body class="bg-white dark:bg-gray-800 font-tajawal">
+    <style>
+        .bg-indigo-500{
+            background-color: {{get_setting('website_color')}}
+        }
+        .text-indigo-500{
+            color: {{get_setting('website_color')}}
+        }
+        .border-indigo-500{
+            border-color: {{get_setting('website_color')}} !important;
+        }
+     
+        .show {
+            display: block;
+        }
+        
+    </style>
     <div id="app">
         <main class="">
             @yield('content')

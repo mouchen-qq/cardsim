@@ -7,14 +7,17 @@ use Hamcrest\Type\IsNumeric;
 
 class xpcard {
 
+    protected $apiurl;
     protected $apitoken;
 
     public function __construct()
 
     {
         //get api token
-        $settings = new Settings();
-        $this->apitoken = $settings->value('xpcard');
+        $xpcard = get_custom_api_data('xpcard');
+
+        $this->apiurl = $xpcard ? $xpcard->url : '';
+        $this->apitoken = $xpcard ? $xpcard->token : '';
 
         //check if connected
         $checapi = $this->checkapi($this->apitoken);

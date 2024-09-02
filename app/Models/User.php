@@ -49,7 +49,9 @@ class User extends Authenticatable implements MustVerifyEmail
         'api_key',
         'player_search_visibility',
         'selected_bots',
-        'remember_token'
+        'remember_token',
+        'googlefactor',
+        'google2fa_secret'
     ];
 
     /**
@@ -139,7 +141,7 @@ class User extends Authenticatable implements MustVerifyEmail
     } 
     public function becurrency()
     {
-        return $this->belongsTo('App\Models\Currency','currency', 'id');
+        return $this->belongsTo('App\Models\Currency','currency', 'id')->withDefault();
 
     } 
     public function hasAccess($access)

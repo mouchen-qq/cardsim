@@ -33,13 +33,13 @@ class Transactions extends Model
     public function payment()
     {
 
-        return $this->belongsTo('App\Models\PaymentMethods', 'payment_id', 'id');
+        return $this->belongsTo('App\Models\PaymentMethods', 'payment_id', 'id')->withDefault();
 
     }
     public function user()
     {
 
-        return $this->belongsTo('App\Models\User', 'user_id', 'id');
+        return $this->belongsTo('App\Models\User', 'user_id', 'id')->withDefault();
 
     }
 
@@ -47,7 +47,7 @@ class Transactions extends Model
     public function currencies()
     {
 
-        return $this->belongsTo('App\Models\Currency', 'currency', 'id');
+        return $this->belongsTo('App\Models\Currency', 'currency', 'id')->withDefault();
 
     }
 

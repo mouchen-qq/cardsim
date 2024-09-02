@@ -30,7 +30,7 @@ class CompanyController extends Controller
         $all = Company::all()->count();
         $active = Company::where('status','active')->count();
         $inactive = Company::where('status','inactive')->count();
-        $companies = Company::latest()->paginate();
+        $companies = Company::orderBy('sortby')->paginate();
 
         if(request()->ajax()){
             $companies = Company::query();
@@ -41,8 +41,10 @@ class CompanyController extends Controller
                     ->orWhere('name','LIKE',"%{$value}%");
                 });
             }
-          
-            $companies = $companies->latest()->paginate();
+            $perPage = $request->perPage ?? '15';
+            $companies = $companies->orderBy('sortby')->paginate($perPage);
+
+            
             if ($companies->count() > 0) {
                 $msg = AdminPanel::companies_table($companies);
             

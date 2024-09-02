@@ -4,7 +4,7 @@
 <section>
     <div class="">
         <div class="grid md:grid-cols-2 gap-10 h-screen ">
-            <div class="bg-indigo-600 rounded-3xl m-5 md:block hidden"></div>
+            <div class="bg-indigo-500 rounded-3xl m-5 md:block hidden"></div>
             <div class="m-5 lg:p-24 md:p-18 flex items-center justify-center">
                 <div class="w-full text-center">
                     <div class="flex justify-center">
@@ -24,7 +24,7 @@
                         </div>
                         
                         <div>
-                            <input type="submit" name="submit" id="submit" class="mt-5 font-semibold duration-300 cursor-pointer dark:hover:bg-gray-600 bg-indigo-600 border hover:bg-indigo-500 border-gray-300 sm:text-sm rounded-lg focus:ring-primary-600 block w-full p-3.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 text-white dark:focus:ring-blue-500 dark:focus:border-gray-200 mb-4" value="إستعادة">
+                            <input type="submit" name="submit" id="submit" class="mt-5 font-semibold duration-300 cursor-pointer dark:hover:bg-gray-600 bg-indigo-500 border hover:opacity-80 border-gray-300 sm:text-sm rounded-lg focus:ring-primary-600 block w-full p-3.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 text-white dark:focus:ring-blue-500 dark:focus:border-gray-200 mb-4" value="إستعادة">
                         </div>
                     </form>
                     

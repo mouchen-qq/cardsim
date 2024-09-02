@@ -21,7 +21,11 @@ class Levels extends Model
 
     public function getImageUrlAttribute(){
         
-        return asset('uploads/'.$this->image);
+        if (file_exists(public_path('uploads/'.$this->image)) && !empty($this->image)) {
+            return asset('uploads/'.$this->image);
+        }else{
+            return default_image();
+        }
         
     }
     

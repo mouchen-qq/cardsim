@@ -56,13 +56,38 @@ class TwoFAController extends Controller
   
         return back()->with('error', 'الرمز خاطئ او انتهت صلاحيته.');
     }
-   
+    
     public function resend()
     {
         generateCode();
   
         return back()->with('success', 'لقد أرسلنا لك رمزًا على بريدك الإلكتروني.');
     }
-    
+    public function googleTwo()
+    {
+        return view('auth.google2fa');
+    }
+    public function google2fastore(Request $request){
+        $user = Auth::user();
+        
+            $request->validate([
+                'insert_code' => 'required|string',
+            ]);
+            $google2fa = app('pragmarx.google2fa');
+            // Verify the 2FA code
+            $valid = $google2fa->verifyKey($user->google2fa_secret, $request->insert_code);
+            if ($valid) {
+                $request->session()->put('2fa_authenticated', true);
+                AuthLog::create([
+                    'user_id' => Auth::id(),
+                    'ip_address' => get_user_ip(),
+                    'user_agent' => request()->userAgent(),
+                    'login_at' => now(),
+                ]);
+                return redirect('/login');
+            } else {
+                return redirect()->back()->with(['error' => 'يرجى إدخال رمز صحيح']);
+            }
+    }
 
 }

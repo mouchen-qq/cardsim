@@ -22,7 +22,7 @@ class UserPrices extends Model
     public function product()
     {
 
-        return $this->belongsTo('App\Models\Products', 'product_id', 'id');
+        return $this->belongsTo('App\Models\Products', 'product_id', 'id')->withDefault();
 
     }
     

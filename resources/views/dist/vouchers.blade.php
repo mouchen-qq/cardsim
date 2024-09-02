@@ -76,7 +76,7 @@
         <div class="md:flex items-center justify-between">
             <h3 class="flex items-center font-semibold text-xl my-3 dark:text-gray-200"><img class="w-6 h-6 ml-2 dark:invert" src="{{asset('assets/images/icons/coupon1.svg')}}" alt="wallet"> القسائم</h3>
             <div class="text-left">
-                    <a href="# " class="show_modal flex mb-2 md:mb-0 duration-300 md:inline-flex items-center text-white bg-indigo-600 border border-indigo-600 outline-none hover:bg-indigo-500 font-medium rounded-lg text-sm px-2 py-1.5 ">
+                    <a href="# " class="show_modal flex mb-2 md:mb-0 duration-300 md:inline-flex items-center text-white bg-indigo-500 outline-none hover:opacity-80 font-medium rounded-lg text-sm px-2 py-1.5 ">
                         <svg class="w-5 h-5 ml-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"></path>
                         </svg>
@@ -154,12 +154,12 @@
                     </div>
                     <div class="mb-3">
                         <label for="number" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">العدد</label>
-                        <input type="number" id="number" name="quantity" min="1" value="1" class="number shadow-sm bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 dark:shadow-sm-light">
+                        <input type="number" id="number" name="quantity" min="1" value="1" class="number shadow-sm bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 dark:shadow-sm-light">
                     </div>
                 </div>
           
                 <div class="text-center">
-                    <button type="submit" id="buying_card" class="w-full md:w-2/4 text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-indigo-600 dark:hover:bg-indigo-700 dark:focus:ring-indigo-800">تأكيد الطلب</button>
+                    <button type="submit" id="buying_card" class="w-full md:w-2/4 text-white bg-indigo-500 hover:opacity-80  font-medium rounded-lg text-sm px-5 py-2.5 text-center ">تأكيد الطلب</button>
                 </div>
             </form>
             
