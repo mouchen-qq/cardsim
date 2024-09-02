@@ -33,8 +33,6 @@ return new class extends Migration
             $table->string('status')->default('active');
             $table->integer('permission')->nullable();
             $table->string('image')->nullable();
-            $table->integer('level_id')->default(1);
-            $table->double('level_score')->default(0);
             $table->string('enable_api')->default('off');
             $table->string('api_key')->nullable();
             $table->string('player_search_visibility')->default('off');
