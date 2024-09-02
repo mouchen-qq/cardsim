@@ -24,8 +24,6 @@ return new class extends Migration
             $table->string('api_number_country')->nullable();
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->string('visibility')->default('active');
-            $table->string('cities_visibility')->default('all');
-            $table->mediumText('selected_cities')->nullable();
             $table->timestamps();
         });
     }

@@ -32,9 +32,6 @@ return new class extends Migration
             $table->double('commission')->default(0);
             $table->string('status')->default('active');
             $table->integer('permission')->nullable();
-            $table->string('earningSystem')->default('off');
-            $table->double('earning_admin_value')->default(0);
-            $table->double('earning_dist_value')->default(0);
             $table->string('image')->nullable();
             $table->integer('level_id')->default(1);
             $table->double('level_score')->default(0);
