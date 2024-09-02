@@ -15,7 +15,11 @@ use Illuminate\Support\Facades\Route;
 
 //HOME PAGE
 Route::get('/', function () {
-    return view('public.home');
+    if (request()->getHost() == 'cardsim.net') {
+        return view('public.home');
+    }
+
+    return redirect()->route('login');
 });
 
 //auth
