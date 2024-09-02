@@ -25,7 +25,7 @@ return new class extends Migration
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->string('visibility')->default('active');
             $table->string('cities_visibility')->default('all');
-            $table->meduimText('selected_cities')->nullable();
+            $table->mediumText('selected_cities')->nullable();
             $table->timestamps();
         });
     }
