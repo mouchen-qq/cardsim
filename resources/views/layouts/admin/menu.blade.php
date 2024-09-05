@@ -294,13 +294,13 @@
                     
                   </div>
                   <div class="mt-2 ti-dropdown-divider">
-                    <a href="profile-settings.html" class="ti-dropdown-item">
+                    <a href="{{route('admin.settings.index')}}" class="ti-dropdown-item">
                       <i class="ti ti-adjustments-horizontal text-lg"></i>
                       الإعدادات
                     </a>
                     <a href="#" onclick="event.preventDefault();
                     document.getElementById('logout-form').submit();" class="ti-dropdown-item">
-                      <i class="ti ti-logout  text-lg"></i>
+                      <i class="ti ti-logout text-lg"></i>
                       تسجيل الخروج
                     </a>
                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden d-none">

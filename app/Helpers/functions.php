@@ -29,7 +29,7 @@ use App\apis\a2zproviders\ApiA2zProviders;
 use App\apis\foxegame;
 use App\Models\CustomApis;
 use App\Models\ProductLevels;
-
+use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Facades\Excel;
 
 if (!function_exists('num_s')) {
@@ -470,7 +470,7 @@ if (!function_exists('generateCode')) {
               Mail::to(Auth::user()->email)->send(new SendCodeMail($details));
 
           } catch (Exception $e) {
-              info("Error: ". $e->getMessage());
+            Log::error('Failed to send email', ['error' => $e->getMessage()]);
           }
     }
 }

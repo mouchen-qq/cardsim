@@ -21,7 +21,7 @@ class Check2FA
         if (Auth::user()->email_auth == 'on') {
             $checkip = AuthLog::where('user_id',Auth::id())->where('ip_address',get_user_ip())->first();
             if (is_null($checkip)) {
-                //generateCode();
+    
                 return redirect()->route('2fa.index');
             }
             

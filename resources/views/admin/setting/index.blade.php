@@ -14,8 +14,7 @@
 </style>
 
 <!-- Start::row-1 -->
-<form action="{{route('admin.settings.store')}}" method="POST">
-    @csrf
+
     <div class="grid grid-cols-12 gap-x-6">
         <div class="col-span-12 xl:col-span-3">
           <div class="box">
@@ -30,6 +29,9 @@
                 <button type="button" class="hs-tab-active:bg-primary hs-tab-active:border-primary hs-tab-active:text-white dark:hs-tab-active:bg-primary dark:hs-tab-active:border-primary dark:hs-tab-active:text-white -mr-px py-3 px-3 inline-flex items-center gap-2 bg-gray-50 text-sm font-medium text-center border text-gray-500 rounded-sm hover:text-gray-700 dark:bg-black/20 dark:border-white/10 dark:text-white/70 dark:hover:text-gray-300" id="profile-settings-item-3" data-hs-tab="#profile-settings-3" aria-controls="profile-settings-3" role="tab">
                   <i class="ri ri-lock-line"></i> معلومات الإيميل
                 </button>
+                <button type="button" class="hs-tab-active:bg-primary hs-tab-active:border-primary hs-tab-active:text-white dark:hs-tab-active:bg-primary dark:hs-tab-active:border-primary dark:hs-tab-active:text-white -mr-px py-3 px-3 inline-flex items-center gap-2 bg-gray-50 text-sm font-medium text-center border text-gray-500 rounded-sm hover:text-gray-700 dark:bg-black/20 dark:border-white/10 dark:text-white/70 dark:hover:text-gray-300" id="profile-settings-item-4" data-hs-tab="#profile-settings-4" aria-controls="profile-settings-4" role="tab">
+                    <i class="ri ri-account-circle-line"></i>إعدادات الحساب
+                  </button>
               
               </nav>
             </div>
@@ -45,6 +47,8 @@
                   </div> 
                   <div class="box-body">
                     <div>
+                      <form action="{{route('admin.settings.store')}}" method="POST">
+                        @csrf
                       <div class="grid lg:grid-cols-2 gap-6">
                           <div class="space-y-2 md:col-span-1 col-span-2">
                               <label class="ti-form-label mb-0">إسم الموقع</label>
@@ -137,7 +141,10 @@
                           </div>
                           </div>
                       </div>
-                  
+                      <div class="mt-5 text-left">
+                        <button type="submit" name="" class="ti-btn m-0 ti-btn-soft-primary"><i class="ri ri-refresh-line"></i> تحديت البيانات </button>
+                      </div>
+                      </form>
                     </div>
                   </div>
                 </div>
@@ -172,6 +179,8 @@
                     <h5 class="box-title leading-none flex"><i class="ri ri-lock-line ltr:mr-2 rtl:ml-2"></i> معلومات الإيميل</h5>
                   </div>
                   <div class="box-body">
+                    <form action="{{route('admin.settings.store')}}" method="POST">
+                      @csrf
                     <div class="grid lg:grid-cols-2 gap-6">
                         <div class="space-y-2 md:col-span-1 col-span-2">
                             <label class="ti-form-label mb-0">Mail Host :</label>
@@ -199,19 +208,126 @@
                         </div>
                       
                     </div>
+                    <div class="mt-5 text-left">
+                      <button type="submit" name="" class="ti-btn m-0 ti-btn-soft-primary"><i class="ri ri-refresh-line"></i> تحديت البيانات </button>
+                    </div>
+                    </form>
                   </div>
                 </div>
             </div>
-             
+            <div id="profile-settings-4" class="hidden" role="tabpanel" aria-labelledby="profile-settings-item-4">
+              <div class="box border-0 shadow-none mb-0">
+                <div class="box-header">
+                  <h5 class="box-title leading-none flex"><i class="ri ri-shield-user-line ltr:mr-2 rtl:ml-2"></i>إعدادات الحساب</h5>
+                </div>
+                <div class="box-body">
+                  <form action="{{route('admin.admin_info')}}" method="POST">
+                    @csrf
+                    <div class="grid lg:grid-cols-2 gap-4">
+                        <div class="space-y-2 mb-5">
+                          <label class="ti-form-label mb-0">الإسم </label>
+                          <input type="text" class="my-auto ti-form-input" value="{{auth()->user()->name}}" name="name" placeholder="الإسم الكامل"  >
+                        </div>
+                        <div class="space-y-2 mb-5">
+                          <label class="ti-form-label mb-0">الإيميل </label>
+                          <input type="text" class="my-auto ti-form-input " value="{{auth()->user()->email}}" name="email" placeholder="الإيميل"  >
+                        </div>
+                        <div class="space-y-2 mb-5">
+                          <label class="ti-form-label mb-0">الهاتف </label>
+                          <input type="text" class="my-auto ti-form-input" name="phone" min="0" value="{{auth()->user()->phone}}"  placeholder="الهاتف" >
+                        </div>
+                        <div class="space-y-2 mb-5">
+                          <label class="ti-form-label mb-0">كلمة السر الجديدة </label>
+                          <input type="text" class="my-auto ti-form-input " name="password" placeholder="كلمة السر"  >
+                        </div> 
+                        <div class="space-y-2 mb-3 col-span-2">
+                          <input type="checkbox" @checked(auth()->user()->email_auth == 'on') name="email_auth" id="hs-basic-usage5" class="ti-switch">
+                          <label for="hs-basic-usage5" class="font-semibold">المصادقة التنائية</label>
+                        </div>
+                        <div class="space-y-2 mb-3 col-span-2">
+                            <input type="checkbox" name="googlefactor" @checked(auth()->user()->googlefactor == '1') value="1" id="googlefactor" class="ti-switch google_witch">
+                            <label for="googlefactor" class="font-semibold">Google Authenticator</label>
+                            <button type="button"  data-hs-overlay="#hs-focus-management-modal" class="reactivity-add hidden" id="reactivity-add">show</button>
+                        </div>
+                      </div>
+                      <div class="mt-5 text-left">
+                        <button type="submit" name="" class="ti-btn m-0 ti-btn-soft-primary"><i class="ri ri-refresh-line"></i> تحديت البيانات </button>
+                      </div>
+                  </form>
+                </div>
+              </div>
             </div>
-            <div class="box-footer text-end space-x-3 rtl:space-x-reverse">
-              <button type="submit" name="" class="ti-btn m-0 ti-btn-soft-primary"><i class="ri ri-refresh-line"></i> تحديت البيانات </button>
             </div>
           </div>
         </div>
     </div>
-</form>
+@if (auth()->user()->googlefactor != '1')
+  <!-- End::row-1 -->
+  <div id="hs-focus-management-modal" class="hs-overlay hidden ti-modal">
+    <div class="hs-overlay-open:mt-7 ti-modal-box mt-0 ease-out">
+      <form class="p-4" id="googlecode_check_form" action="{{route('admin.verify_google_two')}}" autocomplete="off" autocapitalize="false">
+        @csrf
+        <div class="ti-modal-content">
+          <div class="ti-modal-header">
+            <h3 class="ti-modal-title">
+              Google Authenticator
+            </h3>
+            <button type="button" class="hs-dropdown-toggle ti-modal-close-btn" data-hs-overlay="#hs-focus-management-modal">
+              <span class="sr-only">Close</span>
+              <svg class="w-3.5 h-3.5" width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0.258206 1.00652C0.351976 0.912791 0.479126 0.860131 0.611706 0.860131C0.744296 0.860131 0.871447 0.912791 0.965207 1.00652L3.61171 3.65302L6.25822 1.00652C6.30432 0.958771 6.35952 0.920671 6.42052 0.894471C6.48152 0.868271 6.54712 0.854471 6.61352 0.853901C6.67992 0.853321 6.74572 0.865971 6.80722 0.891111C6.86862 0.916251 6.92442 0.953381 6.97142 1.00032C7.01832 1.04727 7.05552 1.1031 7.08062 1.16454C7.10572 1.22599 7.11842 1.29183 7.11782 1.35822C7.11722 1.42461 7.10342 1.49022 7.07722 1.55122C7.05102 1.61222 7.01292 1.6674 6.96522 1.71352L4.31871 4.36002L6.96522 7.00648C7.05632 7.10078 7.10672 7.22708 7.10552 7.35818C7.10442 7.48928 7.05182 7.61468 6.95912 7.70738C6.86642 7.80018 6.74102 7.85268 6.60992 7.85388C6.47882 7.85498 6.35252 7.80458 6.25822 7.71348L3.61171 5.06702L0.965207 7.71348C0.870907 7.80458 0.744606 7.85498 0.613506 7.85388C0.482406 7.85268 0.357007 7.80018 0.264297 7.70738C0.171597 7.61468 0.119017 7.48928 0.117877 7.35818C0.116737 7.22708 0.167126 7.10078 0.258206 7.00648L2.90471 4.36002L0.258206 1.71352C0.164476 1.61976 0.111816 1.4926 0.111816 1.36002C0.111816 1.22744 0.164476 1.10028 0.258206 1.00652Z" fill="currentColor"/>
+              </svg>
+            </button>
+          </div> 
+          <div class="ti-modal-body" style="overflow-y: visible !important;">
+            @php
+                $google2fa = app('pragmarx.google2fa');
+                                    
+                $registration_data = $google2fa->generateSecretKey();
+                
+                $QR_Image = $google2fa->getQRCodeInline(
+                    config('app.name'),
+                    auth()->user()->email,
+                    $registration_data
+                );
 
+            @endphp
+            <h6 class="text-center">يرجى تحميل التطبيق <a class="text-orange-500" target="_blank" href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=en_US">من هنا </a> والتقاط الرمز</h6>
+            <div class="flex justify-center">
+                <div class="inline-block border border-gray-300 my-3">
+                    {!! $QR_Image !!}
+                </div>
+            </div>
+            <div class="flex items-center gap-3 justify-center">
+                <div class="border-b border-gray-400 w-10"></div>
+                <div class="font-medium">أو</div>
+                <div class="border-b border-gray-400 w-10"></div>
+            </div>
+            <div class="">
+                <div class="md:w-52 w-full mb-4 m-auto"> 
+                    <label for="code" class="text-sm">نسخ الرمز</label>
+                    <input type="text" name="google2fa_secret"   value="{{$registration_data}}" class="copy_this bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white" readonly >
+                </div>
+             
+                <div class="mb-5"> 
+                  <label for="hs-search-box-with-loading-4" class="ti-form-label">إدخال الرمز <span class="error-text text-red-500"></span></label>
+                  <div class="flex rounded-sm">
+                    <input type="number" id="hs-search-box-with-loading-4" name="insert_code" class="ti-form-input rounded-none rounded-s-sm focus:z-10" placeholder="إدخال الرمز"> 
+                    <button type="submit" class="py-2 px-3 inline-flex flex-shrink-0 justify-center items-center gap-2 rounded-e-sm border border-transparent font-semibold bg-primary text-white hover:bg-primary focus:z-10 focus:outline-none focus:ring-0 focus:ring-primary transition-all text-sm"> 
+                      <span class="hidden animate-spin inline-block w-4 h-4 border-[3px] border-current border-t-transparent text-white rounded-full" role="status" aria-label="loading"> 
+                      </span> 
+                      تحقق 
+                    </button> 
+                  </div> 
+                </div>
+            </div>
+          </div>
+         
+        </div>
+      </form>
+    </div>
+  </div>
+@endif
   <!-- End::row-1 -->
 
 @endsection
@@ -343,7 +459,45 @@ function reportActivity() {
                   resolve(type);
               }),
       });
+      $('#hs-focus-management-modal').on('click',function(){
+        $('.google_witch').prop('checked',false)
+      });
+      $('.google_witch').on('change',function () {
+            if(this.checked) {
+              $('#reactivity-add').trigger('click');
+            }
+        });
 
+        $("html").on('submit','#googlecode_check_form', function(e) {
+          e.preventDefault();
+          var link = $("#googlecode_check_form").attr('action');
+          $('.animate-spin').removeClass('hidden');
+          $('.error-text').html('');
+          $.ajax({
+              url: link,
+              headers: {
+                  'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+              },
+              type: "POST",
+              data: new FormData(this),
+              processData: false,
+              contentType: false,
+              success: function(response) {
+                setTimeout(function() { 
+                   $('.animate-spin').addClass('hidden');
+                    if (response.message == 'success') {
+                      window.location.reload();
+                    }else{
+                        $('.error-text').html(response.message);
+                    }
+                    
+                }, 500);
+              },
+              error: function(response) {
+                 
+              }
+          });
+      });   
 </script>
 @if(session()->has('success'))
 <script>

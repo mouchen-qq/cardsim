@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\Settings;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Hash;
 
 class SettingsController extends Controller
 {
@@ -107,7 +109,7 @@ class SettingsController extends Controller
     }
     public function destroylogo(Request $request ,string $id)
     {
-       $fileId = request()->getContent();
+       $fileId = request()->getContent(); 
        $logo = Settings::where('value',$fileId)->first();
        
         if ($logo) {
@@ -130,6 +132,48 @@ class SettingsController extends Controller
             }
         }
     }
+    public function admin_info(Request $request){
+
+        $user = Auth::user();
+
+        if ($request->email_auth != 'on') {
+            $request->merge(['email_auth' => 0]); 
+        }
+        if ($request->googlefactor != '1') {
+            $request->merge(['googlefactor' => 0]); 
+        }
+        $update = $user->update($request->except('password'));
+        if($request->password != null){
+            $user->update([
+                'password'=>Hash::make($request->password),                
+            ]); 
+        }
+        if ($update) {
+            return redirect()->back()->with('success','تم تحديت البيانات');
+        }
+    }
+    public function verify_google_two(Request $request){
+        $google2fa = app('pragmarx.google2fa');
+        $user = Auth::user();
+        $request->validate([
+            'google2fa_secret' => 'required|string',
+            'insert_code' => 'required|string',
+        ]);
+
+        // Verify the 2FA code
+        $valid = $google2fa->verifyKey($request->google2fa_secret, $request->insert_code);
+        if ($valid) {
+            $user->update([
+                'googlefactor' => '1',
+                'google2fa_secret' => $request->google2fa_secret,
+            ]);
+            $request->session()->put('2fa_authenticated', true);    
+            return response()->json(['message' => 'success']);
+        } else {
+            return response()->json(['message' => 'يرجى إدخال رمز صحيح']);
+        }
+  }
+
 
 
 }

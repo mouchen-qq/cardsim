@@ -18,7 +18,6 @@ Route::get('/', function () {
     if (request()->getHost() == 'cardsim.net') {
         return view('public.home');
     }
-
     return redirect()->route('login');
 });
 
@@ -40,7 +39,7 @@ Route::get('/login/google', 'SocialiteLoginController@redirectToProvider')->name
 Route::get('/googlecallback', 'SocialiteLoginController@handleProviderCallback');
 //------ admin -------------
 
-Route::prefix('admin')->middleware(['isAdmin','last.seen','status'])->name('admin.')->group(function () {
+Route::prefix('admin')->middleware(['isAdmin','last.seen','status','2fa','G2fa'])->name('admin.')->group(function () {
     Route::get('/', 'admin\DashboardController@index')->name('home');
     //notes
     Route::get('/users/last-logins', 'admin\UserController@users_last_login')->name('users_last_login');
@@ -118,6 +117,8 @@ Route::prefix('admin')->middleware(['isAdmin','last.seen','status'])->name('admi
     //categories Routes
     Route::resource('/categories', 'admin\CategoryController');
     //SETTINGS
+    Route::post('/settings/info', 'admin\SettingsController@admin_info')->name('admin_info');
+    Route::post('/settings/verify-google-two', 'admin\SettingsController@verify_google_two')->name('verify_google_two');
     Route::post('/settings/uploadlogo', 'admin\SettingsController@uploadlogo')->name('upload_logo');
     Route::delete('/settings/destroylogo/{id}', 'admin\SettingsController@destroylogo')->name('destroy_logo');
     Route::post('/settings/sortby', 'admin\SettingsController@settings_sortby')->name('settings_sortby');
