@@ -198,19 +198,28 @@
                 <form class="ti-validation" id="addForm" action="{{route('admin.users.update',$user->id)}}" method="POST" enctype="multipart/form-data">  
                   @csrf 
                   @method('PUT')
-                  <div class="grid md:grid-cols-3 gap-4">
+                  <div class="grid md:grid-cols-4 grid-cols-2 gap-4 mb-5">
                     <div class="space-y-2 ml-4">
-                      <input type="checkbox" name="status" id="hs-basic-usage4" value="active" @checked($user->status == 'active') class="ti-switch  ">
-                      <label for="hs-basic-usage4" class="font-semibold" >حالة الحساب</label>
-                    </div>
-                    <div class="space-y-2">
-                      <input type="checkbox" name="email_auth" id="hs-basic-usage5" @checked($user->email_auth == 'on') class="ti-switch  ">
-                      <label for="hs-basic-usage5" class="font-semibold" >المصادقة التنائية</label>
-                    </div> 
-                    <div class="space-y-2">
-                        <input type="checkbox" name="verifedemail" id="hs-basic-usage6" @checked($user->hasVerifiedEmail()) class="ti-switch  ">
-                        <label for="hs-basic-usage6" class="font-semibold" >تفعيل الايميل</label>
+                        <input type="checkbox" name="status" id="hs-basic-usage4" value="active" @checked($user->status == 'active') class="ti-switch  ">
+                        <label for="hs-basic-usage4" class="font-semibold" >حالة الحساب</label>
+                      </div>
+                      <div class="space-y-2">
+                        <input type="checkbox" name="email_auth" id="hs-basic-usage5" @checked($user->email_auth == 'on') class="ti-switch  ">
+                        <label for="hs-basic-usage5" class="font-semibold" >المصادقة التنائية</label>
                       </div> 
+                      <div class="space-y-2">
+                          <input type="checkbox" name="verifedemail" id="hs-basic-usage6" @checked($user->hasVerifiedEmail()) class="ti-switch  ">
+                          <label for="hs-basic-usage6" class="font-semibold" >تفعيل الايميل</label>
+                        </div> 
+                        <div class="space-y-2">
+                            <input type="hidden" name="googlefactor" value="0">
+                            <input type="checkbox" name="googlefactor" @checked($user->googlefactor == '1') value="1" id="googlefactor" class="ti-switch google_witch">
+                            <label for="googlefactor" class="font-semibold">Google Authenticator</label>
+                            <button type="button"  data-hs-overlay="#hs-focus-management-modal" class="reactivity-add hidden" id="reactivity-add">show</button>
+                        </div>   
+                  </div>
+                  <div class="grid md:grid-cols-3 gap-4">
+                    
                     <div class="col-span-3 grid md:grid-cols-2 gap-4">
                         <div class="space-y-2 mb-5">
                           <label class="ti-form-label mb-0">الإسم </label>

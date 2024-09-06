@@ -54,6 +54,18 @@
                             @endif
                         </select>
                       </div>
+                      
+                      <div class="space-y-2 mb-3 col-span-2">
+                        <input type="hidden" name="email_auth" value="off">
+                        <input type="checkbox" @checked($admin->email_auth == 'on') value="on" name="email_auth" id="hs-basic-usage5" class="ti-switch">
+                        <label for="hs-basic-usage5" class="font-semibold">المصادقة التنائية</label>
+                      </div>
+                      <div class="space-y-2 mb-3 col-span-2">
+                          <input type="hidden" name="googlefactor" value="0">
+                          <input type="checkbox" name="googlefactor" @checked($admin->googlefactor == '1') value="1" id="googlefactor" class="ti-switch google_witch">
+                          <label for="googlefactor" class="font-semibold">Google Authenticator</label>
+                          <button type="button"  data-hs-overlay="#hs-focus-management-modal" class="reactivity-add hidden" id="reactivity-add">show</button>
+                      </div>
                     
                     </div>
                   </div> 
