@@ -38,27 +38,6 @@ class SettingsController extends Controller
     {
         $this->authorize('update',$this->setting);
     
-        if (empty($request->logo)) {
-            $path = 'assets/images/'.$this->setting->value("logo");
-            if (File::exists($path)) {
-                File::delete($path);
-            }
-            Settings::updateOrCreate(['key' => 'logo'], ['value' => '']);
-        }
-        if (empty($request->darklogo)) {
-            $path = 'assets/images/'.$this->setting->value("darklogo");
-            if (File::exists($path)) {
-                File::delete($path);
-            }
-            Settings::updateOrCreate(['key' => 'darklogo'], ['value' => '']);
-        }
-        if (empty($request->favicon)) {
-            $path = 'assets/images/'.$this->setting->value("favicon");
-            if (File::exists($path)) {
-                File::delete($path);
-            }
-            Settings::updateOrCreate(['key' => 'favicon'], ['value' => '']);
-        }
         if ($request->enable_sign_in != 'active') {
             $request->merge(['enable_sign_in' => 'inactive']);
         }
@@ -90,17 +69,37 @@ class SettingsController extends Controller
         $favicon = $request->file('favicon');
 
         if (!empty($logo)) {
-            $filename = hexdec(uniqid()) . '.' . $logo->extension();
+            $filename = 'logo.' . $logo->extension();
             $logo->move('assets/images/', $filename);  
             Settings::updateOrCreate(['key' => 'logo'], ['value' => $filename]);
         }
         if (!empty($darklogo)) {
-            $filename = hexdec(uniqid()) . '.' . $darklogo->extension();
+            $filename = 'darklogo.' . $darklogo->extension();
             $darklogo->move('assets/images/', $filename);  
             Settings::updateOrCreate(['key' => 'darklogo'], ['value' => $filename]);
         }
         if (!empty($favicon)) {
-            $filename = hexdec(uniqid()) . '.' . $favicon->extension();
+            $filename = 'favicon.' . $favicon->extension();
+            $favicon->move('assets/images/', $filename);  
+            Settings::updateOrCreate(['key' => 'favicon'], ['value' => $filename]);
+        }
+
+        return $filename; $logo = $request->file('logo');
+        $darklogo = $request->file('darklogo');
+        $favicon = $request->file('favicon');
+
+        if (!empty($logo)) {
+            $filename = 'logo.' . $logo->extension();
+            $logo->move('assets/images/', $filename);  
+            Settings::updateOrCreate(['key' => 'logo'], ['value' => $filename]);
+        }
+        if (!empty($darklogo)) {
+            $filename = 'darklogo.' . $darklogo->extension();
+            $darklogo->move('assets/images/', $filename);  
+            Settings::updateOrCreate(['key' => 'darklogo'], ['value' => $filename]);
+        }
+        if (!empty($favicon)) {
+            $filename = 'favicon.' . $favicon->extension();
             $favicon->move('assets/images/', $filename);  
             Settings::updateOrCreate(['key' => 'favicon'], ['value' => $filename]);
         }

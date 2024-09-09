@@ -2,7 +2,7 @@
 @section('content')
     <div class="grid grid-cols-12 gap-6">
         <div class="col-span-12">
-            <div class="box"> 
+            <div class="box overflow-auto"> 
                 <div class="box-header">
                     <h5 class="box-title">إنشاء صلاحية جديدة</h5>
                 </div>

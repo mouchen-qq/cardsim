@@ -426,7 +426,7 @@ function reportActivity() {
           files: [{
                 source: '{{url("/")}}/assets/images/{{$settings->value("logo")}}',
                 options: {
-                type: 'local',
+                type: 'remote',
                  },
             }],
           @endif
@@ -446,7 +446,7 @@ function reportActivity() {
           files: [{
                 source: '{{url("/")}}/assets/images/{{$settings->value("darklogo")}}',
                 options: {
-                type: 'local',
+                type: 'remote',
                  },
             }],
           @endif
@@ -466,7 +466,7 @@ function reportActivity() {
           files: [{
                 source: '{{url("/")}}/assets/images/{{$settings->value("favicon")}}',
                 options: {
-                type: 'local',
+                type: 'remote',
                  },
             }],
           @endif

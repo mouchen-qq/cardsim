@@ -368,7 +368,7 @@ button.swal2-cancel.swal2-styled.swal2-default-outline {
                   'X-CSRF-TOKEN': '{{ csrf_token() }}'
               }
           }
-      });
+      }); 
         const pond = FilePond.create(SingleElement, {
             acceptedFileTypes: ['image/png','image/jpeg','image/jpg','image/webp'],
             labelIdle: `قم بسحب وإسقاط صورتك أو <span class="filepond--label-action">تصفح</span>`,
