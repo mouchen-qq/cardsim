@@ -281,7 +281,7 @@ function reportActivity() {
         $(this).next().slideToggle('fast');
     });
     
-    $('.delete_item').on('click',function(){
+    $('html').on('click','.delete_item',function(){
       
       Swal.fire({
         title: 'هل أنت متأكد؟',

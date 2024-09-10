@@ -597,8 +597,9 @@ if (!function_exists('telegram_alert')) {
             $level['current'] = Levels::where('id',$user->level_id)->first();
             $level['next'] = Levels::where('id','>',$user->level_id)->first() ?? 0;
             $sumOrders = $user->level_score;
-            $level['progress'] = ($sumOrders / $level['current']->target) * 100;
-            $level['safetly'] = $level['current']->low_target > 0 ?  ($level['current']->low_target / $level['current']->target) * 100 : 0;
+            $currentTarget = $level['current']->target == 0 ? 1 : $level['current']->target;
+            $level['progress'] = ($sumOrders / $currentTarget   ) * 100;
+            $level['safetly'] = $level['current']->low_target > 0 ?  ($level['current']->low_target / $currentTarget) * 100 : 0;
             return $level;
         }
     }
