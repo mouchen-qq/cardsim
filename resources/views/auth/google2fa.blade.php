@@ -21,7 +21,7 @@
                                     {{ session('error') }}
                                 </div>
                             @endif 
-                            <input type="text" name="insert_code" id="insert_code" value="{{ old('email') }}" class="@error('email') border-red-500 @enderror bg-white border border-gray-400 text-gray-900 sm:text-sm rounded-lg focus:border-indigo-600 block w-full p-3.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-gray-200 mb-4" placeholder="الرمز" required="">
+                            <input type="number" name="insert_code" id="insert_code" value="{{ old('email') }}" class="@error('email') border-red-500 @enderror bg-white border border-gray-400 text-gray-900 sm:text-sm rounded-lg focus:border-indigo-600 block w-full p-3.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-gray-200 mb-4" placeholder="الرمز" required="">
                         </div>
                         
                         <div>
