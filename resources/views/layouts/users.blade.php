@@ -247,7 +247,7 @@
             <li>
                 <a href="{{route('user.invoices.index')}}" class="{{ (request()->is('*/invoices')) ? 'active' : '' }} flex items-center p-2 mb-2 text-white text-md duration-500 rounded-xl dark:hover:bg-gray-700">
                     <img class="w-5 h-5"  src="{{asset('assets/images/icons/wallet_menu.svg')}}" alt="Home icon">
-                    <span class="mr-2">الفواتير</span>
+                    <span class="mr-2">الرصيد</span>
                 </a>
             </li>
             @if (auth()->user()->role_as == "distributor")
