@@ -87,7 +87,7 @@
 <script src="{{asset('assets/js/sweetalert2.min.js')}}"></script>
 <script src="{{asset('assets/js/dataTables.min.js')}}"></script>
 <script src="{{asset('assets/js/notifications.js')}}"></script>
-<script src="{{asset('assets/js/custom.js?v=2.5')}}"></script>
+<script src="{{asset('assets/js/custom.js?v=2.6')}}"></script>
 @stack('js')
 <script>
     $('html').on('change','.change_data_status',function(){
