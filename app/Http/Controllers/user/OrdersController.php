@@ -20,7 +20,7 @@ class OrdersController extends Controller
 
         $orders = Orders::where('user_id',Auth::id())->latest()->paginate(8);
     
-        return view('user.orders',compact('orders'));
+        return view('user.orders',compact('orders')); 
     }
 
     /**
@@ -99,6 +99,7 @@ class OrdersController extends Controller
         $value = $request->search;
         $orders = Orders::query();
         $orders->where('user_id','=',Auth::id());
+        
         if (!empty($status)) {
             $orders->where('status',$status);
         }

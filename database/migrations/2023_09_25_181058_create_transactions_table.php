@@ -17,6 +17,7 @@ return new class extends Migration
             $table->integer('payment_id');
             $table->string('tracking');
             $table->double('amount');
+            $table->integer('currency');
             $table->double('taxes');
             $table->double('total');
             $table->string('image')->nullable();

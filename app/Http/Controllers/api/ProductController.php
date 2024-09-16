@@ -1,0 +1,57 @@
+<?php
+
+namespace App\Http\Controllers\api;
+
+use App\Models\Categories;
+use App\Models\Company;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+
+class ProductController extends Controller
+{ 
+    public function index(Request $request, $id){
+
+        $user = $request->user();
+
+        $company = Company::find($id);
+
+        if (!$company || $company->status != 'active') {
+            return response()->json(['message' => 'Company not found'] , 404);
+        }
+
+        $products = $company->products()->where('status','active')->orderBy('sortBy')->get();
+
+        $data = $products->map(function ($product) use ($user) {
+
+            if ($product->cities_visibility == 'all' || ($product->cities_visibility == 'only_for' && in_array($user->city, $product->selected_cities)) || ($product->cities_visibility == 'all_except' && !in_array($user->city, $product->selected_cities))) {
+                
+                $status = 'active';
+                if ($product->visibility != 'active') {
+                    $status = 'unavailable';
+                }elseif ($product->company->type == 'cards' && $product->productcards->where('status','new')->count() == 0) {
+                    $status = 'out of stock';
+                }
+                
+                return [
+                    'id' => $product->id,
+                    'name' => $product->name,
+                    'price' => sale_price($product,$user),
+                    'quantite' => $product->company->enable_qty == 'on' ? [
+                        'min' => $product->company->minimum,
+                        'max' => $product->company->maximum,
+                    ] : false,
+                    'field' => $product->company->enable_field == 'on' ? [
+                        'name' => $product->company->custom_field,
+                        'checkField' => $product->company->check_player_enable == 'on' ? true : false,
+                    ] : false,
+                    'status' => $status,
+                    'image' => $product->company->image_url
+                ];
+            }
+        });
+
+        return response()->json($data);
+
+    }
+
+}

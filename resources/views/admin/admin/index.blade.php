@@ -80,9 +80,9 @@
                 <div>أخر إتصال</div>
             </div>
             <div class="table-content" data-id="{{$admins->count()}}">
-            @if ($admins->count() > 0)
-              {!! App\Helpers\AdminPanel::admins_table($admins) !!}
-            @else
+              @if ($admins->count() > 0)
+                {!! App\Helpers\AdminPanel::admins_table($admins) !!}
+              @else
             <div class="intro-y text-center dark:text-white bg-gray-200 dark:bg-gray-800 md:p-6 p-4 rounded-xl">
                 <span class="md:text-base text-xs">لايوجد بيانات لعرضها</span>
             </div>

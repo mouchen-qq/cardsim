@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Auth;
  * UserPanel Class
  */
 class UserPanel
-{ 
+{  
     public static function company_products($data = null, $atttr = '')
     {
         $user = Auth::user();

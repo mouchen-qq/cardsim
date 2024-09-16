@@ -16,7 +16,7 @@
           <h5 class="box-title">الأسعار الخاصة</h5>
   
         </div>
-        <div class="box-body ">
+        <div class="box-body "> 
             <form action="">
                 <div class="md:flex mb-2 mt-2 " style="padding: 0 9px;">
                     <div class="space-y-2 md:w-72 w-100 ml-2 mb-2" >
@@ -46,7 +46,7 @@
             </form>
           <div class="overflow-auto">
             <div class="overflow-auto">
-              <table class="ti-custom-table ti-custom-table-head pt-3" id="data_table">
+              <table class="ti-custom-table ti-custom-table-head pt-3" id="">
                 <thead>
                   <tr>
                     <th scope="col">المنتج</th>
@@ -102,22 +102,8 @@
   (function () {
     "use strict";
 
-    $('.delete_item').on('click',function(){
-      
-      Swal.fire({
-        title: 'هل أنت متأكد؟',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'حدف الشركة',
-        confirmButtonColor: '#ff4e6f',
-        cancelButtonText: "تراجع",
-        cancelButtonColor: '#ff4e6f !important',
-      }).then((result) => {
-        if (result.isConfirmed) {
-          $(this).next().submit();
-        }
-      });
-    });
+  
+   
 
  
   })();

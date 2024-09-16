@@ -54,7 +54,7 @@ $('html').on('keyup','.table_search_users',function(){
   var parms = get_parm();
   get_full_data(1,parms,url);
 });
-$('html').on('click','.pagination a',function(e){
+$('html').on('click','.table-content .pagination a',function(e){
   e.preventDefault(); 
   if (e.target.classList[1] == 'orders_pagination') {
                 return;

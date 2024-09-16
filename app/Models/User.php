@@ -34,7 +34,6 @@ class User extends Authenticatable implements MustVerifyEmail
         'adress',
         'city',
         'notes',
-        'image',
         'commission',
         'level_id',
         'level_score',
@@ -199,4 +198,5 @@ class User extends Authenticatable implements MustVerifyEmail
         }
         return asset('assets/images/blank_profile_male.jpg');
     }
+  
 }

@@ -16,9 +16,10 @@ return new class extends Migration
             $table->string('name');
             $table->string('url');
             $table->string('token');
-            $table->string('automatic_price_update');
-            $table->string('automatic_status_update');
-            $table->string('status');
+            $table->string('automatic_every')->default('none');
+            $table->string('automatic_price_update')->nullable();
+            $table->string('automatic_status_update')->nullable();
+            $table->string('status')->default('inactive');
             $table->timestamps();
         });
     }

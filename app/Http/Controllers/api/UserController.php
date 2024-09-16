@@ -1,0 +1,194 @@
+<?php
+
+namespace App\Http\Controllers\api;
+
+use App\Enums\Role;
+use App\Models\AuthLog;
+use App\Models\Service;
+use App\Models\User;
+use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
+
+class UserController extends Controller
+{ 
+    public function register(Request $request,User $user){
+
+        $request->validate([
+            'name'    => 'required|min:3|max:30|unique:users,name',
+            'email'    => 'required|email|unique:users,email',
+            'phone' => 'required|numeric',
+            'password' => 'required|min:8',
+        ]);
+
+        $user = $user->create([
+            'name'     => $request->name,
+            'email'    => $request->email,
+            'phone'    => $request->phone,
+            'password' => Hash::make($request->password),
+            'lastSeen' => date('Y-m-d H:i:s'),
+            'role_as' => 'customer',
+        ]);
+
+        if ($user) {
+            AuthLog::create([
+                'user_id' => $user->id,
+                'ip_address' => get_user_ip(),
+                'user_agent' => request()->userAgent(),
+                'login_at' => now(),
+            ]);
+
+            return response()->json([
+                'token' => $user->createToken('auth_token')->plainTextToken,
+                'role' => $user->role_as
+            ]);
+        }
+
+        return response()->json(['message' => 'Something is wrong!'] , 400);
+
+    }
+
+    public function access(Request $request)
+    {
+        $request->validate([
+            'email'    => 'required|email',
+            'password' => 'required',
+        ]);
+        
+        $user = User::where('email', $request->email)
+                    ->first();
+
+        if (!$user || !Hash::check($request->password, $user->password)) {
+            return response()->json(['message' => 'No authenticated user'], 401);
+        }
+        if ($user->status != 'active') {
+            return response()->json(['message' => 'Account inactive'], 403);
+        }
+
+        return response()->json([
+            'token' => $user->createToken('auth_token')->plainTextToken,
+            'role' => $user->role_as
+        ]);
+    }
+
+    public function me(Request $request)
+    {
+        $user = $request->user();
+
+        $data = [
+            'id' => $user->id,
+            'name' => $user->name, 
+            'email' => $user->email,
+            'phone' => $user->phone,
+            'image' => $user->image_url,
+            'email_2fa' => $user->email_auth == 'on' ? true : false,
+            'google_2fa' => $user->googlefactor == 1 ? true : false,
+            'isActive' => $user->status,
+            'createdAt' => $user->created_at->format('Y-m-d'),
+        ];
+
+        return response()->json($data);
+    }
+
+    public function logout(Request $request)
+    {
+        $user = $request->user();
+        
+        $user->currentAccessToken()->delete();
+
+        return response()->json(['message' => 'Logged out']);
+    }
+
+    public function forgetPassword(Request $request)
+    {
+        $request->validate(['email' => 'required|email']);
+
+        $user = User::where('email', $request->email)->first();
+
+        if (!$user) {
+            return response()->json(['message' => 'User not Found'], 401);
+        }
+        
+        try {
+            $status = Password::sendResetLink(
+                $request->only('email')
+            );
+        } catch (\Throwable $th) {
+            $status = null;
+        }
+
+        if ($status == Password::RESET_LINK_SENT) {
+            return response()->json(['message' => 'Password reset link sent to your email.']);
+        }else{
+            return response()->json(['message' => 'Unable to send password reset link. Please try again.'], 400);
+        }
+       
+    }
+    public function resetPassword(Request $request)
+    {
+        $request->validate([
+            'token' => 'required',
+            'email' => 'required|email',
+            'password' => 'required|confirmed|min:8',
+        ]);
+
+        $user = User::where('email', $request->email)->first();
+
+        $status = Password::reset(
+            $request->only('email', 'password', 'password_confirmation', 'token'),
+            function ($user, string $password) {
+                $user->forceFill([
+                    'password' => Hash::make($password)
+                ])->setRememberToken(Str::random(60));
+     
+                $user->save();
+     
+            }
+        );
+     
+        return $status === Password::PASSWORD_RESET
+                    ? response()->json(['message' => 'Password has been reset.'])
+                    : response()->json(['message' => 'Unable to reset password.'], 400);
+    }
+
+    public function users(Request $request){//only customers and providers
+
+        $users = User::query();
+
+        $role = $request->type;
+        if ($role) {
+            $users->role(Role::PROVIDER);
+        }
+
+        $city = $request->city;
+        if ($city) {
+            $users->where('city_id',$city);
+        }
+        
+        $region = $request->region;
+        if ($region) {
+            $users->where('region_id',$region);
+        }
+
+        $users = $users->where('active', true)->paginate(10);
+
+        $data = $users->map(function ($user) {
+
+            return [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'phone' => $user->phone,
+                'business_name' => $user->business_name,
+                'description' => $user->description,
+                'adress' => $user->adress,
+                'city' => $user->city_id,
+                'region' => $user->region_id
+            ];
+        });
+       
+        return response()->json($data);
+    }
+}
