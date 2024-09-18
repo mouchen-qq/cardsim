@@ -26,11 +26,11 @@ class CompanyController extends Controller
             });
         }
 
-        $perPage = $request->perPage ?? 12;
+ 
 
         $companies = $companies->whereHas('products', function($query){
             $query->where('status', 'active');
-        })->visible($user->role_as)->orderBy('sortby')->paginate($perPage);
+        })->visible($user->role_as)->orderBy('sortby')->get();
         
         
         $data = $companies->map(function ($company) use ($user) {
@@ -45,15 +45,7 @@ class CompanyController extends Controller
             }
         });
        
-        return [
-            'total' => $companies->total(),
-            'companies' => $data,
-            'current_page' => $companies->currentPage(),
-            'last_page' => $companies->lastPage(),
-            'per_page' => $companies->perPage(),
-            'from' => $companies->firstItem(),
-            'to' => $companies->lastItem(),
-        ];
+        return response()->json($data);
  
 
     }

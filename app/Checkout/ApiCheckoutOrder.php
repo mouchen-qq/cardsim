@@ -19,26 +19,24 @@ use App\apis\a2zproviders\ApiA2zProviders;
 
 class ApiCheckoutOrder
 {
-    public function api_checkout(Request $request){
+    public function api_checkout(Request $request, $user , $product){
  
         $msg = '';
         $rejected_message = '';
-        $product = Products::where('id',$request->product)
-                            ->where('status', 'active')
-                            ->first();
  
         $quantity = $request->quantity ?? 1;
         
         
-        if ($product->enable_qty == 'on' && $quantity < $product->minimum) {
+        if ($product->company->enable_qty == 'on' && $quantity < $product->company->minimum) {
 
-            $msg = 'min Quantity '. $product->minimum;
+            $msg = 'min Quantity '. $product->company->minimum;
             
-        }elseif ($product->enable_qty == 'on' && $quantity > $product->maximum) {
+        }elseif ($product->company->enable_qty == 'on' && $quantity > $product->company->maximum) {
 
-            $msg = 'max Quantity '. $product->maximum;
+            $msg = 'max Quantity '. $product->company->maximum;
             
-        }elseif($product->company->enable_field == 'on' && empty($request->field)){
+        }
+        if($product->company->enable_field == 'on' && empty($request->field)){
 
             $msg = "custom field can't be empty";
 
@@ -54,8 +52,6 @@ class ApiCheckoutOrder
         }
                
 
-        $user = $request->user;
-        
         $product_price = sale_price($product,$user);//the product price buy the user currency
         
         $qty = $product->company->enable_qty == 'on' ? $quantity : 1;
@@ -95,23 +91,6 @@ class ApiCheckoutOrder
         $newBalance = $prevBalance - $order_total; 
         $status = 'processing';
 
-
-      /*  $checking = Orders::where('user_id','=', Auth::id())
-        ->where('price','=', $product_price)
-        ->where('total','=', $order_total)
-        ->where('product_id','=', $product->id)
-        ->where('created_at', '>=', Carbon::now()->subSecond(30)->toDateTimeString())->first();
-    
-        if ($checking) {
-            
-            $msg = 'Please wait 30 seconds to place another order';
-
-            $ret['status'] = 'error';
-
-            $ret['message'] = $msg;
-            
-            return response()->json($ret);
-        }*/
 
         $order = Orders::create([
             'user_id' => $user->id,
@@ -399,7 +378,7 @@ class ApiCheckoutOrder
         $ret['message'] = "Order Created Successfully";
 
         $ret['order'] = [
-            'created_at' => $order->created_at,
+            'created_at' => $order->created_at->format('Y-m-d H:i:s'),
             'order_id' => $order->tracking,
             'product_name' => $order->product->name,
             'quantity' => $order->quantity,

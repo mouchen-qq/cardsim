@@ -146,7 +146,7 @@ class UserPanel
                 </div>
             </form>
         </div>
-    </div>';
+    </div>'; 
         return $return;
     }
       public static function order_details($data = null)

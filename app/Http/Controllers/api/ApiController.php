@@ -56,12 +56,12 @@ class ApiController extends Controller
     }
    
    public function create_order(Request $request,ApiCheckoutOrder $checkout){
-        
+        $user = $request->user;
         $product = $request->product;
         $product = Products::where('id',$request->product)->where('status','active')->where('visibility','active')->first();
 
         if ($product) {
-            return $checkout->api_checkout($request);
+            return $checkout->api_checkout($request,$user,$product);
         }
 
         $ret['status'] = 'error';

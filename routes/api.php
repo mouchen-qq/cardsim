@@ -28,29 +28,32 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/register', 'api\UserController@register');
 Route::post('/access', 'api\UserController@access');
-Route::post('/forget-password', 'Api\UserController@forgetPassword')->name('password.email');
+Route::post('/forget-password', 'api\UserController@forgetPassword')->name('password.email');
 
 Route::group(['middleware' => 'auth:sanctum'], function () {
-    Route::get('/me', 'Api\UserController@me');
-    Route::post('/logout', 'Api\UserController@logout');
+    Route::get('/me', 'api\UserController@me');
+    Route::post('/logout', 'api\UserController@logout');
 
     //catgeories
-    Route::get('/categories', 'Api\CategoryController@index');
+    Route::get('/categories', 'api\CategoryController@index');
 
     //companies
-    Route::get('/companies', 'Api\CompanyController@index');
+    Route::get('/companies', 'api\CompanyController@index');
 
     //products
-    Route::get('/products/{companyId}', 'Api\ProductController@index');
+    Route::get('/products/{companyId}', 'api\ProductController@index');
 
     //orders
-    Route::get('/orders', 'Api\OrderController@index');
+    Route::post('/orders/create', 'api\OrderController@create');
+    Route::post('/orders/check-field', 'api\OrderController@check_field');
+    Route::get('/orders', 'api\OrderController@index');
 
-
+    //settings
+    Route::get('/settings', 'api\SettingController@index');
 });
 
 
-//SIMPLE API
+//SIMPLE API 
 
 Route::middleware('api.token')->group(function(){
     Route::get('/balance', 'api\ApiController@balance')->name('check_api');

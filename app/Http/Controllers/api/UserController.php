@@ -85,8 +85,8 @@ class UserController extends Controller
             'image' => $user->image_url,
             'email_2fa' => $user->email_auth == 'on' ? true : false,
             'google_2fa' => $user->googlefactor == 1 ? true : false,
-            'isActive' => $user->status,
-            'createdAt' => $user->created_at->format('Y-m-d'),
+            'is_active' => $user->status,
+            'created_at' => $user->created_at->format('Y-m-d'),
         ];
 
         return response()->json($data);

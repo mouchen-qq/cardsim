@@ -35,14 +35,16 @@ class ProductController extends Controller
                 return [
                     'id' => $product->id,
                     'name' => $product->name,
-                    'price' => sale_price($product,$user),
+                    'price' => fix_number(sale_price($product,$user)),
                     'quantite' => $product->company->enable_qty == 'on' ? [
                         'min' => $product->company->minimum,
                         'max' => $product->company->maximum,
                     ] : false,
                     'field' => $product->company->enable_field == 'on' ? [
                         'name' => $product->company->custom_field,
-                        'checkField' => $product->company->check_player_enable == 'on' ? true : false,
+                        'field_check' => $product->company->check_player_enable == 'on' ? true : false,
+                        'field_check_type' => $product->company->check_player_enable == 'on' ? $product->company->check_player_type : '',
+                        'field_check_required' => $product->company->check_player_enable == 'on' && $product->company->check_player_required == 'yes' ? true : false,
                     ] : false,
                     'status' => $status,
                     'image' => $product->company->image_url
