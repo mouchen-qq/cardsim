@@ -19,25 +19,6 @@
     <script>
      (function(){let onpageLoad=localStorage.getItem("theme")||"";if(onpageLoad!=''){let element=document.querySelector("html");element.classList.add(onpageLoad)}})();function themeToggle(){document.querySelector(".darkmode-button").classList.toggle("dark");let element=document.querySelector("html");element.classList.toggle("dark");let theme=localStorage.getItem("theme");if(theme&&theme==="dark"){localStorage.setItem("theme","")}else{localStorage.setItem("theme","dark")}}
      
-     tailwind.config = {
-        darkMode: 'class',
-        theme: {
-            container: {
-                center: true,
-                padding: {
-                DEFAULT: '1rem',
-                sm: '2rem',
-                lg: '4rem',
-                xl: '5rem',
-                '2xl': '6rem',
-                },
-            },
-            fontFamily: {
-                'tajawal': ['Tajawal'],
-                'poppins': ['Poppins'],
-            },
-        },
-    }
     </script>
 </head>
 <body class="bg-white dark:bg-gray-800 font-tajawal">
@@ -76,6 +57,5 @@
     data-auto_prompt="true">      
     </div>
 @endif
-<script src="//code.tidio.co/t2knshb5mxwbslzbzgf7pe1bhejymjas.js" async></script>
 </body>
 </html>

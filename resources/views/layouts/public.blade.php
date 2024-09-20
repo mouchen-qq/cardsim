@@ -175,7 +175,6 @@
       <script src="{{asset('assets/js/bootstrap.min.js')}}"></script>
       <script src="{{asset('assets/js/aos.js')}}"></script>
       <script src="{{asset('assets/js/public.js')}}"></script>
-      <script src="//code.tidio.co/t2knshb5mxwbslzbzgf7pe1bhejymjas.js" async></script>
     
     
     </body>

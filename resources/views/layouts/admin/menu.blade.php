@@ -196,7 +196,7 @@
                   </a>
                 </li>
                 @endcan
-             @can('view-any', App\Models\Smmproviders::class)
+                @can('view-any', App\Models\Smmproviders::class)
                 <li class="slide">
                   <a href="{{route('admin.a2zproviders.index')}}" class="side-menu__item">
                     <i class="ri-links-line side-menu__icon"></i>
