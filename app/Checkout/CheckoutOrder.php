@@ -301,7 +301,7 @@ class CheckoutOrder
                             $api_orderid = $result->order_id ?? '';
                           
 
-                           if ($order_status == 'processing' || $order_status == 'pending') {
+                            if ($order_status == 'processing' || $order_status == 'pending') {
                                 $status ='pending';
                             }elseif($order_status == 'completed'){
                                 $status ='completed';  

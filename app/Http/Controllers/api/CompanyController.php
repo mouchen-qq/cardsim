@@ -43,9 +43,10 @@ class CompanyController extends Controller
                     'image' => $company->image_url
                 ];
             }
-        });
+            return null;
+        })->filter();
        
-        return response()->json($data);
+        return response()->json($data->values());
  
 
     }
