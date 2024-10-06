@@ -24,7 +24,7 @@ class CompanyController extends Controller
             $companies->whereHas('category', function ($query) use ($category) {
                 $query->where('name', 'LIKE', "%{$category}%");
             });
-        }
+        } 
 
  
 

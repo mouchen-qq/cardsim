@@ -39,13 +39,13 @@ class ProductController extends Controller
                     'quantite' => $product->company->enable_qty == 'on' ? [
                         'min' => $product->company->minimum,
                         'max' => $product->company->maximum,
-                    ] : false,
+                    ] : null,
                     'field' => $product->company->enable_field == 'on' ? [
                         'name' => $product->company->custom_field,
                         'field_check' => $product->company->check_player_enable == 'on' ? true : false,
                         'field_check_type' => $product->company->check_player_enable == 'on' ? $product->company->check_player_type : '',
                         'field_check_required' => $product->company->check_player_enable == 'on' && $product->company->check_player_required == 'yes' ? true : false,
-                    ] : false,
+                    ] : null,
                     'status' => $status,
                     'image' => $product->company->image_url
                 ];
