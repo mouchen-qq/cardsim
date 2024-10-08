@@ -6,7 +6,7 @@ use Closure;
 use Validator;
 use Carbon\Carbon;
 use App\Models\Orders;
-use App\xpcard\xpcard;
+use App\apis\xpcard;
 use App\apis\roodcard;
 use App\apis\foxegame;
 use App\apis\mzg;
@@ -20,6 +20,7 @@ use App\apis\smsnumbers\smsnumbers;
 use Illuminate\Support\Facades\Auth;
 use App\apis\apiproviders\apiproviders;
 use App\apis\a2zproviders\ApiA2zProviders;
+use App\Models\JobOrders;
 
 class CheckoutOrder
 {
@@ -130,7 +131,7 @@ class CheckoutOrder
                 ->where('price','=', $product_price)
                 ->where('total','=', $order_total)
                 ->where('product_id','=', $product->id)
-                ->where('created_at', '>=', Carbon::now()->subSecond(40)->toDateTimeString())->first();
+                ->where('created_at', '>=', Carbon::now()->subSecond(10)->toDateTimeString())->first();
             
                 if ($checking) {
                     
@@ -155,7 +156,9 @@ class CheckoutOrder
                     'custom_field'=> $request->custom_field ?? '',
                     'status' => $status,
                     'dist_id' => $user->distributor,
-                    'field_name' => $request->field_name
+                    'field_name' => $request->field_name,
+                    'type' => $product->company->type,
+                    'provider_api' => $product->selected_api
                 ]);
 
                 $user->update([
@@ -201,13 +204,13 @@ class CheckoutOrder
                     }else{
                         
                         foreach ($cards as $card) {
-                           ProductCards::where('code',$card)->where('product_id',$product->id)->update([
+                            ProductCards::where('code',$card)->where('product_id',$product->id)->update([
                                 'used_in' => date('Y-m-d H:i:s'),
                                 'user_id' => $user->id,
                                 'status' => 'used',
                             ]);
                         }
-                        $result_card = json_encode($cards); 
+                  
                         $status = 'completed';
                     }
                    
@@ -224,7 +227,7 @@ class CheckoutOrder
                         $r = json_decode($result, true)['result'] ?? '';
                         $id = json_decode($result, true)['order_id'] ?? '';
                         $api_orderdata = json_decode($result, true)['phone'] ?? '';
-                        
+
                         if ($r == 'success') {
                             $status ='pending';
                         }elseif($r == 'error'){
@@ -373,7 +376,44 @@ class CheckoutOrder
                                 }
                             }
                         }
+                    }elseif ($product->selected_api == 'bot_pubg') {
+
+                        $cardsCount = ProductCards::where('product_id',$product->id)->where('status','new')->count();
+                        if ($cardsCount == 0) {
+
+                            $order->delete();
+
+                            $user->update([
+                                'balance' => $user->balance + $order_total,
+                            ]);
+
+                            $msg = 'عدرا هدا المنتج غير متوفر';
+        
+                            $ret['msg'] = 'warning';
+                
+                            $ret['message'] = $msg;
+
+                            return response()->json($ret);
+
+                        }else{
+                            $card = ProductCards::where('product_id',$product->id)->where('status','new')->first();
+                            if ($cardsCount == 1) {
+                                $product->update([
+                                    'visibility' => 'inactive'
+                                ]);
+                            }
+                            $api_orderid = $card->code;
+                            $card->update([
+                                'used_in' => date('Y-m-d H:i:s'),
+                                'user_id' => $user->id,
+                                'status' => 'used',
+                            ]);
+                          
+                            $status = 'pending';
+                        }
+                        
                     }
+                    
                 }elseif ($product->company->type == 'numbers') {
                     if ($product->selected_api == 'smsactivate' && $product->api_number_service != null && $product->api_number_country != null) {//Create order sms-activate
                         $smsactivate = get_custom_api_data('smsactivate');
@@ -426,6 +466,14 @@ class CheckoutOrder
                             return response()->json($ret);
                         }
                     }
+                
+                     
+                }
+                if ($status == 'pending' && isset($api_orderid)) {
+                    JobOrders::create([
+                        'order_id' => $order->id,
+                        'provider' => $product->selected_api,
+                    ]);
                 }
                 Orders::where('id',$order->id)->update([
                     'result_cards'   => isset($result_card) ? $result_card : '',

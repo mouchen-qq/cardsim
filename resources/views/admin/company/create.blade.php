@@ -82,6 +82,7 @@
                             </div>
                             <div>
                               <div class="space-y-2 mb-5">
+                                  <input type="hidden" value="off" name="enable_qty">
                                   <input type="checkbox" name="enable_qty" id="hs-basic-usage" checked class="ti-switch toggleshow">
                                   <label for="hs-basic-usage" class="font-semibold" >تفعيل الكمية</label>
                               </div>
@@ -98,6 +99,7 @@
                                   </div>
                               </div> 
                               <div class="space-y-2 mb-5">
+                                <input type="hidden" value="off" name="enable_field">
                                   <input  type="checkbox" name="enable_field" checked id="hs-basic-usage1"  class="ti-switch toggleshow">
                                   <label for="hs-basic-usage1" class="font-semibold ">حقل إضافي</label>
                               </div> 

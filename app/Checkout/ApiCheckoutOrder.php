@@ -3,12 +3,11 @@
 namespace App\Checkout;
 
 use App\Models\Orders;
-use App\xpcard\xpcard;
+use App\apis\xpcard;
 use App\apis\roodcard;
 use App\apis\foxegame;
 use App\apis\mzg;
 use App\Models\Blackuser;
-use App\Models\Products;
 use App\Models\ProductCards;
 use App\Models\Smmproviders;
 use App\Models\A2zproviders;
@@ -16,6 +15,7 @@ use Illuminate\Http\Request;
 use App\apis\smsnumbers\smsnumbers;
 use App\apis\apiproviders\apiproviders;
 use App\apis\a2zproviders\ApiA2zProviders;
+use App\Models\JobOrders;
 
 class ApiCheckoutOrder
 {
@@ -106,7 +106,9 @@ class ApiCheckoutOrder
             'status' => $status,
             'dist_id' => $user->distributor,
             'field_name' => $request->field_name,
-            'by_api' => 'yes'
+            'by_api' => 'yes',
+            'type' => $product->company->type,
+            'provider_api' => $product->selected_api
         ]);
 
         $user->update([
@@ -299,6 +301,41 @@ class ApiCheckoutOrder
                         }
                     }
                 }
+            }elseif ($product->selected_api == 'bot_pubg') {
+
+                $cardsCount = ProductCards::where('product_id',$product->id)->where('status','new')->count();
+                if ($cardsCount == 0) {
+
+                    $order->delete();
+
+                    $user->update([
+                        'balance' => $user->balance + $order_total,
+                    ]);
+                    $ret['status'] = 'error';
+
+                    $msg = 'Product Unavailable';
+
+                    $ret['message'] = $msg;
+
+                    return response()->json($ret);
+
+                }else{
+                    $card = ProductCards::where('product_id',$product->id)->where('status','new')->first();
+                    if ($cardsCount == 1) {
+                        $product->update([
+                            'visibility' => 'inactive'
+                        ]);
+                    }
+                    $api_orderid = $card->code;
+                    $card->update([
+                        'used_in' => date('Y-m-d H:i:s'),
+                        'user_id' => $user->id,
+                        'status' => 'used',
+                    ]);
+                  
+                    $status = 'pending';
+                }
+                
             }
         }elseif ($product->company->type == 'numbers') {
             if ($product->selected_api == 'smsactivate' && $product->api_number_service != null && $product->api_number_country != null) {
@@ -332,6 +369,12 @@ class ApiCheckoutOrder
                     $rejected_message = 'There are no numbers currently';
                 }
             }
+        }
+        if ($status == 'pending' && isset($api_orderid)) {
+            JobOrders::create([
+                'order_id' => $order->id,
+                'provider' => $product->selected_api,
+            ]);
         }
         $order->update([
             'result_cards'   => isset($result_card) ? $result_card : '',

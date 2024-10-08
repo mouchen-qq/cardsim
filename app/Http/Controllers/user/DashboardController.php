@@ -5,7 +5,7 @@ namespace App\Http\Controllers\user;
 use Cookie;
 use App\Models\Orders;
 use App\Models\Slider;
-use App\xpcard\xpcard;
+use App\apis\xpcard;
 use App\Models\Alerts;
 use App\Models\Company;
 use App\Models\Currency;

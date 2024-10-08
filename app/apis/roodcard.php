@@ -86,7 +86,6 @@ class roodcard {
             $token = $this->apitoken;
            
             
-            $ch = curl_init();
       
             $ch = curl_init();
              curl_setopt($ch, CURLOPT_URL, "https://roodcard.com/api/create-order?product=$code&quantity=$qty&custom_field=$playerid");

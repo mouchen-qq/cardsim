@@ -5,7 +5,7 @@ namespace App\Http\Controllers\admin;
 use Validator;
 use App\Models\User;
 use App\Models\Cities;
-use App\xpcard\xpcard;
+use App\apis\xpcard;
 use App\Models\Levels;
 use App\Models\Company;
 use App\Models\Products;

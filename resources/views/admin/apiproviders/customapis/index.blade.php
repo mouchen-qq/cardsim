@@ -44,7 +44,7 @@
                               @php
                                 $balance = 'غير متوفر';
                                 if ($item->name == 'xpcard') {
-                                  $api = new App\xpcard\xpcard();
+                                  $api = new App\apis\xpcard();
                                   $balance = $api->getBalance();
                                 }elseif($item->name == 'roodcard'){
                                     $api = new App\apis\roodcard();
@@ -61,8 +61,6 @@
                                  
                                 }elseif($item->name == 'smsactivate' || $item->name == 'smshub'){
                                     $balance = App\apis\smsnumbers\smsnumbers::getBalance($item->url,$item->token);
-                        
-                                   
                                 }
                               @endphp
                             {{$balance}}

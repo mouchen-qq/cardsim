@@ -30,6 +30,11 @@ Route::post('/register', 'api\UserController@register');
 Route::post('/access', 'api\UserController@access');
 Route::post('/forget-password', 'api\UserController@forgetPassword')->name('password.email');
 
+
+
+Route::get('/login/google', 'SocialiteLoginController@api_google_login');
+Route::get('/googlecallback', 'SocialiteLoginController@api_google_login_Callback');
+
 Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get('/me', 'api\UserController@me');
     Route::post('/logout', 'api\UserController@logout');

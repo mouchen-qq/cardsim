@@ -69,37 +69,29 @@ class SettingsController extends Controller
         $favicon = $request->file('favicon');
 
         if (!empty($logo)) {
-            $filename = 'logo.' . $logo->extension();
+            $path = 'assets/images/'.get_setting('logo');
+            if (File::exists($path)) {
+                File::delete($path);
+            }
+            $filename = hexdec(uniqid()) . '.' . $logo->extension();
             $logo->move('assets/images/', $filename);  
             Settings::updateOrCreate(['key' => 'logo'], ['value' => $filename]);
         }
         if (!empty($darklogo)) {
-            $filename = 'darklogo.' . $darklogo->extension();
+             $path = 'assets/images/'.get_setting('darklogo');
+            if (File::exists($path)) {
+                File::delete($path);
+            }
+            $filename = hexdec(uniqid()) . '.' . $darklogo->extension();
             $darklogo->move('assets/images/', $filename);  
             Settings::updateOrCreate(['key' => 'darklogo'], ['value' => $filename]);
         }
         if (!empty($favicon)) {
-            $filename = 'favicon.' . $favicon->extension();
-            $favicon->move('assets/images/', $filename);  
-            Settings::updateOrCreate(['key' => 'favicon'], ['value' => $filename]);
-        }
-
-        return $filename; $logo = $request->file('logo');
-        $darklogo = $request->file('darklogo');
-        $favicon = $request->file('favicon');
-
-        if (!empty($logo)) {
-            $filename = 'logo.' . $logo->extension();
-            $logo->move('assets/images/', $filename);  
-            Settings::updateOrCreate(['key' => 'logo'], ['value' => $filename]);
-        }
-        if (!empty($darklogo)) {
-            $filename = 'darklogo.' . $darklogo->extension();
-            $darklogo->move('assets/images/', $filename);  
-            Settings::updateOrCreate(['key' => 'darklogo'], ['value' => $filename]);
-        }
-        if (!empty($favicon)) {
-            $filename = 'favicon.' . $favicon->extension();
+             $path = 'assets/images/'.get_setting('favicon');
+            if (File::exists($path)) {
+                File::delete($path);
+            }
+            $filename = hexdec(uniqid()) . '.' . $favicon->extension();
             $favicon->move('assets/images/', $filename);  
             Settings::updateOrCreate(['key' => 'favicon'], ['value' => $filename]);
         }

@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\Orders;
-use App\xpcard\xpcard;
+use App\apis\xpcard;
 use App\apis\roodcard;
 use App\apis\mzg;
 use App\Models\Settings;

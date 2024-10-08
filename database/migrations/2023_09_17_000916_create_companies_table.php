@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('type');
             $table->string('enable_qty');
             $table->string('enable_field');
-            $table->string('custom_field');
+            $table->string('custom_field')->nullable();
             $table->integer('minimum')->default(1);
             $table->integer('maximum')->default(1);
             $table->enum('status', ['active', 'inactive'])->default('active');

@@ -2,7 +2,7 @@
 namespace App\Console\Commands;
 
 use Carbon\Carbon;
-use App\xpcard\xpcard;
+use App\apis\xpcard;
 use App\apis\roodcard;
 use App\Models\Products;
 use App\Models\ApiSyncLogs;

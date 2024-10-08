@@ -203,9 +203,9 @@ class CategoryController extends Controller
             }
             $category->delete();
 
-            return redirect('/admin/products')->with('success','تم حدف التصنيف');
+            return redirect('/admin/categories')->with('success','تم حدف التصنيف');
         }
-        return redirect()->route('admin.products.index');
+        return redirect()->route('admin.categories.index');
     }
 
     public function create_slug($slug)

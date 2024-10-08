@@ -7,32 +7,32 @@
 @section('content')
 
 <!-- Start::row-1 -->
-<div class="grid grid-cols-12 gap-6">
+<div class="grid grid-cols-12 gap-2">
     <div class="col-span-12">
         <div class="box">
             <div class="box-header flex justify-between items-center">
-            <div>
-              <h5 class="box-title inline-block">تفاصيل الطلب رقم : {{$order->id}}</h5>
-                @if ($order->status == 'processing')
-                  <span class="bg-primary p-1 inline-block rounded-sm text-white">قيد الإنتظار</span>
-                @elseif ($order->status == 'pending')    
-                  <span class="bg-yellow-400 p-1 inline-block rounded-sm text-white">قيد التنفيذ</span>
-                @elseif ($order->status == 'completed') 
-                <span class="bg-success p-1 inline-block rounded-sm text-white">مكتمل</span>
-                 @elseif ($order->status == 'reject')   
-                <span class="bg-danger p-1 inline-block rounded-sm text-white">مرفوض</span>  
-                @elseif ($order->status == 'blacklist')   
-                <span class="bg-dark p-1 inline-block rounded-sm text-white">تم حضره</span>  
-                @endif  
-            </div>
-            <div>
-              @if ($order->status != 'completed')
-                <button data-value="{{$order->id}}" class="confirm_order w-8 h-8 font-bold text-lg ti-btn bg-green-500 text-white hover:bg-green-600 focus:ring-green-500 dark:focus:ring-offset-white/10"><i class="ri-check-line"></i></button>
-                @endif
-                @if ($order->status != 'reject')
-                <button data-value="{{$order->id}}" class="reject_order w-8 h-8 font-bold text-lg ti-btn bg-red-500 text-white hover:bg-red-600 focus:ring-red-500 dark:focus:ring-offset-white/10"><i class="ri-close-line"></i></button>
-                @endif
-            </div>
+              <div>
+                <h5 class="box-title inline-block">تفاصيل الطلب رقم : {{$order->id}}</h5>
+                  @if ($order->status == 'processing')
+                    <span class="bg-primary p-1 inline-block rounded-sm text-white">قيد الإنتظار</span>
+                  @elseif ($order->status == 'pending')    
+                    <span class="bg-yellow-400 p-1 inline-block rounded-sm text-white">قيد التنفيذ</span>
+                  @elseif ($order->status == 'completed') 
+                  <span class="bg-success p-1 inline-block rounded-sm text-white">مكتمل</span>
+                  @elseif ($order->status == 'reject')   
+                  <span class="bg-danger p-1 inline-block rounded-sm text-white">مرفوض</span>  
+                  @elseif ($order->status == 'blacklist')   
+                  <span class="bg-dark p-1 inline-block rounded-sm text-white">تم حضره</span>  
+                  @endif  
+              </div>
+              <div>
+                @if ($order->status != 'completed')
+                  <button data-value="{{$order->id}}" class="confirm_order w-8 h-8 font-bold text-lg ti-btn bg-green-500 text-white hover:bg-green-600 focus:ring-green-500 dark:focus:ring-offset-white/10"><i class="ri-check-line"></i></button>
+                  @endif
+                  @if ($order->status != 'reject')
+                  <button data-value="{{$order->id}}" class="reject_order w-8 h-8 font-bold text-lg ti-btn bg-red-500 text-white hover:bg-red-600 focus:ring-red-500 dark:focus:ring-offset-white/10"><i class="ri-close-line"></i></button>
+                  @endif
+              </div>
             </div>
             <div class="box-body ">
                 <div class="grid grid-cols-6 gap-6">
@@ -168,6 +168,42 @@
             </div>
         </div>
     </div>
+    @php
+        $apiLogs = App\Models\ApiOrderLog::where('order_id',$order->id)->get();
+    @endphp
+    @if (count($apiLogs) > 0)
+    <div class="col-span-12">
+      <div class="box">
+        <div class="box-header flex justify-between items-center">
+          <div>
+            <h5 class="box-title inline-block">سجل العمليات (api)</h5>
+          </div>
+        </div>
+        <div class="box-body">
+          <table class="ti-custom-table ti-custom-table-head pt-3">
+            <thead>
+                <tr>
+                    <th>الحالة</th>
+                    <th>تفاصيل</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                @foreach ($apiLogs as $log)
+                <tr>
+                    <td>{{$log->status}}</td>
+                    <td>{{$log->message}}</td>
+                </tr>
+                @endforeach
+                
+            </tbody>
+        </table>
+        </div>
+      </div>
+
+    </div> 
+    @endif
+    
   </div>
   <!-- End::row-1 -->
 @endsection

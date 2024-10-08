@@ -9,6 +9,9 @@ use App\apis\smsnumbers\smsnumbers;
 use Illuminate\Support\Facades\Log;
 use App\apis\apiproviders\apiproviders;
 use App\apis\a2zproviders\ApiA2zProviders;
+use App\apis\pubg;
+use App\Models\ApiOrderLog;
+use App\Models\JobOrders;
 
 class CheckOrdersStatus extends Command
 {
@@ -31,29 +34,38 @@ class CheckOrdersStatus extends Command
      */
     public function handle()
     {
-        $oredrs = Orders::whereHas('product.company', function($query){
-            $query->where('type','=','apis')
-                    ->orWhere('type','=','numbers');
-        })
-        ->where('api_orderid','!=','')
-        ->where('status', '=', 'pending')
-        ->get();
-        if (count($oredrs) > 0) {
-            $a2zproviders_array = a2zproviders_names();
-           foreach( $oredrs as $order ){
-               
+        $jobOrders = JobOrders::whereNull('processed_at')->get();
+        if (count($jobOrders) > 0) {
+           $a2zproviders_array = a2zproviders_names();
+           $smmproviders_array = providers_names();
+           foreach( $jobOrders as $jobOrder ){
+                $order = Orders::find($jobOrder->order_id);
+              
+                if (!$order || $order->status != 'pending') {
+                    $jobOrder->delete();
+                    continue;
+                }
+                if ($jobOrder->processed_at != null) {
+                    continue;
+                }
+                $jobOrder->update([
+                    'processed_at' => 'runing ...'
+                ]);
                 $status = 'pending';
-                $smmproviders = Smmproviders::where('name',$order->product->selected_api)->first();
-                if ($order->product->selected_api == 'xpcard') {//XPCARD API 
+                
+                $smmproviders = Smmproviders::where('name',$order->provider_api)->first();
+
+                if ($order->provider_api == 'xpcard') {//XPCARD API 
+                   
                     $status = get_xpcard_status($order->api_orderid);
                   
-                }elseif ($order->product->selected_api == 'roodcard') {
-                    $status = get_roodcard_status($order->api_orderid);
-                }elseif ($order->product->selected_api == 'mzg') {
+                }elseif ($order->provider_api == 'roodcard') {
+                  $status = get_roodcard_status($order->api_orderid);
+                }elseif ($order->provider_api == 'mzg') {
                   $status = get_mzg_status($order->api_orderid);
-                }elseif ($order->product->selected_api == 'foxegame') {
+                }elseif ($order->provider_api == 'foxegame') {
                   $status = get_foxegame_status($order->api_orderid);
-                }elseif ($order->product->selected_api == 'smsactivate') {
+                }elseif ($order->provider_api == 'smsactivate') {
                     
                     $smsactivate = get_custom_api_data('smsactivate');
                     $getstatus = smsnumbers::get_status($smsactivate->url,$smsactivate->token,$order->api_orderid);
@@ -71,7 +83,7 @@ class CheckOrdersStatus extends Command
                             ]);
                         }
                     }
-                }elseif ($order->product->selected_api == 'smshub') {
+                }elseif ($order->provider_api == 'smshub') {
                     $smshub = get_custom_api_data('smshub');
                     $getstatus = smsnumbers::get_status($smshub->url,$smshub->token,$order->api_orderid);
                     if ($getstatus == 'STATUS_CANCEL') {
@@ -87,9 +99,9 @@ class CheckOrdersStatus extends Command
                             ]);
                         }
                     }
-                }elseif (!empty($a2zproviders_array) && in_array($order->product->selected_api,$a2zproviders_array)) {
+                }elseif (!empty($a2zproviders_array) && in_array($order->provider_api,$a2zproviders_array)) {
         
-                    $a2zproviders = A2zproviders::where('name',$order->product->selected_api)->first();
+                    $a2zproviders = A2zproviders::where('name',$order->provider_api)->first();
                     $api = new ApiA2zProviders($a2zproviders->url,$a2zproviders->token);
                    
                     $result = $api->check_status($order->api_orderid);
@@ -107,7 +119,7 @@ class CheckOrdersStatus extends Command
                             $status ='processing';  
                         }
                     }
-                }elseif ($smmproviders->name != null) {
+                }elseif (!empty($smmproviders_array) && in_array($order->provider_api,$smmproviders_array)) {
         
                     $api = new apiproviders($smmproviders->url,$smmproviders->token);
                    
@@ -120,15 +132,41 @@ class CheckOrdersStatus extends Command
                             $status = 'completed';
                         }
                     }
+                }elseif ($order->provider_api == 'bot_pubg') {
+
+                    $result = pubg::order($order->alt,$order->code);
+                    Log::info(json_encode($result));
+                    $status = json_decode($result, true)['status'] ?? '';
+                    $message = json_decode($result, true)['message'] ?? '';
+
+                    if ($status == "success") {
+
+                        $status = 'completed';
+        
+                    }else if($status == "failed"){
+        
+                        $status = 'reject';
+                    }
+
+                    ApiOrderLog::create([
+                        'order_id' => $order->id,
+                        'status' => $status,
+                        'message' => $message,
+                        'body' => $order->code
+                    ]);
                 }
 
                 if ($status == 'reject') {
-
                     order_reject($order);
-
+                    $jobOrder->delete();
                 }elseif ($status == 'completed') {
                     order_confirm($order);
-                } 
+                    $jobOrder->delete();
+                }else {
+                    $jobOrder->update([
+                        'processed_at' => null
+                    ]);
+                }
            }
         }
     }

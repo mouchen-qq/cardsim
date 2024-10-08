@@ -105,7 +105,7 @@ class OrderController extends Controller
     public function create(Request $request,ApiCheckoutOrder $checkout){
 
         $request->validate([
-            'product'    => 'required',
+            'product'  => 'required',
         ]);
 
         $user = $request->user();

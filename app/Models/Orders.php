@@ -41,7 +41,9 @@ class Orders extends Model
         'notes',
         'dist_id',
         'field_name',
-        'by_api'
+        'by_api',
+        'type',
+        'provider_api'
 
     ];
 

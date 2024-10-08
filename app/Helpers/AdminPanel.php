@@ -220,7 +220,7 @@ class AdminPanel {
                                     </div>
                             </div>
                             <div class="col-span-2 flex justify-end">';
-                            if ($item->company->type == 'cards') {
+                            if ($item->company->type == 'cards' || $item->selected_api == 'bot_pubg') {
                                 $return .= '<a href="'.route('admin.productsdata.show',$item->id).'" target="_blank" class="w-8 h-8 font-bold text-lg ti-btn bg-success text-white dark:focus:ring-offset-white/10"><i class="ri-upload-cloud-2-line"></i></a>';
                             }
                             $return .= '<a href="'.route('admin.products.edit',$item->id).'" target="_blank" data-value="'.$item->id.'" class="w-8 h-8 font-bold text-lg ti-btn bg-blue-500 text-white hover:bg-blue-600 focus:ring-blue-500 dark:focus:ring-offset-white/10"><i class="ri-edit-line"></i></a>';
