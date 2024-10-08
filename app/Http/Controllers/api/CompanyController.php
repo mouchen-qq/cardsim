@@ -48,11 +48,19 @@ class CompanyController extends Controller
             }
             return null;
         })->filter();
-       
-        return response()->json([
-            'status' => true,
-            'data' => $data->values()
-        ]);
+        
+        if ($data) {
+            return response()->json([
+                'status' => true,
+                'data' => $data->values()
+            ]);
+        }else{
+            return response()->json([
+                'status' => false,
+                'message' => 'no companies found' 
+            ]);
+        }
+        
  
 
     }
