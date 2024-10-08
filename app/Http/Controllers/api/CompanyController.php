@@ -49,7 +49,7 @@ class CompanyController extends Controller
             return null;
         })->filter();
         
-        if ($data) {
+        if (count($data->values()) > 0) {
             return response()->json([
                 'status' => true,
                 'data' => $data->values()
