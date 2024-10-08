@@ -26,7 +26,7 @@ class SocialiteLoginController extends Controller
                 'name' => $socialiteUser->getName(),
                 'email' => $socialiteUser->getEmail(),
                 'password' => Hash::make(rand(1,10000)),
-                'lastSeen' => date('Y-m-d H:i:s'),
+                'lastSeen' => now(),
                 'role_as' => 'customer',
             ]);
         }
@@ -72,7 +72,7 @@ class SocialiteLoginController extends Controller
                 'name' => $socialiteUser->getName(),
                 'email' => $socialiteUser->getEmail(),
                 'password' => Hash::make(rand(1,10000)),
-                'lastSeen' => date('Y-m-d H:i:s'),
+                'lastSeen' => now(),
                 'role_as' => 'customer',
             ]);
             $user->markEmailAsVerified();

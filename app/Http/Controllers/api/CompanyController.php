@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\api;
 
 use App\Models\Company;
+use App\Models\CompanyNotes;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 
@@ -36,17 +37,22 @@ class CompanyController extends Controller
         $data = $companies->map(function ($company) use ($user) {
 
             if ($company->cities_visibility == 'all' || ($company->cities_visibility == 'only_for' && in_array($user->city,$company->selected_cities)) || ($company->cities_visibility == 'all_except' && !in_array($user->city,$company->selected_cities))) {
+                $notes = CompanyNotes::where('companies_id','LIKE','%"'.$company->id.'"%')->where('status','active')->get(['id', 'type', 'text'])->toArray();
                 return [
                     'id' => $company->id,
                     'name' => $company->name,
                     'category' => $company->category->name ?? null,
-                    'image' => $company->image_url
+                    'image' => $company->image_url,
+                    'notes' => $notes
                 ];
             }
             return null;
         })->filter();
        
-        return response()->json($data->values());
+        return response()->json([
+            'status' => true,
+            'data' => $data->values()
+        ]);
  
 
     }
