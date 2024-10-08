@@ -131,7 +131,7 @@ class CheckoutOrder
                 ->where('price','=', $product_price)
                 ->where('total','=', $order_total)
                 ->where('product_id','=', $product->id)
-                ->where('created_at', '>=', Carbon::now()->subSecond(10)->toDateTimeString())->first();
+                ->where('created_at', '>=', Carbon::now()->subSecond(40)->toDateTimeString())->first();
             
                 if ($checking) {
                     
@@ -210,7 +210,7 @@ class CheckoutOrder
                                 'status' => 'used',
                             ]);
                         }
-                  
+                        $result_card = json_encode($cards);
                         $status = 'completed';
                     }
                    
