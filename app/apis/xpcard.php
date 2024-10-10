@@ -66,7 +66,7 @@ class xpcard {
             $token = $this->apitoken;
 
             $ch = curl_init();
-            curl_setopt($ch, CURLOPT_URL, $this->apiurl . "/api/products");
+            curl_setopt($ch, CURLOPT_URL, $this->apiurl . "/api/products?api_key=$token");
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, TRUE);
             curl_setopt($ch, CURLOPT_POST, TRUE);
             curl_setopt($ch, CURLOPT_HTTPHEADER, array(
