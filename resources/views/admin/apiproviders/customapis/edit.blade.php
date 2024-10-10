@@ -5,14 +5,14 @@
 @endpush
 @section('content')
 
-<div class="grid grid-cols-12 gap-6">
+<div class="grid grid-cols-12">
     <div class="col-span-12">
         <div class="box"> 
             <div class="box-header">
                 <h5 class="box-title">تعديل مزود الخدمة</h5>
             </div>
             <div class="box-body">
-              <div id="errors">
+              <div id="errors"> 
 
               </div>
                 <form class="ti-validation" id="addForm" action="{{route('admin.custom-apis.update',$smmprovider->id)}}" method="POST" enctype="multipart/form-data">  
@@ -73,7 +73,35 @@
             </div>
         </div>
     </div>
-    
+    @if ($smmprovider->name == 'bot_pubg')
+    <div class="col-span-12">
+      <div class="box">
+        <div class="box-header">
+          <h5 class="box-title">إعدادات بوت ببجي</h5>
+        </div>
+        <div class="box-body">
+          <form class="ti-validation" id="pubg_setting_Form" action="{{route('admin.bot_pubg_setting')}}" method="POST">
+            @csrf  
+            <div class="grid grid-cols-2 ">
+              <div class="md:col-span-1 col-span-2">
+                <div class="space-y-2 mb-5">
+                  <label class="ti-form-label mb-0">البريد الالكتروني: <span class="text-danger">*</span></label>
+                  <input type="text" class="my-auto ti-form-input " name="bot_pubg_email" placeholder=""  value="{{get_setting('bot_pubg_email')}}" >
+                </div>
+                <div class="space-y-2 mb-5">
+                  <label class="ti-form-label mb-0">كلمة السر: <span class="text-danger">*</span></label>
+                  <input type="text" class="my-auto ti-form-input " name="bot_pubg_password" placeholder=""  value="{{get_setting('bot_pubg_password')}}" >
+                  <div id="editor"></div>
+                </div>
+              </div>
+
+            </div> 
+            <button type="submit" id="save_pubg_Btn" class="ti-btn ti-btn-primary" > تعديل</button>  
+          </form>
+        </div>
+      </div>
+    </div>
+    @endif
 </div>
 @endsection
 @push('js')
@@ -136,6 +164,53 @@
               },
               error: function(response) {
                   $("#saveBtn").html('تعديل').removeAttr('disabled');
+              }
+          });
+      });
+
+      $("html").on('submit','#pubg_setting_Form', function(e) {
+          e.preventDefault();
+          var descr = $('.ql-editor').html();
+      
+          $('.description').text(descr);
+          $("#save_pubg_Btn").html('<span class="animate-spin inline-block w-4 h-4 border-[3px] border-current border-t-transparent text-white rounded-full" role="status" aria-label="loading"> <span class="sr-only">Loading...</span> </span> <span> قيد التعديل ...').attr('disabled', 'disabled');
+          var link = $("#pubg_setting_Form").attr('action');
+          $.ajax({
+              url: link,
+              headers: {
+                  'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+              },
+              type: "POST",
+              data: new FormData(this),
+              processData: false,
+              contentType: false,
+              success: function(response) {
+                  
+                  $('input, select').removeClass('!border-danger');
+                  $('.errorspan').remove();
+                  if (response.msg == 'warning') {
+                    $("#save_pubg_Btn").html('تعديل').removeAttr('disabled');
+                    $.each(response.message, function(index, item) {
+                        $('input[name='+ index +'], select[name='+ index +']').addClass('!border-danger');
+                        $('input[name='+ index +'], select[name='+ index +']').prev('label').append('<span class="errorspan text-red-500">'+ item +'</span>');
+                    });
+
+                  }else{
+                   
+                    $("#save_pubg_Btn").html('تعديل').removeAttr('disabled');
+                        Swal.fire({
+                        icon: response.msg,
+                        title: response.message,
+                        showConfirmButton: false,
+                        timer: 1500
+                      }).then((result) => {
+                        window.location.href = '{{route('admin.custom-apis.edit',$smmprovider->id )}}';
+                      })
+                    
+                  }
+              },
+              error: function(response) {
+                  $("#save_pubg_Btn").html('تعديل').removeAttr('disabled');
               }
           });
       });

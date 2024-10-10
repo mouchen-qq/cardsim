@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\admin;
 
+use App\apis\pubg;
 use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\Settings;
@@ -165,6 +166,33 @@ class SettingsController extends Controller
         }
   }
 
+    public function bot_pubg_setting(Request $request){
+        
+        $request->validate([
+            'bot_pubg_email' => 'required',
+            'bot_pubg_password' => 'required'
+        ]);
+        
+        $email = $request->bot_pubg_email;
+        $password = $request->bot_pubg_password;
+        
+        $settings = $request->except('favicon');
+        foreach ($settings as $key => $value) {
+            Settings::updateOrCreate(['key' => $key], ['value' => (isset($value)) ? $value : '']);
+            
+        }
+        $result = pubg::login($email,$password);
 
+        if ($result == 'success') {
+            return response()->json([
+                'msg' => 'success',
+                'message' => 'تم تشغيل السكربت بنجاح',
+            ]);
+        }
+        return response()->json([
+            'msg' => 'danger',
+            'message' => 'حصل خطأ ما',
+        ]);
+    }
 
 }

@@ -117,6 +117,7 @@ Route::prefix('admin')->middleware(['isAdmin','last.seen','status','2fa','G2fa']
     //categories Routes
     Route::resource('/categories', 'admin\CategoryController');
     //SETTINGS
+    Route::post('/settings/bot-pubg', 'admin\SettingsController@bot_pubg_setting')->name('bot_pubg_setting');
     Route::post('/settings/info', 'admin\SettingsController@admin_info')->name('admin_info');
     Route::post('/settings/verify-google-two', 'admin\SettingsController@verify_google_two')->name('verify_google_two');
     Route::post('/settings/uploadlogo', 'admin\SettingsController@uploadlogo')->name('upload_logo');
