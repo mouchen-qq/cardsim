@@ -82,7 +82,7 @@ class OrderController extends Controller
                         'value' => $order->custom_field,
                         'value_checked_name' => $order->field_name,
                     ],
-                    'order_details' => $orderDetails,
+                    'order_details' => [],
                     'status' => $order->status,
                     'reject_reason' => $order->status == 'reject' ? $order->reject_reason : '',
                     'added_details' => $order->status == 'complete' ? $order->notes : '',
@@ -164,11 +164,11 @@ class OrderController extends Controller
                 $result = checkPlayer::bigolive($playerid);
             }elseif ($type == 'hiya') {
                 $result = checkPlayer::hiya($playerid);
-            }elseif ($type == 'ahlan'  || $type == 'oohla') {//xpcard ids
+            }
+            if (empty($result) || $type == 'ahlan'  || $type == 'oohla') {
                 $xpcard = new xpcard();
                 $result = $xpcard->checkplayer($playerid,$type);
             }
-
             if (!empty($result)) {
                 
                 $ret['result'] = 'success';
