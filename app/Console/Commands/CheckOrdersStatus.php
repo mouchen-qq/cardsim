@@ -23,7 +23,7 @@ class CheckOrdersStatus extends Command
     protected $signature = 'check status';
 
     /**
-     * The console command description.
+     * The console command description. 
      *
      * @var string
      */
@@ -134,7 +134,7 @@ class CheckOrdersStatus extends Command
                     }
                 }elseif ($order->provider_api == 'bot_pubg') {
 
-                    $result = pubg::order($order->alt,$order->code);
+                    $result = pubg::order($order->custom_field,$order->api_orderid);
                     Log::info(json_encode($result));
                     $status = json_decode($result, true)['status'] ?? '';
                     $message = json_decode($result, true)['message'] ?? '';

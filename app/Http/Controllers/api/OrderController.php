@@ -23,7 +23,8 @@ class OrderController extends Controller
 
         $status = $request->status;
         if ($status) {
-            $orders->whereIn('status',$status);
+            $statusArray = explode(',', $status);
+            $orders->whereIn('status', $statusArray);
         }
 
         $search = $request->search;
