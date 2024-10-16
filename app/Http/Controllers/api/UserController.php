@@ -82,6 +82,7 @@ class UserController extends Controller
             'name' => $user->name, 
             'email' => $user->email,
             'phone' => $user->phone,
+            'balance' => $user->balance,
             'image' => $user->image_url,
             'email_2fa' => $user->email_auth == 'on' ? true : false,
             'google_2fa' => $user->googlefactor == 1 ? true : false,
