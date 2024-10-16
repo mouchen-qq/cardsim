@@ -22,6 +22,7 @@ class ApiCheckoutOrder
     public function api_checkout(Request $request, $user , $product){
  
         $msg = '';
+        $msg_ar = '';
         $rejected_message = '';
  
         $quantity = $request->quantity ?? 1;
@@ -30,15 +31,18 @@ class ApiCheckoutOrder
         if ($product->company->enable_qty == 'on' && $quantity < $product->company->minimum) {
 
             $msg = 'min Quantity '. $product->company->minimum;
+            $msg_ar = 'أقل كمية '. $product->company->minimum;
             
         }elseif ($product->company->enable_qty == 'on' && $quantity > $product->company->maximum) {
 
             $msg = 'max Quantity '. $product->company->maximum;
+            $msg_ar = 'أقصى كمية '. $product->company->maximum;
             
         }
         if($product->company->enable_field == 'on' && empty($request->field)){
 
             $msg = "custom field can't be empty";
+            $msg_ar = "الحقل الإضافي إجباري";
 
         }
 
@@ -47,6 +51,7 @@ class ApiCheckoutOrder
             $ret['status'] = 'error';
 
             $ret['message'] = $msg;
+            $ret['message_ar'] = $msg_ar;
 
             return response()->json($ret);
         }
@@ -83,6 +88,7 @@ class ApiCheckoutOrder
             $ret['status'] = 'error';
 
             $ret['message'] = 'Your Balance Is Insufficient';
+            $ret['message_ar'] = 'ليس لديك رصيد كافي';
             
             return response()->json($ret);
         }
@@ -149,6 +155,7 @@ class ApiCheckoutOrder
                 $msg = 'Quantity Available In Stock : ' . count($cards);
 
                 $ret['message'] = $msg;
+                $ret['message_ar'] = 'الكمية المتوفرة في المخزون : ' . count($cards);
 
                 return response()->json($ret);
 
@@ -316,6 +323,7 @@ class ApiCheckoutOrder
                     $msg = 'Product Unavailable';
 
                     $ret['message'] = $msg;
+                    $ret['message_ar'] = 'المنتج غير متوفر';
 
                     return response()->json($ret);
 
@@ -419,6 +427,7 @@ class ApiCheckoutOrder
         $ret['status'] = 'success';
 
         $ret['message'] = "Order Created Successfully";
+        $ret['message_ar'] = "تم إنشاء الطلب بنجاح";
 
         $ret['order'] = [
             'created_at' => $order->created_at->format('Y-m-d H:i:s'),

@@ -67,6 +67,7 @@ class ApiController extends Controller
         $ret['status'] = 'error';
 
         $ret['message'] = 'Invalid Or Inactive Product';
+        $ret['message_ar'] = 'الطلب غير متوفر';
         
         return response()->json($ret);
    }
