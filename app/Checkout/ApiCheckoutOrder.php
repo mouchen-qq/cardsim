@@ -247,7 +247,8 @@ class ApiCheckoutOrder
                 ];
                 $result = $foxegame->createOrder($data);
                 
-                if ($result->status == 'success') {
+                if (isset($result->status) && $result->status == 'success') {
+
                     $result = $result->order;
                     $order_status = $result->status ?? '';
                     $api_orderid = $result->order_id ?? '';

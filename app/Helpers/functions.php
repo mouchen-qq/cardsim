@@ -240,6 +240,13 @@ if (!function_exists('order_reject')) {
             $user->update([
                 'balance' => ($user->balance + $total_dolar),
             ]);
+            
+            if ($order->status == 'completed') {
+                $score = $user->level_score - $order->total;
+                $user->update([
+                    'level_score' => $score < 0 ? 0 : $score,
+                ]);
+            }
 
             if ($user->role_as == "customer" && $user->distributor != null && $order->status == 'completed') { 
                 $dist = $user->dist;
@@ -265,12 +272,7 @@ if (!function_exists('order_reject')) {
                 'status' => 'reject',
                 'reject_reason' => $reason
             ]); 
-            
-             $score = $user->level_score - $order->total;
-            $user->update([
-                'level_score' => $score < 0 ? 0 : $score,
-            ]);
-            
+           
             $msg = 'تم رفض الطلب';
 
             $ret['msg'] = 'success';
