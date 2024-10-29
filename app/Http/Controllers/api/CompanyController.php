@@ -43,6 +43,7 @@ class CompanyController extends Controller
                     'name' => $company->name,
                     'category' => $company->category->name ?? null,
                     'image' => $company->image_url,
+                    'status' => $company->status,
                     'notes' => $notes
                 ];
             }

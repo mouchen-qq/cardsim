@@ -6,6 +6,7 @@ use App\Enums\Role;
 use App\Models\AuthLog;
 use App\Models\Service;
 use App\Models\User;
+use App\Models\UsersLogs;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -86,6 +87,7 @@ class UserController extends Controller
             'image' => $user->image_url,
             'email_2fa' => $user->email_auth == 'on' ? true : false,
             'google_2fa' => $user->googlefactor == 1 ? true : false,
+            'dist_custom_earning' => $user->earningSystem == 'on' ? true : false,
             'is_active' => $user->status,
             'created_at' => $user->created_at->format('Y-m-d'),
         ];
@@ -192,4 +194,64 @@ class UserController extends Controller
        
         return response()->json($data);
     }
+
+    
+    public function user_logs(Request $request){
+        $user = $request->user();
+
+        $userLogs = UsersLogs::where('user_id',$user->id)->latest()->paginate(13);
+        
+
+        $data = $userLogs->map(function ($transaction) {
+
+            return [
+                'id' => $transaction->id,
+                'action_id' => $transaction->action_id,
+                'action' => __($transaction->action),
+                'amount' => $transaction->amount,
+                'prev_balance' => $transaction->prev_balance,
+                'new_balance' => $transaction->new_balance,
+            ];
+    });
+   
+        return [
+            'status' => $userLogs->total() > 0 ? true : false,
+            'total' => $userLogs->total(),
+            'data' => $data,
+            'current_page' => $userLogs->currentPage(),
+            'last_page' => $userLogs->lastPage(),
+            'per_page' => $userLogs->perPage(),
+            'from' => $userLogs->firstItem(),
+            'to' => $userLogs->lastItem(),
+        ];
+        
+    }
+
+    public function distributors(Request $request){
+
+        $dists = User::where('role_as','distributor')->where('enable_list','on')->latest()->get();
+
+        $data = $dists->map(function ($dist) {
+
+            return [
+                'id' => $dist->id,
+                'name' => $dist->name,
+                'whatsapp' => 'https://wa.me/'.$dist->phone,
+                'image' => $dist->image_url,
+            ];
+        });
+        if (count($data) > 0) {
+            return response()->json([
+                'status' => true,
+                'data' => $data
+            ]);
+        }else{
+            return response()->json([
+                'status' => false,
+                'message' => 'no dist found' 
+            ]);
+        }
+        
+    }
+ 
 }

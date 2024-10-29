@@ -35,7 +35,10 @@ Route::post('/login/google', 'SocialiteLoginController@api_google_login');
 Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get('/me', 'api\UserController@me');
     Route::post('/logout', 'api\UserController@logout');
-
+    //user log
+    Route::get('/user-logs', 'api\UserController@user_logs');
+    Route::get('/distributors', 'api\UserController@distributors');
+    
     //catgeories
     Route::get('/categories', 'api\CategoryController@index');
 
@@ -49,6 +52,32 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::post('/orders/create', 'api\OrderController@create');
     Route::post('/orders/check-field', 'api\OrderController@check_field');
     Route::get('/orders', 'api\OrderController@index');
+
+    //invoices
+    
+    Route::get('/payment-methods', 'api\InvoiceController@payment_methods');
+    Route::get('/currencies', 'api\InvoiceController@currencies');
+    Route::get('/transactions', 'api\InvoiceController@index');
+    Route::post('/new-transaction', 'api\InvoiceController@submit_transaction');
+    Route::post('/voucher-charge', 'api\InvoiceController@voucher_charge');
+
+    Route::prefix('dist')->middleware(['api.dist'])->group(function () {
+        //clients
+        Route::get('/clients', 'api\dist\CustomersController@index');
+        Route::post('/clients/create', 'api\dist\CustomersController@create');
+        Route::post('/clients/update', 'api\dist\CustomersController@update');
+        //clients orders
+        Route::get('/client-orders', 'api\dist\CustomersController@customer_orders');
+
+        //withdraws
+        Route::get('/withdraws', 'api\dist\WithdrawController@index');
+        Route::post('/withdraws/new', 'api\dist\WithdrawController@create');
+
+        //vouchers
+        Route::get('/vouchers', 'api\dist\VoucherController@index');
+        Route::post('/vouchers/new', 'api\dist\VoucherController@create');
+
+    });
 
     //settings
     Route::get('/settings', 'api\SettingController@index');

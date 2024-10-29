@@ -41,7 +41,7 @@ class OrderController extends Controller
 
         $perPage = $request->perPage ?? 12;
 
-        $orders = $orders->paginate($perPage);
+        $orders = $orders->latest()->paginate($perPage);
         
         $data = $orders->map(function ($order) {
 
@@ -91,6 +91,7 @@ class OrderController extends Controller
         });
        
         return [
+            'status' => $orders->total() > 0 ? true : false,
             'total' => $orders->total(),
             'orders' => $data,
             'current_page' => $orders->currentPage(),

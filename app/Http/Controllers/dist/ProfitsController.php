@@ -112,7 +112,7 @@ class ProfitsController extends Controller
                 'dist_profit' => $user->dist_profit - $request->amount,
             ]);
 
-            return response()->json(['msg' => 'success', 'message' => 'تم إراسل طلب السحب']);
+            return response()->json(['msg' => 'success', 'message' => 'تم إرسل طلب السحب']);
             
         }
     }

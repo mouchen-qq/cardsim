@@ -27,9 +27,9 @@ class ProductController extends Controller
                 
                 $status = 'active';
                 if ($product->visibility != 'active') {
-                    $status = 'unavailable';
+                    $status = 'inactive';
                 }elseif ($product->company->type == 'cards' && $product->productcards->where('status','new')->count() == 0) {
-                    $status = 'out of stock';
+                    $status = 'inactive';
                 }
                 
                 return [
@@ -50,9 +50,11 @@ class ProductController extends Controller
                     'image' => $product->company->image_url
                 ];
             }
-        });
+            
+            return null;
+        })->filter();
 
-        return response()->json($data);
+        return response()->json($data->values());
 
     }
 

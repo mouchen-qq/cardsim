@@ -14,8 +14,10 @@ return new class extends Migration
         Schema::create('withdrawals', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('user_id');
-            $table->string('tracking');
+            $table->string('tracking'); 
             $table->double('amount',8,2);
+            $table->double('prev_balance');
+            $table->double('new_balance');
             $table->mediumText('notes');
             $table->enum('status', ['waiting', 'completed', 'rejected']);
             $table->timestamps();

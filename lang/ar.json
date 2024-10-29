@@ -10,5 +10,13 @@
     "If you did not create an account, no further action is required.":"إذا لم تقم بإنشاء حساب، فلا يلزم اتخاذ أي إجراء آخر.",
     "If you're having trouble clicking the button":"إذا كنت تواجه مشكلة في النقر على الزر، فانسخ عنوان الرابط اسفله",
     "into your web browser:":"في متصفح الويب الخاص بك:",
-    "Regards":"تحياتي"
+    "Regards":"تحياتي",
+    "neworder" :"طلب جديد",
+    "rejectedorder" :"تعويض على طلبية",
+    "byvoucher" :"الشحن بقسيمة",
+    "addsolde" :"إضافة رصيد",
+    "substractsolde" :"سحب رصيد",
+    "newdeposit" :"إيداع جديد",
+    "canceldeposit" :"إيداع ملغى تم قبوله مسبقا",
+    "complteRorder" :"طلب مكتمل تم رفضه مسبقا"
 }
