@@ -72,6 +72,6 @@ class Kernel extends HttpKernel
         'status' => \App\Http\Middleware\CheckStatus::class,
         'api.token' => \App\Http\Middleware\ApiTokenStatus::class,
         'G2fa' => \App\Http\Middleware\CheckGoogle2FA::class,
-        'api.dist' => \App\Http\Middleware\api\CheckDist::class,
+        'api.dist' => \App\Http\Middleware\Api\CheckDist::class,
     ];
 }
