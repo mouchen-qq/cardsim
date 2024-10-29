@@ -172,6 +172,7 @@ class CustomersController extends Controller
                 'tracking' => $order->tracking,
                 'product_name' => $order->product->name ?? '',
                 'order_total' => $order->total,
+                'profit' => $order->dist_profit,
                 'status' => 'completed',
                 'created_at' => $order->created_at->format('Y-m-d H:i:s')
             ];
