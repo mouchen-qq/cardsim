@@ -171,6 +171,7 @@ class CustomersController extends Controller
                 'id' => $order->id,
                 'tracking' => $order->tracking,
                 'product_name' => $order->product->name ?? '',
+                'user' => $order->user->name ?? '',
                 'order_total' => $order->total,
                 'profit' => $order->dist_profit,
                 'status' => 'completed',
