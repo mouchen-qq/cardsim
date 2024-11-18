@@ -50,6 +50,9 @@ class VoucherController extends Controller
         return [
             'status' => $vouchers->total() > 0 ? true : false,
             'total' => $vouchers->total(),
+            'total_count' => Vouchers::where('buyer_id',$user->id)->where('type','dist')->count(),
+            'used' => Vouchers::where('buyer_id',$user->id)->where('type','dist')->where('status','used')->count(),
+            'not_used' => Vouchers::where('buyer_id',$user->id)->where('type','dist')->where('status','new')->count(),
             'data' => $data,
             'current_page' => $vouchers->currentPage(),
             'last_page' => $vouchers->lastPage(),
