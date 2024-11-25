@@ -90,6 +90,15 @@ class UserController extends Controller
             'google_2fa' => $user->googlefactor == 1 ? true : false,
             'dist_custom_earning' => $user->earningSystem == 'on' ? true : false,
             'is_active' => $user->status,
+            'level' => [
+                'name' => user_level()['current']->name ?? '',
+                'my_score' => auth()->user()->level_score ?? '',
+                'image' => user_level()['current']->image_url ?? '',
+                'target' => user_level()['current']->target ?? '',
+                'safe_target' => user_level()['current']->low_target ?? '',
+                'next_level_name' => user_level()['next']->name ?? '',
+                'next_level_image' => user_level()['next']->image_url ?? '',
+            ],
             'created_at' => $user->created_at->format('Y-m-d'),
         ];
 

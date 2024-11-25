@@ -82,7 +82,9 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     //settings
     Route::get('/settings', 'api\SettingController@index');
 });
-
+//Info apis
+Route::get('/levels-info', 'api\SettingController@levels_info');
+Route::get('/custom-page/{slug}', 'api\SettingController@get_page');
 
 //SIMPLE API 
 
