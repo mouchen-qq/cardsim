@@ -270,17 +270,6 @@ class UserPanel
                 <td class="dark:text-gray-200 pr-2 py-3">'.$data->custom_field.'</td>
              </tr>';
         }
-        if (!empty($data->result_cards)) {
-            $return .= '<tr>
-            <td class="dark:text-gray-200 font-medium"> الرمز :</td>
-            <td class="dark:text-gray-200 pr-2 py-3">';
-            
-            foreach ($data->result_cards as $cards) {
-                $return .=  $cards. '<br>';
-            }
-            $return .= '</td></tr>';
-           
-        }
         if (count($data->orderItems) > 0) {
             $return .= '<tr>
                 <td class="dark:text-gray-200 font-medium">بيانات إضافية :</td>

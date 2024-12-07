@@ -51,10 +51,10 @@ class Roodcard
                 return [ 
                     'id' => $product['id'] ?? null,
                     'name' => $product['name'] ?? 'بدون إسم',
-                    'price' => $product['price'] ?? 0,
+                    'price' => $product['sale_price'] ?? 0,
                     'available' => $product['available'] ?? true,
                 ];
-            }, $response);
+            }, $response['products']);
         });
     }
 

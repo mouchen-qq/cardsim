@@ -12,8 +12,6 @@ use Illuminate\Http\Request;
 use App\Models\Blackuser;
 use Illuminate\Support\Facades\Auth;
 use App\Apis\Helper\ApiTrait;
-use App\Apis\SmsProviders;
-use App\Models\ApiProvider;
 use App\Models\OrderItem;
 use Illuminate\Support\Str;
 

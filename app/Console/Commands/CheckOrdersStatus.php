@@ -5,7 +5,6 @@ use App\Models\Orders;
 use Illuminate\Console\Command;
 use App\Apis\Helper\ApiTrait;
 use App\Models\JobOrder;
-use App\Models\MergeOrders;
 use Illuminate\Support\Facades\Log;
 
 class CheckOrdersStatus extends Command

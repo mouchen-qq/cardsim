@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('products', function (Blueprint $table) {
-            $table->string('type');
+            $table->string('type')->default('manually');
             $table->double('for_quantity')->default(1);
             $table->string('automatic_choose_lowest_price')->default('active');
             $table->string('enable_stock')->default('inactive');

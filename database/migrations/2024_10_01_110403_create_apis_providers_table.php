@@ -15,7 +15,7 @@ return new class extends Migration
             $table->increments('id');
             $table->string('name');
             $table->string('url');
-            $table->string('token');
+            $table->text('token');
             $table->string('type');
             $table->string('status')->default('active');
             $table->string('sync_price_status')->default('active');
