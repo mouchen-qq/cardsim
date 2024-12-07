@@ -324,6 +324,7 @@ div#data_table_paginate {
     padding: 8px 16px;
     border-top-left-radius: 8px;
     border-bottom-left-radius: 8px;
+    z-index: 1;
 }
 .allproducts .ul label .product_price {
     position: absolute;

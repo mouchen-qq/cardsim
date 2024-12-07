@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\admin;
 
-use App\apis\pubg;
+use App\apiss\pubg;
 use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\Settings;

@@ -14,7 +14,7 @@
         </div>
         <div class="box-body">
           <div class="mb-3">
-            @include('admin.apiproviders.template.nav') 
+            @include('admin.apiproviderss.template.nav') 
            </div>
           <div class="overflow-auto">
             <div class="overflow-auto">
@@ -41,29 +41,7 @@
                             <td><input @checked($item->status == 'active') name="status" value="active" data-model="App\Models\CustomApis" data-id="{{$item->id}}" type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5 change_data_status"></td>
                             <td> {{$item->name}} </td>
                             <td style="direction: ltr; text-align: right;">
-                              @php
-                                $balance = 'غير متوفر';
-                                if ($item->name == 'xpcard') {
-                                  $api = new App\apis\xpcard();
-                                  $balance = $api->getBalance();
-                                }elseif($item->name == 'roodcard'){
-                                    $api = new App\apis\roodcard();
-                                  $balance = $api->getBalance();
-                                }elseif($item->name == 'mzg'){
-                                    $api = new App\apis\mzg();
-                                  $balance = $api->getBalance();
-                                  $balance = $balance['balance'] ?? '';
-                                 
-                                }elseif($item->name == 'foxegame'){
-                                    $api = new App\apis\foxegame();
-                                  $balance = $api->getBalance();
-                                  $balance = $balance['balance'] ?? '';
-                                 
-                                }elseif($item->name == 'smsactivate' || $item->name == 'smshub'){
-                                    $balance = App\apis\smsnumbers\smsnumbers::getBalance($item->url,$item->token);
-                                }
-                              @endphp
-                            {{$balance}}
+                              
                             </td>
                             <td>{{$item->products->count() ?? 0 }} منتج</td>
                             <td >{!! $item->automatic_every == 'none' ? 'بدون' : $item->automatic_every . ' دقائق ' !!}</td>

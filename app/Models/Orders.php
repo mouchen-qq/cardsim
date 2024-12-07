@@ -16,7 +16,7 @@ class Orders extends Model
 
      *
 
-     * @var array
+     * @var array 
  
      */
 
@@ -65,5 +65,20 @@ class Orders extends Model
     protected $casts = [      
         'result_cards' => 'array'
     ];
+
+    public function orderItems()
+    {
+        return $this->hasMany(OrderItem::class,'order_id');
+    }
+
+    public function apiLogs()
+    {
+        return $this->hasMany(ApiLog::class,'order_id');
+    }
+
+    public function apiOrderDetail()
+    {
+        return $this->hasMany(ApiOrderDetail::class,'order_id');
+    }
 
 }

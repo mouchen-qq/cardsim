@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers\admin;
 
+use App\Apis\Helper\ApiConfig;
+use App\Apis\SmsProviders;
 use Validator;
 use App\Models\User;
 use App\Models\Cities;
-use App\apis\xpcard;
 use App\Models\Levels;
 use App\Models\Company;
 use App\Models\Products;
@@ -15,10 +16,11 @@ use App\Models\A2zproviders;
 use App\Models\CustomApis;
 use Illuminate\Http\Request;
 use App\Helpers\AdminPanel;
-use App\apis\smsnumbers\smsnumbers;
 use App\Http\Controllers\Controller;
-use App\apis\apiproviders\apiproviders;
+use App\Models\ApiProvider;
+use App\Models\ProductApi;
 use App\Models\ProductLevels;
+use Closure;
 
 class ProductsController extends Controller
 {
@@ -92,15 +94,14 @@ class ProductsController extends Controller
     public function create()
     {
         
-      $this->authorize('create',Products::class);
-      $cities = Cities::latest()->get();
-      $levels = Levels::all();
+        $this->authorize('create',Products::class);
+        $cities = Cities::latest()->get();
+        $levels = Levels::all();
         $users = User::all();
         $companies = Company::all();
-         $smmproviders = Smmproviders::where('status','active')->latest()->get();
-        $a2zproviders = A2zproviders::where('status','active')->latest()->get();
-        $customApis = CustomApis::where('status','active')->latest()->get();
-        return view('admin.products.create',compact('companies','users','smmproviders','cities','levels','a2zproviders','customApis'));
+        $apiProviders = ApiProvider::where('status','active')->where('type','!=','SmsProviders')->latest()->get();
+        
+        return view('admin.products.create',compact('companies','users','apiProviders','cities','levels'));
     }
 
     /**
@@ -110,14 +111,33 @@ class ProductsController extends Controller
     {
         $this->authorize('create',Products::class);
 
+        $this->authorize('create',Products::class);
+  
         $validator = Validator::make($request->all(), [
 
             'name'=>'required',
             'company_id'=>'required',
+            'type'=>'required',
             'cost_price'=>'required|numeric|min:0',
             'profit_rate' => 'nullable|numeric|min:0',
-            'sale_price'=>'required|numeric|gt:0'
+            'sale_price'=>'required|numeric|gt:0',
+            'for_quantity'=>'required|numeric|gt:0',
+            'minimum' => [
+                function (string $attribute, mixed $value, Closure $fail) use($request) {
+                    if ($request->enable_qty == 'on' && $value < 1) {
+                        $fail('وجب إدخال قيمة اكبر من 0');
+                    }
+                },
+            ],
+            'maximum' => [
+                function (string $attribute, mixed $value, Closure $fail) use($request) {
+                    if ($request->enable_qty == 'on' && $value < 1) {
+                        $fail('وجب إدخال قيمة اكبر من 0');
+                    }
+                },
+            ]
         ]);
+
         if ($validator->fails()) {
 
             $msg = '';
@@ -127,7 +147,7 @@ class ProductsController extends Controller
             $ret['msg'] = 'warning';
 
             $ret['message'] = $msg;
-            
+             
             return response()->json($ret);
 
         }else{
@@ -135,8 +155,10 @@ class ProductsController extends Controller
          
             $product = Products::create($request->all());
            
-            if ($product) {
-                if (!empty($request->custom_user)) {
+            if ($product) { // i need make it single function to avoid duplicate
+
+               //USERS CUSTOM PRICES --------------------------------------------------
+               if (!empty($request->custom_user)) {
                     $custom_users = $request->custom_user;
                     $custom_prices = $request->custom_price;
                     for($count = 0; $count<count($custom_users); $count++){
@@ -151,24 +173,53 @@ class ProductsController extends Controller
                             ]);
                         }
                     }
-                
                 }
 
-                $levels = $request->post('levels');
-        
-                if (!empty($levels)) {
-                    foreach ($levels as $key => $level) {
-                        if (!empty($level)) {
+                //PRODUCT LEVELS --------------------------------------------------
+                if (!empty($request->level_value)) {
+                    $level_ids = $request->level_id;
+                    $level_types = $request->level_type;
+                    $level_values = $request->level_value;
+                    for($count = 0; $count<count($level_values); $count++){
+                        $custom_id = $level_ids[$count];
+                        $custom_type = $level_types[$count];
+                        $custom_value = $level_values[$count];
+
+                        if (!empty($custom_value) && !empty($custom_type)) {
                             ProductLevels::create([
                                 'product_id' => $product->id,
-                                'level_id' => $key,
-                                'level_price' => $level,
+                                'level_id' => $custom_id,
+                                'level_type' => $custom_type,
+                                'level_price' => $custom_value,
                             ]);
                         }
-                        
                     }
                 }
-                return response()->json(['msg' => 'success', 'message' => 'good']);
+
+                if (($product->type == 'apis')) {
+                    if (!empty($request->panel_api_product_id)) {
+                        for($count = 0; $count<count($request->panel_api_product_id); $count++){
+                            ProductApi::create([
+                                'product_id' => $product->id,
+                                'provider_name' => $request->panel_api_provider[$count],
+                                'provider_product_id' => $request->panel_api_product_id[$count],
+                                'provider_product_name' => $request->panel_api_product_name[$count],
+                                'panel_api_for_quantity' => $request->panel_api_for_quantity[$count] > 0 ? $request->panel_api_for_quantity[$count] : 1,
+                                'price' => $request->panel_api_price[$count],
+                                'available' => $request->panel_api_available[$count],
+                                'default' => $request->panel_api_default[$count],
+                                'status' => $request->panel_api_status[$count],
+                                'reponde' => $request->panel_api_reponde[$count],
+                                'reject' => $request->panel_api_reject[$count],
+                            ]);
+                        }
+                    }
+
+                }
+                
+               
+                
+                return response()->json(['msg' => 'success', 'message' => 'good', 'id' => $product->id]);
             }
             return response()->json(['msg' => 'warning', 'message' => 'Data Gagal']);
         }
@@ -191,22 +242,18 @@ class ProductsController extends Controller
      */
     public function edit(string $id)
     {
-
-        
         $product = Products::find($id);
         $this->authorize('update',$product);
         $cities = Cities::latest()->get();
         $levels = Levels::all();
         $users = User::all();
-         $smmproviders = Smmproviders::where('status','active')->latest()->get();
-        $a2zproviders = A2zproviders::where('status','active')->latest()->get();
-        $customApis = CustomApis::where('status','active')->latest()->get();
+        $apiProviders = ApiProvider::where('status','active')->where('type','!=','SmsProviders')->latest()->get();
 
         $companies = Company::all();
     
         if ($product) {
             $userprices = UserPrices::where('product_id',$product->id)->get();
-            return view('admin.products.edit',compact('product','companies','users','userprices','smmproviders','cities','levels','a2zproviders','customApis'));
+            return view('admin.products.edit',compact('product','companies','users','userprices','apiProviders','cities','levels'));
         }
         return redirect()->route('admin.products.index');
     }
@@ -221,9 +268,25 @@ class ProductsController extends Controller
 
             'name'=>'required',
             'company_id'=>'required',
+            'type'=>'required',
             'cost_price'=>'required|numeric|min:0',
             'profit_rate' => 'nullable|numeric|min:0',
-            'sale_price'=>'required|numeric|gt:0'
+            'sale_price'=>'required|numeric|gt:0',
+            'for_quantity'=>'required|numeric|gt:0',
+            'minimum' => [
+                function (string $attribute, mixed $value, Closure $fail) use($request) {
+                    if ($request->enable_qty == 'on' && $value < 1) {
+                        $fail('وجب إدخال قيمة اكبر من 0');
+                    }
+                },
+            ],
+            'maximum' => [
+                function (string $attribute, mixed $value, Closure $fail) use($request) {
+                    if ($request->enable_qty == 'on' && $value < 1) {
+                        $fail('وجب إدخال قيمة اكبر من 0');
+                    }
+                },
+            ]
         ]);
        
         if ($validator->fails()) {
@@ -247,6 +310,7 @@ class ProductsController extends Controller
             }
             $product->update($request->all());
             if ($product) {
+                //USERS CUSTOM PRICES --------------------------------------------------
                 UserPrices::where('product_id',$product->id)->delete();
                 if (!empty($request->custom_user)) {
                     $custom_users = $request->custom_user;
@@ -263,24 +327,57 @@ class ProductsController extends Controller
                             ]);
                         }
                     }
-                   
                 }
+ 
+                 //PRODUCT LEVELS --------------------------------------------------
+               
                 ProductLevels::where('product_id',$product->id)->delete();
-                $levels = $request->post('levels');
-                if (!empty($levels)) {
-                    foreach ($levels as $key => $level) {
-                        if (!empty($level)) {
+                if (!empty($request->level_value)) {
+                    $level_ids = $request->level_id;
+                    $level_types = $request->level_type;
+                    $level_values = $request->level_value;
+                    for($count = 0; $count<count($level_values); $count++){
+                        $custom_id = $level_ids[$count];
+                        $custom_type = $level_types[$count];
+                        $custom_value = $level_values[$count];
+
+                        if (!empty($custom_value) && !empty($custom_type)) {
                             ProductLevels::create([
                                 'product_id' => $product->id,
-                                'level_id' => $key,
-                                'level_price' => $level,
+                                'level_id' => $custom_id,
+                                'level_type' => $custom_type,
+                                'level_price' => $custom_value,
                             ]);
                         }
-                        
                     }
                 }
+                
+                //PRODUCT API PANEL -------------------------------------------------
+                
+                if (($product->type == 'apis')) {
 
-                return response()->json(['msg' => 'success', 'message' => 'good']);
+                    ProductApi::where('product_id',$product->id)->delete();
+                    if (!empty($request->panel_api_product_id)) {
+                        for($count = 0; $count<count($request->panel_api_product_id); $count++){
+                            ProductApi::create([
+                                'product_id' => $product->id,
+                                'provider_name' => $request->panel_api_provider[$count],
+                                'provider_product_id' => $request->panel_api_product_id[$count],
+                                'provider_product_name' => $request->panel_api_product_name[$count],
+                                'panel_api_for_quantity' => $request->panel_api_for_quantity[$count] > 0 ? $request->panel_api_for_quantity[$count] : 1,
+                                'price' => $request->panel_api_price[$count],
+                                'available' => $request->panel_api_available[$count],
+                                'default' => $request->panel_api_default[$count],
+                                'status' => $request->panel_api_status[$count],
+                                'reponde' => $request->panel_api_reponde[$count],
+                                'reject' => $request->panel_api_reject[$count],
+                            ]);
+                        }
+                    }
+
+                }
+
+                return response()->json(['msg' => 'success', 'message' => 'good', 'id' => $product->id]);
             }
             return response()->json(['msg' => 'warning', 'message' => 'Data Gagal']);
         }
@@ -301,97 +398,63 @@ class ProductsController extends Controller
         }
         return redirect()->route('admin.products.index');
     }
-    
+    public function GetNumberProducts(Request $request)
+    {
+        $apiProvider = ApiProvider::where('name',$request->provider)->first();
+        if ($apiProvider) {
+            $api = new SmsProviders($apiProvider);
+            $products_json = $api->getProducts();
+            if (!empty($products_json)) {
+                $data = '<label class="ti-form-label mb-0">إختر الدولة </label>';
+                $data .= '<select name="api_number_country" class="ti-form-select select2 api_number_country">';
+                $data .= '<option value="">إختر ...</option>';
+                foreach ($products_json as $product){
+                    $data .= '<option title="Price: '. $product['price'] .' - Status: '. ($product['available'] ? 'available' : 'not available') .'" data-name="'. $product['name'] .'" data-available="'. $product['available'] .'" data-price="'. $product['price'] .'" value="'.$product['id'].'">'.$product['name'].'</option>';
+                }
+                $data .= '</select>';
+                
+                                
+                                  
+                                  
+                                
+                return response()->json(['msg' => 'success', 'message' => $data]);
+            }else{
+                return response()->json(['msg' => 'warning', 'message' => 'خطأ فالإتصال']);
+            }
+            
+        }
+        return response()->json(['msg' => 'warning', 'message' => 'حصل خطأ ما']);
+
+    }
     public function GetApiProducts(Request $request)
     {
-        $product = (object)[
-            'api_productid' => null,
-            'api_number_service' => null,
-            'api_number_country' => null,
-        ];
-        if (!empty($request->product) && is_numeric($request->product)) {
-            $product = Products::find($request->product);
+        $apiProvider = ApiProvider::find($request->provider);
+        if ($apiProvider) {
+            
+            $api = ApiConfig::initializeApi($apiProvider);
+
+            if ($api) {
+                $products_json = $api->getProducts(); 
+                if (!empty($products_json)) {
+                    $data = '<div class="space-y-2"><label class="ti-form-label mb-0 ">منتجات : <b>'. $apiProvider->name .'</b></label>
+                    <select name="" class="ti-form-select choices-apis" data-trigger id="choices-apis">
+                    <option value="">إختر المنتج ...</option>';
+                    foreach ($products_json as $product){
+                        $data .= '<option title="Price: '. $product['price'] .' - Status: '. ($product['available'] ? 'available' : 'not available') .'" data-name="'. $product['name'] .'" data-available="'. $product['available'] .'" data-price="'. $product['price'] .'" value="'.$product['id'].'">'.$product['name'].'</option>';
+                    }
+                    $data .= '</select></div>';
+
+                    return response()->json(['msg' => 'success', 'message' => $data]);
+                }else{
+                    return response()->json(['msg' => 'warning', 'message' => 'خطأ فالإتصال']);
+                }
+            }else{
+                return response()->json(['msg' => 'warning', 'message' => 'يرجى التحقق من ملفات API']);
+            }
+            
+            
         }
-        
-        $data = '';
-        $smmproviders = Smmproviders::select('name')->pluck('name')->toArray();
-        $a2zproviders = A2zproviders::select('name')->pluck('name')->toArray();
-        
-        if ($request->value == 'xpcard') {
-            $data = '<label class="ti-form-label mb-0 ">منتجات : <b>XP Card</b></label>
-            <select name="api_productid" class="ti-form-select choices-apis" data-trigger id="choices-apis">
-              <option value="">إختر المنتج ...</option>';
-            $data .= xpcard_products($product->api_productid);
-            $data .= '</select>';
-       
-        }elseif ($request->value == 'roodcard') {
-            $data = '<label class="ti-form-label mb-0 ">منتجات : <b>RoodCard</b></label>
-            <select name="api_productid" class="ti-form-select choices-apis" data-trigger id="choices-apis">
-              <option value="">إختر المنتج ...</option>';
-            $data .= roodcard_products($product->api_productid);
-            $data .= '</select>';
-        }elseif ($request->value == 'foxegame') {
-            $data = '<label class="ti-form-label mb-0 ">منتجات : <b>Fox E Game</b></label>
-            <select name="api_productid" class="ti-form-select choices-apis" data-trigger id="choices-apis">
-              <option value="">إختر المنتج ...</option>';
-            $data .= foxegame_products($product->api_productid);
-            $data .= '</select>';
-        }elseif ($request->value == 'mzg') {
-            $data = '<label class="ti-form-label mb-0 ">منتجات : <b>mzg</b></label>
-            <select name="api_productid" class="ti-form-select choices-apis" data-trigger id="choices-apis">
-              <option value="">إختر المنتج ...</option>';
-            $data .= mzg_products($product->api_productid);
-            $data .= '</select>';
-        }elseif ($request->value == 'smsactivate') {
-            $data ='<div class="col-span-2 grid md:grid-cols-2 gap-4">';
-                $data .= '<div class="space-y-2 mb-5 api_productsid oduration-300 ">';
-                    $data .= '<label class="ti-form-label mb-0">إختر الحدمة  </label>';
-                    $data .= '<select name="api_number_service" class="ti-form-select choices-apis" data-trigger >';
-                    $data .= '<option value="">إختر الحدمة ...</option>';
-                    $data .= smsnumber_services($product->api_number_service);
-                    $data .= '</select>';
-                $data .= '</div>';
-                $data .= '<div class="space-y-2 mb-5 api_productsid duration-300 load_api_data">';
-                    $data .= '<label class="ti-form-label mb-0">إختر الدولة </label>';
-                    $data .= '<select name="api_number_country" class="ti-form-select choices-apis1" data-trigger >';
-                        $data .= '<option value="">إختر الدولة ...</option>';
-                        $data .= smsnumber_country(get_custom_api_data('smsactivate')->url,get_custom_api_data('smsactivate')->token,$product->api_number_country);
-                    $data .= '</select>';
-                $data .= '</div>'; 
-            $data .='</div>';
-        }elseif ($request->value == 'smshub') {
-            $data ='<div class="col-span-2 grid md:grid-cols-2 gap-4">';
-                $data .= '<div class="space-y-2 mb-5 api_productsid oduration-300 ">';
-                    $data .= '<label class="ti-form-label mb-0">إختر الحدمة  </label>';
-                    $data .= '<select name="api_number_service" class="ti-form-select choices-apis" data-trigger >';
-                    $data .= '<option value="">إختر الحدمة ...</option>';
-                    $data .= smsnumber_services($product->api_number_service);
-                    $data .= '</select>';
-                $data .= '</div>';
-                $data .= '<div class="space-y-2 mb-5 api_productsid duration-300 load_api_data">';
-                    $data .= '<label class="ti-form-label mb-0">إختر الدولة </label>';
-                    $data .= '<select name="api_number_country" class="ti-form-select choices-apis1" data-trigger >';
-                        $data .= '<option value="">إختر الدولة ...</option>';
-                        $data .= smsnumber_country(get_custom_api_data('smshub')->url,get_custom_api_data('smshub')->token,$product->api_number_country);
-                    $data .= '</select>';
-                $data .= '</div>';
-            $data .='</div>';
-        }elseif (!empty($request->value) && in_array($request->value,$smmproviders)) {
-            $smmproviders = Smmproviders::where('name',$request->value)->first();
-            $data = '<label class="ti-form-label mb-0 ">منتجات : <b>'. $smmproviders->name .'</b></label>
-            <select name="api_productid" class="ti-form-select choices-apis" data-trigger id="choices-apis">
-              <option value="">إختر المنتج ...</option>';
-            $data .= smmapi_products($smmproviders->url,$smmproviders->token,$product->api_productid);
-            $data .= '</select>';
-        }elseif (!empty($request->value) && in_array($request->value,$a2zproviders)) {
-            $a2zproviders = A2zproviders::where('name',$request->value)->first();
-            $data = '<label class="ti-form-label mb-0 ">منتجات : <b>'. $a2zproviders->name .'</b></label>
-            <select name="api_productid" class="ti-form-select choices-apis" data-trigger id="choices-apis">
-              <option value="">إختر المنتج ...</option>';
-            $data .= a2zapi_products($a2zproviders->url,$a2zproviders->token,$product->api_productid);
-            $data .= '</select>';
-        }
-        return $data;
+        return response()->json(['msg' => 'warning', 'message' => 'حصل خطأ ما']);
     }
     public function change_data_visibility(Request $request)
     {
@@ -426,6 +489,31 @@ class ProductsController extends Controller
         }
         $usersprices = $usersprices->latest()->paginate(20);
         return view('admin.products.customprices',compact('usersprices','products','users'));
+    }
+    public function product_sync_api(Request $request)
+    {
+
+        $apiProvider = ApiProvider::where('name',$request->provider_name)->first();
+        if (!$apiProvider) {
+            return response()->json(['msg' => 'danger', 'message' => ' لم يتم ايجاد المزود ' . $request->provider_name]);
+        }
+        $api = ApiConfig::initializeApi($apiProvider);
+        if (!$api) {
+            return response()->json(['msg' => 'danger', 'message' => 'حصل خطأ فالإتصال بالمزود']);
+        }
+        $products_json = $api->getProducts();
+
+        $provider_id = $request->provider_product_id;
+
+        $filteredArray = array_filter($products_json, function($product) use ($provider_id) {
+            return $product['id'] == $provider_id;
+        });
+        $filteredArray = array_shift($filteredArray) ?? '';
+
+        if (!empty($filteredArray)) {
+            return response()->json(['msg' => 'success', 'message' => 'تم تحديت البيانات', 'data' => $filteredArray]);
+        }
+        return response()->json(['msg' => 'danger', 'message' => 'لم يتم إيجاد المنتج']);
     }
 
 }

@@ -168,13 +168,13 @@ class AdminPanel {
                                 <a href="'.route('admin.companies.edit', $item->company->id).'" target="_blank">'.$item->company->name.'</a>
                             </div>
                             <div class="order-product">';
-                            if ($item->company->type == 'manually') {
+                            if ($item->type == 'manually') {
                                 $return .= '<span>تعامل يدوي</span>';
-                            }elseif ($item->company->type == 'apis') {
+                            }elseif ($item->type == 'apis') {
                                 $return .= '<span>apis</span><br><span>'.$item->selected_api.'</span>';
-                            }elseif ($item->company->type == 'numbers') {
+                            }elseif ($item->type == 'numbers') {
                                 $return .= '<span>أرقام</span><br><span>'.$item->selected_api.'</span>';
-                            }else {
+                            }elseif ($item->type == 'cards') {
                                 $return .= '<span >قسائم</span><br><span class="'. ($item->productcards->where('status','new')->count() == 0 ? 'text-danger' : 'text-success') .'">'.$item->productcards->where('status','new')->count() . '/' . $item->productcards->count().'</span>';
                             }
 

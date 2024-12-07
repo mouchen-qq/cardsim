@@ -6,7 +6,6 @@ use Validator;
 use App\Models\A2zproviders;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use App\apis\a2zproviders\ApiA2zProviders;
 
 class A2zproviderController extends Controller
 {
@@ -17,7 +16,7 @@ class A2zproviderController extends Controller
     {
         $this->authorize('view-any',A2zproviders::class);
         $providers = A2zproviders::latest()->get();
-        return view('admin.apiproviders.a2zproviders.index',compact('providers'));
+        return view('admin.apiproviderss.a2zproviders.index',compact('providers'));
     }
 
     /**
@@ -26,7 +25,7 @@ class A2zproviderController extends Controller
     public function create()
     {
         $this->authorize('create',A2zproviders::class);
-        return view('admin.apiproviders.a2zproviders.create');
+        return view('admin.apiproviderss.a2zproviders.create');
     }
 
     /**
@@ -88,7 +87,7 @@ class A2zproviderController extends Controller
         $this->authorize('update',$smmprovider);
         
         if ($smmprovider) {
-            return view('admin.apiproviders.a2zproviders.edit',compact('smmprovider'));
+            return view('admin.apiproviderss.a2zproviders.edit',compact('smmprovider'));
         }
         return redirect()->route('admin.a2zproviders.index');
     }

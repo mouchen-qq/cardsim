@@ -5,11 +5,11 @@ namespace App\Http\Controllers\user;
 use Cookie;
 use App\Models\Orders;
 use App\Models\Slider;
-use App\apis\xpcard;
+use App\Apis\Xpcard;
 use App\Models\Alerts;
 use App\Models\Company;
 use App\Models\Currency;
-use App\apis\checkPlayer;
+use App\Apis\checkPlayer;
 use App\Models\Categories;
 use App\Helpers\UserPanel;
 use App\Models\TextSlider;
@@ -158,7 +158,7 @@ class DashboardController extends Controller
                     $result = checkPlayer::hiya($request->value);
                 }
             }elseif ($company->check_player_api == 'xpcard') {
-                $xpcard = new xpcard();
+                $xpcard = new Xpcard();
                 $result = $xpcard->checkplayer($request->value,$company->check_player_type);
             }
             if (!empty($result)) {

@@ -24,17 +24,26 @@ class Products extends Model
         'company_id',
         'name', 
         'cost_price', 
-        'profit_rate',
+        'profit_rate', 
         'sale_price', 
-        'selected_api', 
         'api_productid', 
+        'selected_api', 
         'api_number_service', 
-        'api_number_country', 
+        'api_number_country',  
+        'api_number_country_name',
+        'type', 
+        'enable_qty',
+        'minimum', 
+        'maximum',
         'status', 
         'visibility',
         'cities_visibility',
         'sortby',
-        'selected_cities'
+        'selected_cities',
+        'for_quantity',
+        'automatic_choose_lowest_price',
+        'enable_stock',
+        'stock'
 
     ];
 
@@ -64,6 +73,11 @@ class Products extends Model
     public function userprice()
     {
         return $this->hasMany(UserPrices::class,'product_id');
+    }
+
+    public function productApi()
+    {
+        return $this->hasMany(ProductApi::class,'product_id');
     }
 
 }

@@ -21,6 +21,7 @@ class ProductLevels extends Model
     protected $fillable=[
         'product_id',
         'level_id',
+        'level_type',
         'level_price'
     ];
 

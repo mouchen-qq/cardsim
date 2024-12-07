@@ -214,7 +214,7 @@
                   <label for="out_of_stock" class="">نفد من المخزون (أقل من 5 قطع)</label>
                 </div>
               </div>
-              <div class="md:flex justify-between mb-2 mt-2 " style="flex-direction: row-reverse;padding: 0 9px;">
+              <div class="md:flex justify-between" style="flex-direction: row-reverse;">
                 <div class="flex mb-2">
                   <input autocomplete="off"  type="text" class="table_search_users pt-2 pb-2 md:w-72 w-100 ti-form-input " name="filer_search" placeholder="بحت" >
                   <select name="show_all" id="" class="table_per_page ti-form-select md:w-28 w-24 text-xs mr-2">
@@ -226,7 +226,7 @@
                   </select>
                 </div>
                 <div class="actions">
-                  <button type="button" class="ti-btn ti-btn-danger sort_button"><svg class="w-5 h-5" data-slot="icon" fill="none" stroke-width="1.5" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M3 4.5h14.25M3 9h9.75M3 13.5h5.25m5.25-.75L17.25 9m0 0L21 12.75M17.25 9v12"></path> </svg></button>
+                  
                 </div>
               </div>
               <div class="order_loader" style="display: none">
@@ -273,6 +273,8 @@ $('.drag_company').sortable({
     onSort: reportActivity,
     disabled: !isSortableEnabled
 }); 
+$('.actions').html('<button type="button" class="ti-btn ti-btn-light ti-btn-primary sort_button"><svg class="w-5 h-5" data-slot="icon" fill="none" stroke-width="1.5" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M3 4.5h14.25M3 9h9.75M3 13.5h5.25m5.25-.75L17.25 9m0 0L21 12.75M17.25 9v12"></path> </svg> ترتيب</button>')
+
 $('html').on('click','.sort_button',function () {
   isSortableEnabled = !isSortableEnabled;
   $('.drag_company').sortable('option', 'disabled', !isSortableEnabled);

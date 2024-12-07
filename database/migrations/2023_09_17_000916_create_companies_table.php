@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('image');
             $table->integer('category_id');
-            $table->string('type');
+            //$table->string('type');
             $table->string('enable_qty');
             $table->string('enable_field');
             $table->string('custom_field')->nullable();

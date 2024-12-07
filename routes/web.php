@@ -41,6 +41,7 @@ Route::get('/googlecallback', 'SocialiteLoginController@handleProviderCallback')
 
 Route::prefix('admin')->middleware(['isAdmin','last.seen','status','2fa','G2fa'])->name('admin.')->group(function () {
     Route::get('/', 'admin\DashboardController@index')->name('home');
+    Route::post('/charts', 'admin\DashboardController@charts')->name('charts');
     //notes
     Route::get('/users/last-logins', 'admin\UserController@users_last_login')->name('users_last_login');
     Route::get('/users/inactive-users', 'admin\UserController@users_inactive')->name('users_inactive');
@@ -60,12 +61,17 @@ Route::prefix('admin')->middleware(['isAdmin','last.seen','status','2fa','G2fa']
     //companies
     Route::resource('/companies', 'admin\CompanyController');
     //PRODUCTS ROUTES 
-    Route::post('products/getapiproducts', 'admin\ProductsController@GetApiProducts')->name('get_api_products');
+    Route::post('products/get-number-products', 'admin\ProductsController@GetNumberProducts')->name('get_number_products');
+    Route::post('products/get-api-products', 'admin\ProductsController@GetApiProducts')->name('get_api_products');
     Route::post('/change-visibility', 'admin\ProductsController@change_data_visibility')->name('change_data_visibility');
     Route::post('/edit-product-price', 'admin\ProductsController@product_edit_custom_price')->name('product_edit_custom_price');
     Route::get('/products/custom-prices', 'admin\ProductsController@custom_prices')->name('custom_prices');
+    Route::get('products/synclogs', 'admin\ProductsController@product_synclogs')->name('product_synclogs');
+    Route::post('products/api-sync', 'admin\ProductsController@product_sync_api')->name('product_sync_api');
     Route::resource('/products', 'admin\ProductsController');
      //ORDER ROUTES
+     
+    Route::post('/orders-resend-api', 'admin\OrdersController@orders_resend_to_api')->name('orders_resend_to_api');
     Route::post('/complete-orders', 'admin\OrdersController@complete_order_checkbox')->name('complete_order_checkbox');
     Route::post('/reject-orders', 'admin\OrdersController@reject_order_checkbox')->name('reject_order_checkbox');
     Route::post('/complete-order', 'admin\OrdersController@complete')->name('complete_order');
@@ -125,12 +131,19 @@ Route::prefix('admin')->middleware(['isAdmin','last.seen','status','2fa','G2fa']
     Route::post('/settings/sortby', 'admin\SettingsController@settings_sortby')->name('settings_sortby');
     Route::resource('/settings', 'admin\SettingsController');
     Route::resource('/permissions', 'admin\PermissionsController');
+    
+    //delete
     Route::resource('/smmproviders', 'admin\SmmproviderController');
-    
     Route::resource('/a2zproviders', 'admin\A2zproviderController');
-    
     Route::get('/apis-sync-logs', 'admin\CustomapisController@apis_sync_logs')->name('apis_sync_logs');
     Route::resource('/custom-apis', 'admin\CustomapisController');
+
+     //apis
+     Route::post('apis-providers/change-provider-log-status', 'admin\ApiProviderController@change_provider_log_status')->name('change_provider_log_status');
+     Route::post('/apis-providers/balance', 'admin\ApiProviderController@getBalance')->name('api_provider_balance');
+     Route::get('/apis-providers/logs', 'admin\ApiProviderController@logs')->name('apis_providers_logs');  
+     Route::get('/apis-providers/cron-job-logs', 'admin\ApiProviderController@apis_cron_job_logs')->name('apis_cron_job_logs');
+     Route::resource('/apis-providers', 'admin\ApiProviderController');
 
 });    
 

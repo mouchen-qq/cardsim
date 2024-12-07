@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\api;
 
-use App\apis\checkPlayer;
-use App\apis\xpcard;
+use App\Apis\checkPlayer;
+use App\Apis\Xpcard;
 use App\Models\User;
 use App\Models\Orders;
 use App\Models\Products;
@@ -137,7 +137,7 @@ class ApiController extends Controller
                 }elseif ($type == 'hiya') {
                     $result = checkPlayer::hiya($playerid);
                 }elseif ($type == 'ahlan'  || $type == 'oohla') {//xpcard ids
-                    $xpcard = new xpcard();
+                    $xpcard = new Xpcard();
                     $result = $xpcard->checkplayer($playerid,$type);
                 }
     

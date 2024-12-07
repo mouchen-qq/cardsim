@@ -8,7 +8,7 @@
 
 <!-- Start::row-1 -->
 <div class="grid grid-cols-12 gap-2">
-    <div class="col-span-12">
+    <div class="md:col-span-8 col-span-12">
         <div class="box">
             <div class="box-header flex justify-between items-center">
               <div>
@@ -168,41 +168,163 @@
             </div>
         </div>
     </div>
-    @php
-        $apiLogs = App\Models\ApiOrderLog::where('order_id',$order->id)->get();
-    @endphp
-    @if (count($apiLogs) > 0)
+    <div class="md:col-span-4 col-span-12">
+      <div class="box">
+       <div class="box-header">
+         <h5 class="box-title inline-block">بيانات مضافة</h5>
+       </div>
+       <div class="box-body">
+         <div class="overflow-auto pb-3">
+           <table class="ti-custom-table ti-custom-table-head pt-3">
+             <thead>
+               <tr>
+                 <th >#</th>
+                 <th>القيمة</th>
+                 <th>حدف</th>
+               </tr>
+             </thead>
+             <tbody>
+               @if (count($order->orderItems) > 0)
+                 @foreach ($order->orderItems()->latest()->get() as $orderItem)
+                   <tr >
+                     <td>{{$orderItem->key}}</td>
+                     <td>{{$orderItem->value}}</td>
+                     <td>
+                       <button data-id="{{$orderItem->id}}" class=" w-6 h-6 remove_order_item ti-btn bg-red-500 text-white hover:bg-red-600 focus:ring-red-500 dark:focus:ring-offset-white/10">
+                         <i class="ri-close-line"></i>
+                       </button>
+                     </td>
+                   </tr>
+                 @endforeach
+                 @else
+                 <tr>
+                   <td colspan="2" class="text-center">لايوجد بيانات لعرضها</td>
+                 </tr>
+               @endif
+             </tbody>
+           </table>
+         </div>
+       </div>
+     </div>
+   </div>
     <div class="col-span-12">
       <div class="box">
-        <div class="box-header flex justify-between items-center">
-          <div>
-            <h5 class="box-title inline-block">سجل العمليات (api)</h5>
-          </div>
+        <div class="box-header">
+          <h5 class="box-title inline-block">عمليات API</h5>
         </div>
         <div class="box-body">
-          <table class="ti-custom-table ti-custom-table-head pt-3">
-            <thead>
+          <div class="text-danger mb-2 flex items-center gap-1">
+            <i class="ri-information-line"></i>
+            <span>يتم  تحديت حالة الطلب من خلال أخر api تم الارسال له</span>
+          </div>
+          <div class="overflow-auto">
+            <table class="ti-custom-table ti-custom-table-head pt-3">
+              <thead>
                 <tr>
-                    <th>الحالة</th>
-                    <th>تفاصيل</th>
+                  <th>رقم الطلب</th>
+                  @if ($order->order_type == 'mergeProduct')
+                    <th>رقم الطلب المدمج</th>
+                  @endif
+                  
+                  <th>اسم المزود</th>
+                  <th>حالة المزود</th>
+                  <th>بيانات مضافة</th>
+                  <th>الرد</th>
+                  <th>بتاريخ</th>
                 </tr>
-            </thead>
-            <tbody>
-                
-                @foreach ($apiLogs as $log)
-                <tr>
-                    <td>{{$log->status}}</td>
-                    <td>{{$log->message}}</td>
-                </tr>
-                @endforeach
-                
-            </tbody>
-        </table>
+              </thead>
+              <tbody>
+                @if (count($order->apiOrderDetail) > 0)
+                    @foreach ($order->apiOrderDetail()->latest()->get() as $apiOrder)
+                        <tr>
+                          <td class="copy_this inline-flex"> {{$apiOrder->api_order_id}}
+                            <svg class="w-5" data-slot="icon" fill="none" stroke-width="1.5" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75"></path>
+                            </svg>
+                          </td>
+                          @if ($order->order_type == 'mergeProduct')
+                            <td>{{$apiOrder->order_merge_id}}</td>
+                          @endif
+                          <td>{{$apiOrder->api_provider}}</td>
+                          <td class="flex gap-2 items-center">
+                            {{$apiOrder->api_order_status_default}}
+                            <span><img class="m-auto" src="{{asset('assets/images/icons/admin_'.$apiOrder->api_order_status.'.png')}}" width="23px" alt="{{$apiOrder->api_order_status}}"></span>
+                            
+                          </td>  
+                          <td > 
+                            <div class="copy_this inline-block">
+                              {{$apiOrder->api_order_data}}
+                            </div>
+                          </td>
+                          <td> 
+                            <div class="copy_this inline-block">
+                              {{$apiOrder->api_order_message}}
+                            </div>
+                          </td>
+                          <td>{{$apiOrder->created_at}}</td>
+                        </tr>
+                    @endforeach
+                  @else
+                        <tr>
+                          <td colspan="6" class="text-center"> لايوجد بيانات لعرضها</td>
+                        </tr>
+                @endif
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
-
-    </div> 
-    @endif
+    </div>
+    <div class="col-span-12">
+      <div class="box">
+        <div class="box-header">
+          <h5 class="box-title inline-block">سجل العمليات (API)</h5>
+        </div>
+        <div class="box-body">
+          <div class="overflow-auto pb-5">
+            <table class="ti-custom-table ti-custom-table-head pt-3">
+              <thead>
+                <tr>
+                  <th>بتاريخ</th>
+                  <th>اسم المزود</th>
+                  <th>رسالة الخطأ</th>
+                  <th>الرابط</th>
+                  <th>المرسل</th>
+                  <th>الرد</th>
+                </tr>
+              </thead>
+              <tbody>
+                @if (count($order->apiLogs) > 0)
+                    @foreach ($order->apiLogs()->latest()->get() as $apiLog)
+                   
+                        <tr>
+                          <td>{{$apiLog->created_at}}</td>
+                          <td>{{$apiLog->external_service}}</td>
+                          <td>{{$apiLog->error_message}}</td>
+                          <td>{{$apiLog->endpoint}}</td>
+                          <td >
+                            <div class="json-display">
+                              {{$apiLog->request_payload}}
+                            </div>
+                          </td>
+                          <td >
+                            <div class="json-display">
+                              {{$apiLog->response_payload}}
+                            </div>
+                          </td>
+                        </tr>
+                    @endforeach
+                  @else
+                        <tr>
+                          <td colspan="5" class="text-center"> لايوجد بيانات لعرضها</td>
+                        </tr>
+                @endif
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
     
   </div>
   <!-- End::row-1 -->

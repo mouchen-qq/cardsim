@@ -6,21 +6,16 @@ use Closure;
 use Validator;
 use Carbon\Carbon;
 use App\Models\Orders;
-use App\apis\xpcard;
-use App\apis\roodcard;
-use App\apis\foxegame;
-use App\apis\mzg;
 use App\Models\Products;
 use App\Models\ProductCards;
-use App\Models\Smmproviders;
-use App\Models\A2zproviders;
 use Illuminate\Http\Request;
 use App\Models\Blackuser;
-use App\apis\smsnumbers\smsnumbers;
 use Illuminate\Support\Facades\Auth;
-use App\apis\apiproviders\apiproviders;
-use App\apis\a2zproviders\ApiA2zProviders;
-use App\Models\JobOrders;
+use App\Apis\Helper\ApiTrait;
+use App\Apis\SmsProviders;
+use App\Models\ApiProvider;
+use App\Models\OrderItem;
+use Illuminate\Support\Str;
 
 class CheckoutOrder
 {
@@ -122,6 +117,13 @@ class CheckoutOrder
                     
                     return response()->json($ret);
                 }
+                if ($product->enable_stock == 'active' && $qty > $product->stock) {
+                    $ret['msg'] = 'warning';
+    
+                    $ret['message'] = 'الكمية غير متوفرة';
+                    
+                    return response()->json($ret);
+                }
                   
                 $prevBalance = $user->balance; 
                 $newBalance = $prevBalance - $order_total; 
@@ -157,14 +159,18 @@ class CheckoutOrder
                     'status' => $status,
                     'dist_id' => $user->distributor,
                     'field_name' => $request->field_name,
-                    'type' => $product->company->type,
-                    'provider_api' => $product->selected_api
+                    'type' => $product->type,
+                    'uuid' => Str::uuid()
                 ]);
 
-                $user->update([
-                    'balance' => $user->balance - $order_total,
-                ]);
+                $user->decrement('balance', $order_total);
                 
+                if ($product->enable_stock == 'active') {
+
+                    $product->decrement('stock', $qty);
+
+                }
+
                 $blacklist = false;
                 $blacklist_reason = '';
                 
@@ -178,11 +184,11 @@ class CheckoutOrder
                     
                     $status = 'blacklist';
                     
-                }elseif ($product->company->type == 'manually') {
+                }elseif ($product->type == 'manually') {
 
                     $status = 'processing';
 
-                }elseif ($product->company->type == 'cards') {
+                }elseif ($product->type == 'cards') {
 
                     $cards = ProductCards::where('product_id',$product->id)->where('status','new')->take($qty)->pluck('code')->toArray();
                     if (count($cards) < $qty) {
@@ -209,281 +215,58 @@ class CheckoutOrder
                                 'user_id' => $user->id,
                                 'status' => 'used',
                             ]);
+
+                            OrderItem::create([
+                                'order_id' => $order->id,
+                                'key' => '-',
+                                'value' => $card
+                            ]);
+
                         }
-                        $result_card = json_encode($cards);
-                        $status = 'completed';
+                        
+                        $status = 'completed';//NEW STATUS     
                     }
                    
 
-                }elseif ($product->company->type == 'apis') {
-                    $smmproviders = Smmproviders::select('name')->pluck('name')->toArray();
-                    $a2zproviders = a2zproviders_names();
-           
-                    if ($product->selected_api == 'xpcard' && $product->api_productid != null) {
-                        
-                        $xpcard = new xpcard();
-                        $result = $xpcard->createOrder($product->api_productid, $request->custom_field, $qty);
-                        
-                        $r = json_decode($result, true)['result'] ?? '';
-                        $id = json_decode($result, true)['order_id'] ?? '';
-                        $api_orderdata = json_decode($result, true)['phone'] ?? '';
+                }elseif ($product->type == 'apis') {
+                    $response = ApiTrait::new_api_order($order, $order->product, $order->quantity);
+                    $status = $response['api_order_status'] ?? 'pending';
+                    
+                }elseif ($product->type == 'numbers') {
 
-                        if ($r == 'success') {
-                            $status ='pending';
-                        }elseif($r == 'error'){
-                            $status ='reject';  
-                                $user->update([
-                                    'balance' => $user->balance + $order_total,
-                                ]);
-                        }else{
-                            $status ='processing';  
-                        }
-                        $api_orderid = $id;
-                    }elseif ($product->selected_api == 'roodcard' && $product->api_productid != null){
-                        $roodcard = new roodcard();
-                        $result = $roodcard->createOrder($product->api_productid, $request->custom_field, $qty);
-                                                
-                        $r = json_decode($result, true)['msg'] ?? '';
-                        $id = json_decode($result, true)['order_id'] ?? '';
-                        $api_orderdata = json_decode($result, true)['phone'] ?? '';
-                     
-                        
-                        if ($r == 'success') {
-                            $status ='pending';
-                        }elseif($r == 'warning'){
-                            $status ='reject';  
-                                $user->update([
-                                    'balance' => $user->balance + $order_total,
-                                ]);
-                        }else{
-                            $status ='processing';  
-                        }
-                        $api_orderid = $id;
-                    }elseif ($product->selected_api == 'mzg' && $product->api_productid != null){
-                        $mzg = new mzg();
-                        $data = [
-                            'product_id' => $product->api_productid,
-                            'quantity' => $qty,
-                            'phone_number' => '',
-                            'user_id' => $request->custom_field
-                        ];
-                        $result = $mzg->createOrder($data);
-                                                            
-                      
-                        $r = $result->order->status ?? '';
-                        $id =  $result->order->id ?? '';
-                     
-                       
-                        if ($r == 'pending') {
-                            $status ='pending';
-                        }elseif($r == 'canceled'){
-                            $status ='reject';  
-                                $user->update([
-                                    'balance' => $user->balance + $order_total,
-                                ]);
-                        }else{
-                            $status ='processing';  
-                        }
-                        $api_orderid = $id;
-                    }elseif ($product->selected_api == 'foxegame' && $product->api_productid != null){
-                        $foxegame = new foxegame();
-                        $data = [
-                            'product' => $product->api_productid,
-                            'quantity' => $qty,
-                            'fields' => [
-                                $request->custom_field
-                            ]
-                        ];
-                        $result = $foxegame->createOrder($data);
-                        
-                     
-                   
-                        if ($result->status == 'success') {
-                            $result = $result->order;
-                            $order_status = $result->status ?? '';
-                            $api_orderid = $result->order_id ?? '';
-                          
+                    $resultNumber = ApiTrait::new_api_number_order($order, $order->product, $order->quantity);
+          
+                    $status = $resultNumber['api_order_status'] ?? '';
 
-                            if ($order_status == 'processing' || $order_status == 'pending') {
-                                $status ='pending';
-                            }elseif($order_status == 'completed'){
-                                $status ='completed';  
-                            }elseif($order_status == 'reject'){
-                                $status ='reject'; 
-                                 $user->update([
-                                    'balance' => $user->balance + $order_total,
-                                ]);
-                            }else{
-                                $status ='processing';  
-                            }
-                        }                            
-                      
-                    }elseif (!empty($smmproviders) && in_array($product->selected_api,$smmproviders)){
-                        $smmproviders = Smmproviders::where('name',$product->selected_api)->first();
-                        if ($smmproviders->name != null) {
-                            $api = new apiproviders($smmproviders->url,$smmproviders->token);
-                            $data = ['service' => $product->api_productid, 'link' => $request->custom_field, 'quantity' => $qty];
-                            $result = $api->order($data);//"order": 5000000374
-                      
-                            if (!empty($result->error)) {
-                                $order->delete();
-
-                                $user->update([
-                                    'balance' => $user->balance + $order_total,
-                                ]);
-
-                                $msg = 'يرجى التحقق من البيانات';
+                    if (!empty($status)) {
+                        $status = 'pending';
+                    }else{
+                        $user->update([
+                            'balance' => $user->balance + $order->total,
+                        ]);
+        
+                        $order->delete();
+        
+                        $msg = 'لايوجد ارقام حاليا';
+        
+                        $ret['msg'] = 'warning';
             
-                                $ret['msg'] = 'warning';
-                    
-                                $ret['message'] = $msg;
-                                
-                                return response()->json($ret);
-
-                            }elseif (!empty($result->order)) {
-                                
-                                $api_orderid = $result->order;
-                                $status ='pending';
-                            }
-                        }
-                    }elseif (!empty($a2zproviders) && in_array($product->selected_api,$a2zproviders)){
-                        $a2zproviders = A2zproviders::where('name',$product->selected_api)->first();
-                        if ($a2zproviders->name != null) {
-                            $api = new ApiA2zProviders($a2zproviders->url,$a2zproviders->token);
-                            $data = [
-                                'code' => $product->api_productid,
-                                'playerID' => $request->custom_field,
-                                'qty' => $qty
-                            ];
-                            $result = $api->createOrder($data);
-                         
-                            if ($result->status == 'OK') {
-                                $result = $result->data;
-                                $order_status = $result->status ?? '';
-                                $api_orderid = $result->order_id ?? '';
-    
-                                if ($order_status == 'wait') {
-                                    $status ='pending';
-                                }elseif($order_status == 'accept'){
-                                    $status ='completed';  
-                                }elseif($order_status == 'reject'){
-                                    $status ='reject';  
-                                     $user->update([
-                                      'balance' => $user->balance + $order_total,
-                                    ]);
-                                }else{
-                                    $status ='processing';  
-                                }
-                            }
-                        }
-                    }elseif ($product->selected_api == 'bot_pubg') {
-
-                        $cardsCount = ProductCards::where('product_id',$product->id)->where('status','new')->count();
-                        if ($cardsCount == 0) {
-
-                            $order->delete();
-
-                            $user->update([
-                                'balance' => $user->balance + $order_total,
-                            ]);
-
-                            $msg = 'عدرا هدا المنتج غير متوفر';
-        
-                            $ret['msg'] = 'warning';
-                
-                            $ret['message'] = $msg;
-
-                            return response()->json($ret);
-
-                        }else{
-                            $card = ProductCards::where('product_id',$product->id)->where('status','new')->first();
-                            if ($cardsCount == 1) {
-                                $product->update([
-                                    'visibility' => 'inactive'
-                                ]);
-                            }
-                            $api_orderid = $card->code;
-                            $card->update([
-                                'used_in' => date('Y-m-d H:i:s'),
-                                'user_id' => $user->id,
-                                'status' => 'used',
-                            ]);
-                          
-                            $status = 'pending';
-                        }
+                        $ret['message'] = $msg;
                         
+                        return response()->json($ret);
                     }
-                    
-                }elseif ($product->company->type == 'numbers') {
-                    if ($product->selected_api == 'smsactivate' && $product->api_number_service != null && $product->api_number_country != null) {//Create order sms-activate
-                        $smsactivate = get_custom_api_data('smsactivate');
-                        $buynumber = smsnumbers::buy_number($smsactivate->url,$smsactivate->token,$product->api_number_service,$product->api_number_country);
-                        
-                        if (str_contains($buynumber, ':')) {
-                            $array = explode(":", $buynumber);
-                            $api_orderid = $array[1];//order id
-                            $api_orderdata = '+'. $array[2];//number
-                            $status ='pending';
-                        }else{
-                            $order->delete();
-
-                            $user->update([
-                                'balance' => $user->balance + $order_total,
-                            ]);
-
-                            $msg = 'لايوجد ارقام حاليا';
-        
-                            $ret['msg'] = 'warning';
-                
-                            $ret['message'] = $msg;
-                            
-                            return response()->json($ret);
-                        }
-                    }elseif ($product->selected_api == 'smshub' && $product->api_number_service != null && $product->api_number_country != null) {
-                        
-                        $smshub = get_custom_api_data('smshub');
-
-                        $buynumber = smsnumbers::buy_number($smshub->url,$smshub->token,$product->api_number_service,$product->api_number_country);
-                        if (str_contains($buynumber, ':')) {
-
-                            $array = explode(":", $buynumber);
-                            $api_orderid = $array[1];//order id
-                            $api_orderdata = '+'. $array[2];//number
-                            $status ='pending';
-                        }else{
-                            $order->delete();
-
-                            $user->update([
-                                'balance' => $user->balance + $order_total,
-                            ]);
-
-                            $msg = 'لايوجد ارقام حاليا';
-        
-                            $ret['msg'] = 'warning';
-                
-                            $ret['message'] = $msg;
-                            
-                            return response()->json($ret);
-                        }
-                    }
-                
-                     
                 }
-                if ($status == 'pending' && isset($api_orderid)) {
-                    JobOrders::create([
-                        'order_id' => $order->id,
-                        'provider' => $product->selected_api,
-                    ]);
-                }
+              
                 Orders::where('id',$order->id)->update([
-                    'result_cards'   => isset($result_card) ? $result_card : '',
-                    'api_orderid'   => isset($api_orderid) ? $api_orderid : '',
-                    'api_orderdata'   => isset($api_orderdata) ? $api_orderdata : '',
                     'status' => $status,
                     'dist_profit' => $dist_profit > 0 ? $dist_profit : 0,
                     'reject_reason' => !empty($blacklist_reason) ? $blacklist_reason : ''
-                ]);  
-                telegram_alert($order);   
+                ]); 
+
+                if (get_setting('telegram_id')) {
+                    telegram_alert($order); 
+                }  
+
                 $data = (object) [ //user logs
                     'user_id' => $user->id,
                     'amount' => $order->total,
@@ -519,8 +302,8 @@ class CheckoutOrder
             }
 
         }
-        
-
-        
     }
+
+    
+       
 }

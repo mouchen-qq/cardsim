@@ -17,7 +17,7 @@ class CustomapisController extends Controller
     {
         $this->authorize('view-any',CustomApis::class);
         $providers = CustomApis::latest()->get();
-        return view('admin.apiproviders.customapis.index',compact('providers'));
+        return view('admin.apiproviderss.customapis.index',compact('providers'));
     }
 
     /**
@@ -26,7 +26,7 @@ class CustomapisController extends Controller
     public function create()
     {
         $this->authorize('create',CustomApis::class);
-        return view('admin.apiproviders.customapis.create');
+        return view('admin.apiproviderss.customapis.create');
     }
 
     /**
@@ -88,7 +88,7 @@ class CustomapisController extends Controller
         $this->authorize('update',$smmprovider);
         $provider_array = ['smshub','smsactivate'];
         if ($smmprovider) {
-            return view('admin.apiproviders.customapis.edit',compact('smmprovider','provider_array'));
+            return view('admin.apiproviderss.customapis.edit',compact('smmprovider','provider_array'));
         }
         return redirect()->route('admin.custom-apis.index');
     }
@@ -146,6 +146,6 @@ class CustomapisController extends Controller
     }
     public function apis_sync_logs(){
         $apisynclogs = ApiSyncLogs::latest()->get();
-        return view ('admin.apiproviders.logs',compact('apisynclogs'));
+        return view ('admin.apiproviderss.logs',compact('apisynclogs'));
     }
 }

@@ -20,7 +20,7 @@ class smsnumbers {
             $balance = $array[1];//50.79
          
         }else{
-            $balance = 0;
+            $balance = 0; 
         }
         $d = $balance;
         return $d;

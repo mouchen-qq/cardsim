@@ -16,7 +16,7 @@ class SmmproviderController extends Controller
     {
         $this->authorize('view-any',Smmproviders::class);
         $providers = Smmproviders::latest()->get();
-        return view('admin.apiproviders.smmproviders.index',compact('providers'));
+        return view('admin.apiproviderss.smmproviders.index',compact('providers'));
     }
 
     /**
@@ -25,7 +25,7 @@ class SmmproviderController extends Controller
     public function create()
     {
         $this->authorize('create',Smmproviders::class);
-        return view('admin.apiproviders.smmproviders.create');
+        return view('admin.apiproviderss.smmproviders.create');
     }
 
     /**
@@ -87,7 +87,7 @@ class SmmproviderController extends Controller
         $this->authorize('update',$smmprovider);
         
         if ($smmprovider) {
-            return view('admin.apiproviders.smmproviders.edit',compact('smmprovider'));
+            return view('admin.apiproviderss.smmproviders.edit',compact('smmprovider'));
         }
         return redirect()->route('admin.smmproviders.index');
     }

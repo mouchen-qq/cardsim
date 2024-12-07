@@ -196,14 +196,23 @@
                   </a>
                 </li>
                 @endcan
-                @can('view-any', App\Models\Smmproviders::class)
-                <li class="slide">
-                  <a href="{{route('admin.a2zproviders.index')}}" class="side-menu__item">
+                @can('view-any', App\Models\ApiProvider::class)
+                <li class="slide has-sub">
+                  <a href="javascript:void(0);" class="side-menu__item">
                     <i class="ri-links-line side-menu__icon"></i>
-                    <span class="side-menu__label">مزودي الخدمة (API)</span>
-                  </a>
+                      <span class="side-menu__label">مزودي الخدمة (API)</span>
+                      <i class="ri ri-arrow-right-s-line side-menu__angle"></i>
+                  </a> 
+                  <ul class="slide-menu child1">
+                      
+                  <li class="slide"><a href="{{route('admin.apis-providers.index')}}" class="side-menu__item">مزودي الخدمة</a></li>
+                  <li class="slide"><a href="{{route('admin.apis_providers_logs')}}" class="side-menu__item">سجل العمليات</a></li>
+                  <li class="slide"><a href="{{route('admin.apis_cron_job_logs')}}" class="side-menu__item">عمليات Cron job </a></li>
+                     
+                  </ul>
                 </li>
                 @endcan
+              
                 @can('view-any', App\Models\Slider::class)
                 <li class="slide">
                   <a href="{{route('admin.sliders.index')}}" class="side-menu__item">

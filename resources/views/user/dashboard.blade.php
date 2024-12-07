@@ -527,7 +527,7 @@
                         }, 500);
                         
                     }
-                }, 1500);
+                }, 500);
               },
               error: function(response) {
                  

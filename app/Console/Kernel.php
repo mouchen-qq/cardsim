@@ -19,9 +19,11 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
         $schedule->job(new CheckOrdersStatus)->everyMinute();
-        $schedule->job(new SyncProducts)->everyFiveMinutes();
-        $schedule->job(new CheckLevelScore)->monthly();
-        $schedule->job(new TelegramUsersStatement)->daily();
+        // $schedule->job(new SyncProducts)->everyFiveMinutes();
+        // $schedule->job(new CheckLevelScore)->monthly();
+        // $schedule->job(new TelegramUsersStatement)->daily();
+
+        
         //backup
         //$schedule->command('backup:clean')->everyTenMinutes();
         //$schedule->command('backup:run')->everyTenMinutes();//everyMinute

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\apis;
+namespace App\َApis;
 use Illuminate\Support\Facades\Log;
 
 

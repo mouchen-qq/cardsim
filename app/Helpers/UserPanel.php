@@ -43,7 +43,7 @@ class UserPanel
                             if ($value->visibility != 'active') {
                                 $return .= '<div class="outofstock">غير متوفر</div>';
                                 $outofstock = 1;
-                            }elseif ($value->company->type == 'cards' && $value->productcards->where('status','new')->count() == 0) {
+                            }elseif ($value->type == 'cards' && $value->productcards->where('status','new')->count() == 0) {
                                 $return .= '<div class="outofstock">نفد من المخزون</div>';
                                 $outofstock = 1;
                             }else{
@@ -281,27 +281,32 @@ class UserPanel
             $return .= '</td></tr>';
            
         }
-        if (!empty($data->api_orderdata)) {
-            $return .= '<tr>
-                <td class="dark:text-gray-200 font-medium"> '. ($data->product->company->type == "numbers" ? "الرقم" : "الرمز") .' :</td>
-                <td class="dark:text-gray-200 pb-3 copy_to" style="direction: ltr; text-align: right;justify-content: end;">'.$data->api_orderdata.'<img class="dark:invert ml-1" src="'.asset('assets/images/icons/copy.png').'" alt="copy"></td>
-             </tr>';
-        }
-        if ($data->product->company->type == "numbers" && !empty($data->api_orderid)) {
-            $return .= '<tr>
-                <td class="dark:text-gray-200 font-medium"> كود التحقق :</td>
-                <td class="dark:text-gray-200 pb-3 copy_to" style="direction: ltr; text-align: right;justify-content: end;">'.(!empty($data->number_smscode) ? $data->number_smscode . '<img class="dark:invert ml-1" src="'.asset('assets/images/icons/copy.png').'" alt="copy">' : ($data->status == 'reject' ? 'تم إلغاء الطلب' : 'في إنتظار الرسالة ...')).'</td>
-            </tr>';
-        }
-        if ($data->status == "completed" && !empty($data->notes)) {
+        if (count($data->orderItems) > 0) {
             $return .= '<tr>
                 <td class="dark:text-gray-200 font-medium">بيانات إضافية :</td>
-                <td class="dark:text-gray-200 pr-2 py-3 copy_to flex">
-                <img class="dark:invert ml-1" src="'.asset('assets/images/icons/copy.png').'" alt="copy">
-                <div>'. $data->notes . '</div>
-                </td>
+                <td class="text-sm pb-2"></td>
             </tr>';
+            foreach ($data->orderItems as $orderItem) {
+                $return .= '<tr class=" ">
+                    <td class="text-sm py-1 flex copy_to items-center gap-1">
+                        <span>'.$orderItem->value.'</span>
+                        <svg class="w-5 h-5 cursor-pointer  text-indigo-500 hover:text-gray-500 duration-200" data-slot="icon" fill="none" stroke-width="1.5" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75"></path>
+                        </svg>
+                    </td>
+
+                </tr>';
+            }
+            
         }
+      
+        // if ($data->product->company->type == "numbers" && !empty($data->api_orderid)) {
+        //     $return .= '<tr>
+        //         <td class="dark:text-gray-200 font-medium"> كود التحقق :</td>
+        //         <td class="dark:text-gray-200 pb-3 copy_to" style="direction: ltr; text-align: right;justify-content: end;">'.(!empty($data->number_smscode) ? $data->number_smscode . '<img class="dark:invert ml-1" src="'.asset('assets/images/icons/copy.png').'" alt="copy">' : ($data->status == 'reject' ? 'تم إلغاء الطلب' : 'في إنتظار الرسالة ...')).'</td>
+        //     </tr>';
+        // }
+       
         $return .= '</table>';
         return $return;
     }

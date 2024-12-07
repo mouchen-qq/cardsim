@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class JobOrders extends Model
+class JobOrder extends Model
 {
     use HasFactory;
 
@@ -17,7 +17,7 @@ class JobOrders extends Model
       	'provider'
     ];
 
-    public function orders()
+    public function order()
     {
         return $this->belongsTo(Orders::class)->withDefault();
     }

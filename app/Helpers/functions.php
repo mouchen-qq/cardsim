@@ -1,33 +1,22 @@
 <?php
 
 use App\Models\Orders;
-use App\apis\xpcard;
-use App\apis\roodcard;
-use App\apis\mzg;
 use App\Models\Settings;
 use App\Models\UserCode;
 use App\Models\Levels;
-use App\Models\User;
 use App\Models\Currency;
 use App\Models\Vouchers;
 use App\Models\UsersLogs;
 use App\Mail\SendCodeMail;
 use App\Models\Withdrawals;
-use App\Models\Smmproviders;
-use App\Models\A2zproviders;
 use App\Models\Transactions;
 use App\Exports\UsersExport;
 use App\Models\ChargeBalance;
 use App\Helpers\SimpleCaptcha;
 use Illuminate\Support\Facades\DB;
-use App\apis\smsnumbers\smsnumbers;
 use App\Notifications\RejectedOrder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
-use App\apis\apiproviders\apiproviders;
-use App\apis\a2zproviders\ApiA2zProviders;
-use App\apis\foxegame;
-use App\Models\CustomApis;
 use App\Models\ProductLevels;
 use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Facades\Excel;
@@ -655,249 +644,10 @@ if (!function_exists('telegram_alert')) {
             
         }
     }
-    if (!function_exists('get_custom_api_data')) {
-        function get_custom_api_data($token_name)
-        {
-            return CustomApis::where('name',$token_name)->where('status','active')->first();
-        }
-    }
 
     
-    /*--------APIS---------*/
-    /*------A2Z ---------*/
-    if (!function_exists('a2zapi_products')) {
-        function a2zapi_products($url = null,$token = null,$selected = null)
-        {
-            $api = new ApiA2zProviders($url,$token);
-            $data = '';
-          
-            foreach ($api->products() as $products){
-                $data .= '<option '. ($selected == $products->id ? 'selected' : '') .' data-price="'. $products->price .'" value="'.$products->id.'">'.$products->id . '-' .$products->name.'</option>';
-            }
-            return $data;
-        }
-
-    }
-    if (!function_exists('a2zproviders_names')) {
-        function a2zproviders_names()
-        {
-            $data = A2zproviders::pluck('name')->toArray();
-            if (empty($data)) {
-                return [];
-            }
-            return $data;
-        }
-    }
-    if (!function_exists('get_a2z_provider')) {
-        function get_a2z_provider($name)
-        {
-            $data = A2zproviders::where('name',$name)->first();
-        
-            return $data;
-        }
-    }
-    /*------END A2Z ---------*/
-    /*------ SMM PROVIDERS ------*/
-    if (!function_exists('smmapi_products')) {
-        function smmapi_products($url = null,$token = null,$selected = null)
-        {
-            $api = new apiproviders($url,$token);
-            $data = '';
-            foreach ($api->services() as $products){
-                $data .= '<option '. ($selected == $products->service ? 'selected' : '') .' data-price="'. $products->rate .'" value="'.$products->service.'">'.$products->service . '-' .$products->name.'</option>';
-            }
-            return $data;
-        }
-
-    }
-
-    if (!function_exists('providers_names')) {
-        function providers_names()
-        {
-            $data = Smmproviders::pluck('name')->toArray();
-            if (empty($data)) {
-                return [];
-            }
-            return $data;
-        }
-    }
-    if (!function_exists('get_api_provider')) {
-        function get_api_provider($name)
-        {
-            $data = Smmproviders::where('name',$name)->first();
-        
-            return $data;
-        }
-    }
-    /*------ END SMM PROVIDERS ------*/
-    /*-------SMS NUMBERS APIS ------*/
-    if (!function_exists('smsnumber_country')) {
-        function smsnumber_country($url = null,$token = null,$selected = null)
-        {
-            $smscountry = smsnumbers::get_country($url, $token);
-            $data = '';
-            foreach ($smscountry as $country ){
-                $data .= '<option '. ($selected == $country['id'] && $selected != null ? 'selected' : '') .' value="'.$country['id'].'">'.$country['eng'].'</option>';
-            }
-            return $data;
-        }
-    }
-    
-    if (!function_exists('smsnumber_services')) {
-        function smsnumber_services($selected = null)
-        {
-            $smsservices = config('smsservices');
-            $data = '';
-            foreach ($smsservices as $key => $service ){
-                $data .= '<option '. ($selected ==  $service && $selected != null ? 'selected' : '') .' value="'.$service.'">'.$key.'</option>';
-            }
-            return $data;
-        }
-    }
-    /*-------SMS NUMBERS APIS ------*/
-
-    /*----------- ROODCARD API ---*/
-    if (!function_exists('roodcard_products')) {
-        function roodcard_products($selected = null)
-        {
-            $roodcard = new roodcard();
-        
-            $data = '';
-            foreach ($roodcard->getProducts() as $products ){
-                $data .= '<option '. ($selected == $products['id'] ? 'selected' : '') .' data-price="'. $products['sale_price'] .'" value="'.$products['id'].'">'.$products['name'].'</option>';
-            }
-            return $data;
-        }
-
-    }
-    if (!function_exists('get_roodcard_status')) {
-        function get_roodcard_status($data) {
-        
-            $roodcard = new roodcard();
-            $status = $roodcard->getStatus($data);
-            $status_roodcard = json_decode($status, true)['order_status'] ?? 'pending';
-
-            if ($status_roodcard == 'processing') {
-                $status_roodcard = 'pending';
-            }elseif ($status_roodcard == 'pending') {
-                $status_roodcard = 'pending';
-            }elseif ($status_roodcard == 'reject') {
-                $status_roodcard = 'reject';
-            }elseif ($status_roodcard == 'completed') {
-                $status_roodcard = 'completed';
-            }
-            
-            return $status_roodcard;
-        }
-    }
-     /*----------- ROODCARD API ---*/
  
-
-     /*---------XPCARD ------*/
-     if (!function_exists('xpcard_products')) {
-        function xpcard_products($selected = null)
-        {
-            $xpcard = new xpcard();
-            $data = '';
-            foreach ($xpcard->getProducts() as $products ){
-                $data .= '<option '. ($selected == $products['id'] ? 'selected' : '') .' data-price="'. $products['sale_price'] .'" value="'.$products['id'].'">'.$products['name'].'</option>';
-            }
-            return $data;
-        }
-
-    }
-    if (!function_exists('get_xpcard_status')) {
-        function get_xpcard_status($data) {
-        
-            $xpcard = new xpcard();
-            $status = $xpcard->getStatus($data);
-            $status_xpcard = json_decode($status, true)['items']['status'] ?? 'pending';
-
-            if ($status_xpcard == 'processing') {
-                $status_xpcard = 'pending';
-            }elseif ($status_xpcard == 'pending') {
-                $status_xpcard = 'pending';
-            }elseif ($status_xpcard == 'reject') {
-                $status_xpcard = 'reject';
-            }elseif ($status_xpcard == 'completed') {
-                $status_xpcard = 'completed';
-            }
-            
-            return $status_xpcard;
-        }
-    }
-    
-    /*------- XPCARD ------*/
- /*----------- mzg API ---*/
-      if (!function_exists('mzg_products')) {
-        function mzg_products($selected = null)
-        {
-            $mzg = new mzg();
-        
-            $data = '';
-      
-            foreach ( $mzg->getProducts() ?? [] as $products ){
-                $data .= '<option '. ($selected == $products['id'] ? 'selected' : '') .' data-price="'. $products['price'] .'" value="'.$products['id'].'">'.$products['name'].'</option>';
-            }
-            
-            return $data;
-        }
-
-    }
-     if (!function_exists('get_mzg_status')) {
-        function get_mzg_status($data) {
-        
-            $mzg = new mzg();
-            $status = $mzg->getStatus($data);
-            $status_mzg = $status['status'] ?? 'pending';
-
-            if ($status_mzg == 'pending') {
-                $status_mzg = 'pending';
-            }elseif ($status_mzg == 'canceled') {
-                $status_mzg = 'reject';
-            }elseif ($status_mzg == 'complate') {
-                $status_mzg = 'completed';
-            }
-            
-            return $status_mzg;
-        }
-    }
-      /*----------- FOXEGAME API ---*/
-      if (!function_exists('foxegame_products')) {
-        function foxegame_products($selected = null)
-        {
-            $foxegame = new foxegame();
-        
-            $data = '';
-          
-            foreach ( $foxegame->getProducts()['products'] ?? [] as $products ){
-                $data .= '<option '. ($selected == $products['id'] ? 'selected' : '') .' data-price="'. $products['price'] .'" value="'.$products['id'].'">'.$products['name'].'</option>';
-            }
-            
-            return $data;
-        }
-
-    }
-    if (!function_exists('get_foxegame_status')) {
-        function get_foxegame_status($data) {
-        
-            $foxegame = new foxegame();
-            $status = $foxegame->getStatus($data);
-            $status_foxegame = $status['status'] ?? 'pending';
-
-            if ($status_foxegame == 'processing') {
-                $status_foxegame = 'pending';
-            }elseif ($status_foxegame == 'pending') {
-                $status_foxegame = 'pending';
-            }elseif ($status_foxegame == 'reject') {
-                $status_foxegame = 'reject';
-            }elseif ($status_foxegame == 'completed') {
-                $status_foxegame = 'completed';
-            }
-            
-            return $status_foxegame;
-        }
-    }
+  
      /*----------- FOXEGAME API ---*/
     if (!function_exists('fix_number')) {
         function fix_number($value) {
