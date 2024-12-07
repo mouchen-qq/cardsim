@@ -21,8 +21,7 @@ class AdminPanel {
                             </div>
                             <div class="order-tracking">
                                 <span class="">'. ($item->by_api == 'yes' ? '<b class="bg-success w-2 h-2 rounded-full mr-1" style=" display: inline-block;"></b>' : '') .' #'.(!empty($item->tracking) ? $item->tracking : $item->id).' </span><br>
-                                <span class="text-gray-500">'.($item->product->company->type == 'manually' ? 'تعامل يدوي' : ($item->product->company->type == 'apis' ? 'API' : ($item->product->company->type == 'numbers' ? 'أرقام' : 'قسائم'))).' </span><br>
-                                <span class="hidden">'.(($item->product->company->type == 'apis' || $item->product->company->type == 'numbers') && !empty($item->api_orderid) ? '#'.$item->api_orderid : '').' </span>
+                                <span class="text-gray-500">'.($item->type == 'manually' ? 'تعامل يدوي' : ($item->type == 'apis' ? 'API' : ($item->type == 'numbers' ? 'أرقام' : ($item->type == 'cards' ? 'قسائم' : '')))).' </span><br>
                             </div>
                             <div class="order-tracking">
                                 <span class="text-xs">'.$item->user->name.' </span>
@@ -78,7 +77,7 @@ class AdminPanel {
                                     $return .= '</td>
                                 </tr>
                                 ';
-                                if (($item->product->company->type == 'apis' || $item->product->company->type == 'numbers') && !empty($item->api_orderid)) {
+                                if (($item->type == 'apis' || $item->type == 'numbers') && !empty($item->api_orderid)) {
                                     $return .= '<tr>
                                          <td class="w-32 text-xs pb-2 font-semibold">رقم الطلب API:</td>
                                          <td class="text-xs  pb-2">
