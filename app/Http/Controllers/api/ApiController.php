@@ -10,6 +10,7 @@ use App\Models\Products;
 use Illuminate\Http\Request;
 use App\Checkout\ApiCheckoutOrder;
 use App\Http\Controllers\Controller;
+use App\Models\ApiProvider;
 use App\Models\ProductFields;
 
 class ApiController extends Controller
@@ -137,7 +138,8 @@ class ApiController extends Controller
                 }elseif ($type == 'hiya') {
                     $result = checkPlayer::hiya($playerid);
                 }elseif ($type == 'ahlan'  || $type == 'oohla') {//xpcard ids
-                    $xpcard = new Xpcard();
+                    $provider = ApiProvider::where('name','Xpcard')->first();
+                    $xpcard = new Xpcard($provider);
                     $result = $xpcard->checkplayer($playerid,$type);
                 }
     

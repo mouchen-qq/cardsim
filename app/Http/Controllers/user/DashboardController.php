@@ -17,6 +17,7 @@ use App\Models\CompanyNotes;
 use App\Models\Transactions;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\ApiProvider;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
@@ -158,7 +159,8 @@ class DashboardController extends Controller
                     $result = checkPlayer::hiya($request->value);
                 }
             }elseif ($company->check_player_api == 'xpcard') {
-                $xpcard = new Xpcard();
+                $provider = ApiProvider::where('name','Xpcard')->first();
+                $xpcard = new Xpcard($provider);
                 $result = $xpcard->checkplayer($request->value,$company->check_player_type);
             }
             if (!empty($result)) {

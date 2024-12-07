@@ -5,6 +5,7 @@ namespace App\Http\Controllers\api;
 use App\Apis\checkPlayer;
 use App\Apis\Xpcard;
 use App\Checkout\ApiCheckoutOrder;
+use App\Models\ApiProvider;
 use App\Models\Orders;
 use App\Models\Products;
 use Illuminate\Http\Request;
@@ -167,7 +168,8 @@ class OrderController extends Controller
                 $result = checkPlayer::hiya($playerid);
             }
             if (empty($result) || $type == 'ahlan'  || $type == 'oohla') {
-                $xpcard = new Xpcard();
+                $provider = ApiProvider::where('name','Xpcard')->first();
+                $xpcard = new Xpcard($provider);
                 $result = $xpcard->checkplayer($playerid,$type);
             }
             if (!empty($result)) {
