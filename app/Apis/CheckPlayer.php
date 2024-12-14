@@ -4,7 +4,7 @@ namespace App\َApis;
 use Illuminate\Support\Facades\Log;
 
 
-class checkPlayer
+class CheckPlayer
 {
     public static function pubg($userid)
     {

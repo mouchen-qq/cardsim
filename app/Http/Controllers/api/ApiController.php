@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\api;
 
-use App\Apis\checkPlayer;
+use App\Apis\CheckPlayer;
 use App\Apis\Xpcard;
 use App\Models\User;
 use App\Models\Orders;
