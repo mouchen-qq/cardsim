@@ -73,3 +73,48 @@
       </form>
     </div>
   </div>
+  @push('js')
+      <script>
+         $('html').on('submit','#submit_resend_api', function(e) {
+    e.preventDefault();
+    var _this = $(this);
+    _this.find('.loader_submit').removeClass('hidden');
+    var link = $("#submit_resend_api").attr('action');
+    $.ajax({ 
+        url: link,
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        },
+        type: "POST",
+        data: new FormData(this),
+        processData: false,
+        contentType: false,
+        success: function(response) {
+          _this.find('.loader_submit').addClass('hidden');
+          if (response.msg == 'auth-code-required' || response.msg == 'auth-code-invalid') {
+                    auth_check_required()
+          }else if (response.msg == 'success') {
+            Swal.fire(
+              response.message,
+              '',
+              response.msg,
+            ).then((result) => {
+              window.location.href = "{{route('admin.order_details',$order->id)}}";
+            });
+          }else{
+            Swal.fire(
+            response.message,
+            '',
+            response.msg,
+            );
+          }
+          
+        },
+        error: function(response) {
+          $(this).find('.loader_submit').addClass('hidden');
+            
+        }
+    });
+  });
+      </script>
+  @endpush

@@ -78,8 +78,8 @@ class Roodcard
             //get data we need 
             
           //get data we need 
-          $api_order_id = $response['order']['id'] ?? '';
-          $api_order_status = $response['order']['status'] ?? '';
+          $api_order_id = $response['order_id'] ?? '';
+          $api_order_status = $response['order_status'] ?? '';
           $api_data = '';
           
           $status = $this->mapApiOrderStatus($api_order_status);    
