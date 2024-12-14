@@ -63,7 +63,7 @@ class A2zProviders
      */
     public function createOrder(array $data)
     {
-        $endpoint = 'newOrder/'.$data['product_id'].'/params?qty='.$data['quantity'].'&playerID='.reset($data['fields']).'&order_uuid='.$data['order_uuid'];
+        $endpoint = 'newOrder/'.$data['product_id'].'/params?qty='.$data['quantity'].'&playerID='.$data['field'].'&order_uuid='.$data['order_uuid'];
         $apiData = [
             'order_id' => $data['order_id'],
             'body' => []
