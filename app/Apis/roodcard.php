@@ -105,7 +105,7 @@ class Roodcard
     public function getStatus(array $data)
     {   
      
-        $endpoint = 'orders/'.$data['api_order_id'];
+        $endpoint = 'order-details?order_id='.$data['api_order_id'];
 
         $apiData = [
             'order_id' => $data['order_id'],//order id required for create api log
@@ -113,9 +113,9 @@ class Roodcard
             
         ];
         
-        return $this->makeRequest($endpoint, 'GET' , $apiData, true, function ($response) {
+        return $this->makeRequest($endpoint, 'POST' , $apiData, true, function ($response) {
             
-            $api_order_status = $response['state'] ?? '';
+            $api_order_status = $response['order_status'] ?? '';
 
             $status = $this->mapApiOrderStatus($api_order_status);    
 
@@ -261,9 +261,10 @@ class Roodcard
     protected function mapApiOrderStatus(string $apiOrderStatus): string //this the map foxprovider status 
     {
         return match ($apiOrderStatus) {
+            'processing' => 'pending',
             'pending' => 'pending',
-            'complate' => 'completed',
-            'canceled' => 'reject',
+            'completed' => 'completed',
+            'reject' => 'reject',
             default => 'pending',
         };
     }

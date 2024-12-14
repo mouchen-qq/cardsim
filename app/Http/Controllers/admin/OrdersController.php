@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\admin;
 
+use App\Apis\Helper\ApiTrait;
 use App\Models\User;
 use App\Models\Orders;
 use App\Models\Products;
@@ -10,6 +11,7 @@ use App\Helpers\AdminPanel;
 use Illuminate\Http\Request;
 use App\Exports\OrdersExport;
 use App\Http\Controllers\Controller;
+use App\Models\ProductApi;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\File;
@@ -296,6 +298,47 @@ class OrdersController extends Controller
        return Excel::store(new OrdersExport($orders), 'order.xlsx','public_statement');
  
         
+    }
+
+    public function orders_resend_to_api(Request $request)
+    {
+        $order = Orders::find($request->order);
+        $product_id = $order->product_id;
+        $product = Products::find($order->product_id);
+        $quantity = $order->quantity;
+       
+        $provider_product_selected = ProductApi::where('product_id',$product_id)->where('provider_name',$request->provider_resend_api)->first();
+        if (!$provider_product_selected) {
+            $ret['msg'] = 'error';
+    
+            $ret['message'] = 'لم يتم إيجاد مزود الخدمة';
+        
+            return response()->json($ret);   
+        }
+        $response = ApiTrait::new_api_order($order,$product, $quantity, $provider_product_selected);
+
+        if ($response) {
+            
+            $status = $response['api_order_status'] ?? 'pending'; 
+            
+            if ($status == 'reject') {
+                order_reject($order);
+            }elseif ($status == 'completed') {
+                order_confirm($order);
+            }
+
+            $ret['msg'] = 'success';
+    
+            $ret['message'] = 'تم إرسال الطلب';
+        
+            return response()->json($ret);   
+        }
+        $ret['msg'] = 'error';
+    
+        $ret['message'] = 'حصل خطأ ما';
+    
+        return response()->json($ret);   
+
     }
 
 

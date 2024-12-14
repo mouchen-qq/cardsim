@@ -115,7 +115,7 @@ class Mzg
         
         return $this->makeRequest($endpoint, 'GET' , $apiData, true, function ($response) {
             
-            $api_order_status = $response['state'] ?? '';
+            $api_order_status = $response['status'] ?? '';
 
             $status = $this->mapApiOrderStatus($api_order_status);    
 

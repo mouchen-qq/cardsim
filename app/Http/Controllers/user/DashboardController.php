@@ -9,7 +9,7 @@ use App\Apis\Xpcard;
 use App\Models\Alerts;
 use App\Models\Company;
 use App\Models\Currency;
-use App\Apis\checkPlayer;
+use App\Apis\CheckPlayer;
 use App\Models\Categories;
 use App\Helpers\UserPanel;
 use App\Models\TextSlider;
@@ -148,15 +148,15 @@ class DashboardController extends Controller
         if ($company) {
             if ($company->check_player_api == 'bots') {
                 if ($company->check_player_type == 'pubg') {
-                    $result = checkPlayer::pubg($request->value);
+                    $result = CheckPlayer::pubg($request->value);
                 }elseif ($company->check_player_type == 'freefire') {
-                    $result = checkPlayer::freefire($request->value);
+                    $result = CheckPlayer::freefire($request->value);
                 }elseif ($company->check_player_type == 'likee') {
-                    $result = checkPlayer::likee($request->value);
+                    $result = CheckPlayer::likee($request->value);
                 }elseif ($company->check_player_type == 'bigolive') {
-                    $result = checkPlayer::bigolive($request->value);
+                    $result = CheckPlayer::bigolive($request->value);
                 }elseif ($company->check_player_type == 'hiya') {
-                    $result = checkPlayer::hiya($request->value);
+                    $result = CheckPlayer::hiya($request->value);
                 }
             }elseif ($company->check_player_api == 'xpcard') {
                 $provider = ApiProvider::where('name','Xpcard')->first();

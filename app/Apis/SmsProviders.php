@@ -130,7 +130,7 @@ class SmsProviders
             $api_data = '';//for now there's no data on api
             $api_message = '';//for now there's no data on api
 
-            if ($response == 'STATUS_CANCEL') {
+            if ($response == 'STATUS_CANCEL' || $response == 'WRONG_ACTIVATION_ID') {
                 $api_order_status = 'reject';
             }elseif(str_contains($response, ':')){//STATUS_OK:12957
                 $array = explode(":", $response);

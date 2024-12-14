@@ -23,7 +23,7 @@
                   <span class="bg-danger p-1 inline-block rounded-sm text-white">مرفوض</span>  
                   @elseif ($order->status == 'blacklist')   
                   <span class="bg-dark p-1 inline-block rounded-sm text-white">تم حضره</span>  
-                  @endif  
+                  @endif   
               </div>
               <div>
                 @if ($order->status != 'completed')
@@ -31,6 +31,12 @@
                   @endif
                   @if ($order->status != 'reject')
                   <button data-value="{{$order->id}}" class="reject_order w-8 h-8 font-bold text-lg ti-btn bg-red-500 text-white hover:bg-red-600 focus:ring-red-500 dark:focus:ring-offset-white/10"><i class="ri-close-line"></i></button>
+                  @endif
+                  @if ($order->status == 'pending' || $order->status == 'processing' )
+                    <button type="button" type="button" data-hs-overlay="#hs-focus-management-modal" class=" h-8  text-lg ti-btn bg-blue-500 text-white hover:bg-blue-600 focus:ring-blue-500 dark:focus:ring-offset-white/10">
+                      <i class="ri-links-line"></i> 
+                      <span class="text-sm">إعادة تحويل</span>
+                    </button>
                   @endif
               </div>
             </div>
@@ -325,7 +331,7 @@
         </div>
       </div>
     </div>
-    
+    @include('admin.orders.template.redirectOrderModal')
   </div>
   <!-- End::row-1 -->
 @endsection

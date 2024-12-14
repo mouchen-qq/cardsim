@@ -1,9 +1,9 @@
 /.phpunit.cache
 /node_modules
 /public/factures
-/public/uploads
-/public/profiles
-/public/user_statements
+/public/uploads/*
+/public/profiles/*
+/public/users_statement/*
 /public/vendor
 /public/hot
 /public/storage

@@ -78,8 +78,8 @@ class Xpcard
             //get data we need 
             
           //get data we need 
-          $api_order_id = $response['result'] ?? '';
-          $api_order_status = $response['order_id'] ?? '';
+          $api_order_id = $response['order_id'] ?? '';
+          $api_order_status = $response['result'] ?? '';
           $api_data = '';
           
           $status = $this->mapApiOrderStatus($api_order_status);    
@@ -105,7 +105,7 @@ class Xpcard
     public function getStatus(array $data)
     {   
      
-        $endpoint = 'orders/'.$data['api_order_id'];
+        $endpoint = 'order-details?api_key='.$this->api_key .'&order_id=/'.$data['api_order_id'];
 
         $apiData = [
             'order_id' => $data['order_id'],//order id required for create api log
@@ -113,11 +113,11 @@ class Xpcard
             
         ];
         
-        return $this->makeRequest($endpoint, 'GET' , $apiData, true, function ($response) {
+        return $this->makeRequest($endpoint, 'POST' , $apiData, true, function ($response) {
             
-            $api_order_status = $response['state'] ?? '';
+            $api_order_status = $response['items']['status'] ?? 'pending';
 
-            $status = $this->mapApiOrderStatus($api_order_status);    
+            $status = $api_order_status;    
 
             $api_data = '';//for now there's no data on dip api
             $api_message = '';//for now there's no data on dip api
@@ -271,7 +271,7 @@ class Xpcard
     {
         $ch = curl_init();
 
-        curl_setopt($ch, CURLOPT_URL, $this->apiurl . "/api/check-player?api_key='.$this->api_key .'&playerid=$player&type=$type");
+        curl_setopt($ch, CURLOPT_URL, $this->api_url . '/check-player?api_key='.$this->api_key .'&playerid='.$player.'&type='.$type);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, TRUE);
         curl_setopt($ch, CURLOPT_POST, TRUE);
         curl_setopt($ch, CURLOPT_HTTPHEADER, array(
