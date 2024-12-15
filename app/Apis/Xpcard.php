@@ -105,7 +105,7 @@ class Xpcard
     public function getStatus(array $data)
     {   
      
-        $endpoint = 'order-details?api_key='.$this->api_key .'&order_id=/'.$data['api_order_id'];
+        $endpoint = 'order-details?api_key='.$this->api_key .'&order_id='.$data['api_order_id'];
 
         $apiData = [
             'order_id' => $data['order_id'],//order id required for create api log
