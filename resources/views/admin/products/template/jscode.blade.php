@@ -384,6 +384,12 @@
                 title: 'يرجى إضافة مزود خدمة API والتحقق من الإفتراضي ',
                 showConfirmButton: false,
               })
+            }else if($('.cities_visibility').val() != 'all' && $('.selected_cities').val() == ''){
+              Swal.fire({
+                icon: 'warning',
+                title: 'يرجى إختيار المناطق',
+                showConfirmButton: false,
+              })
             }else{
               $("#saveBtn").html('<span class="animate-spin inline-block w-4 h-4 border-[3px] border-current border-t-transparent text-white rounded-full" role="status" aria-label="loading"> <span class="sr-only">Loading...</span> </span> <span> جاري ...').attr('disabled', 'disabled');
               var link = $("#addForm").attr('action');

@@ -514,7 +514,7 @@
           <span class="error_data text-danger mb-3"></span>  
           <div class="space-y-2 mb-3">
             <label class="ti-form-label mb-0">إختر المستخدم </label>
-            <select class="ti-form-select custom_user" id="choose_dist" >
+            <select class="ti-form-select custom_user select2" id="choose_dist" >
               <option value="">إختر</option>
               @if (count($users) > 0)
                   @foreach ($users as $user)

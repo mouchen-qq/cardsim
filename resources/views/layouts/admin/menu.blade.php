@@ -196,7 +196,13 @@
                   </a>
                 </li>
                 @endcan
-                @can('view-any', App\Models\ApiProvider::class)
+                @if($user->can('view-any', App\Models\ApiProvider::class) 
+                || $user->can('logs', App\Models\ApiProvider::class) 
+                || $user->can('cronjob', App\Models\ApiProvider::class) )
+
+
+                @endif
+                
                 <li class="slide has-sub">
                   <a href="javascript:void(0);" class="side-menu__item">
                     <i class="ri-links-line side-menu__icon"></i>
@@ -204,14 +210,17 @@
                       <i class="ri ri-arrow-right-s-line side-menu__angle"></i>
                   </a> 
                   <ul class="slide-menu child1">
-                      
-                  <li class="slide"><a href="{{route('admin.apis-providers.index')}}" class="side-menu__item">مزودي الخدمة</a></li>
-                  <li class="slide"><a href="{{route('admin.apis_providers_logs')}}" class="side-menu__item">سجل العمليات</a></li>
-                  <li class="slide"><a href="{{route('admin.apis_cron_job_logs')}}" class="side-menu__item">عمليات Cron job </a></li>
-                     
+                    @can('view-any', App\Models\ApiProvider::class)     
+                      <li class="slide"><a href="{{route('admin.apis-providers.index')}}" class="side-menu__item">مزودي الخدمة</a></li>
+                    @endcan
+                    @can('logs', App\Models\ApiProvider::class)     
+                      <li class="slide"><a href="{{route('admin.apis_providers_logs')}}" class="side-menu__item">سجل العمليات</a></li>
+                    @endcan
+                    @can('cronjob', App\Models\ApiProvider::class)
+                      <li class="slide"><a href="{{route('admin.apis_cron_job_logs')}}" class="side-menu__item">عمليات Cron job </a></li>
+                    @endcan
                   </ul>
                 </li>
-                @endcan
               
                 @can('view-any', App\Models\Slider::class)
                 <li class="slide">

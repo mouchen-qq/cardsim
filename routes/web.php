@@ -21,6 +21,9 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
+
+Route::post('ajax-user-delete-cockies', 'HomeController@user_delete_cockies')->name('user_delete_cockies');
+
 //auth
 Auth::routes(['verify' => true]);
 

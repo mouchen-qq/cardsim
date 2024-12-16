@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Pages;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cookie;
 
 class HomeController extends Controller
 {
@@ -29,6 +30,9 @@ class HomeController extends Controller
        return abort(404);
     }
 
+    public function user_delete_cockies(Request $request){
+        Cookie::queue(Cookie::forget('rember_me_email')); 
+    }
 
 
 }

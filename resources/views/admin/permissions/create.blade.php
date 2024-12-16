@@ -449,16 +449,47 @@
                                             <div class="flex items-center"> <input checked type="checkbox" id="hs-small-switch" class="check_all ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
                                         </td>
                                         <td>
-                                            <div class="flex items-center"> <input name="access[]" value="smmproviders.create" checked type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
+                                            <div class="flex items-center"> <input name="access[]" value="apisproviders.create" checked type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
                                         </td>
                                         <td>
-                                            <div class="flex items-center"> <input name="access[]" value="smmproviders.update" checked type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
+                                            <div class="flex items-center"> <input name="access[]" value="apisproviders.update" checked type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
                                         </td>
                                         <td>
-                                            <div class="flex items-center"> <input name="access[]" value="smmproviders.delete" checked type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
+                                            <div class="flex items-center"> <input name="access[]" value="apisproviders.delete" checked type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
                                         </td>
                                         <td>
-                                            <div class="flex items-center"> <input name="access[]" value="smmproviders.view-any" checked type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
+                                            <div class="flex items-center"> <input name="access[]" value="apisproviders.view-any" checked type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td>سجل العميات</td>
+                                        <td>
+                                            <div class="flex items-center"> <input type="checkbox" id="hs-small-switch" class="check_all ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                            <div class="flex items-center"> <input name="access[]" value="apisproviders.logs"  type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>عمليات Cron job</td>
+                                        <td>
+                                            <div class="flex items-center"> <input type="checkbox" id="hs-small-switch" class="check_all ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                            <div class="flex items-center"> <input name="access[]" value="apisproviders.cronjob"  type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
                                         </td>
                                     </tr>
                                     <tr>

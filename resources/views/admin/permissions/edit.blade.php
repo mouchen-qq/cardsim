@@ -455,16 +455,46 @@
                                             <div class="flex items-center"> <input type="checkbox" id="hs-small-switch" class="check_all ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
                                         </td>
                                         <td>
-                                            <div class="flex items-center"> <input @checked(!is_null($perm->access) && in_array('smmproviders.create',$perm->access)) name="access[]" value="smmproviders.create"  type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
+                                            <div class="flex items-center"> <input @checked(!is_null($perm->access) && in_array('apisproviders.create',$perm->access)) name="access[]" value="apisproviders.create"  type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
                                         </td>
                                         <td>
-                                            <div class="flex items-center"> <input @checked(!is_null($perm->access) && in_array('smmproviders.update',$perm->access)) name="access[]" value="smmproviders.update"  type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
+                                            <div class="flex items-center"> <input @checked(!is_null($perm->access) && in_array('apisproviders.update',$perm->access)) name="access[]" value="apisproviders.update"  type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
                                         </td>
                                         <td>
-                                            <div class="flex items-center"> <input @checked(!is_null($perm->access) && in_array('smmproviders.delete',$perm->access)) name="access[]" value="smmproviders.delete"  type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
+                                            <div class="flex items-center"> <input @checked(!is_null($perm->access) && in_array('apisproviders.delete',$perm->access)) name="access[]" value="apisproviders.delete"  type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
                                         </td>
                                         <td>
-                                            <div class="flex items-center"> <input @checked(!is_null($perm->access) && in_array('smmproviders.view-any',$perm->access)) name="access[]" value="smmproviders.view-any"  type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
+                                            <div class="flex items-center"> <input @checked(!is_null($perm->access) && in_array('apisproviders.view-any',$perm->access)) name="access[]" value="apisproviders.view-any"  type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>سجل العميات</td>
+                                        <td>
+                                            <div class="flex items-center"> <input type="checkbox" id="hs-small-switch" class="check_all ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                            <div class="flex items-center"> <input @checked(!is_null($perm->access) && in_array('apisproviders.logs',$perm->access)) name="access[]" value="apisproviders.logs"  type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>عمليات Cron job</td>
+                                        <td>
+                                            <div class="flex items-center"> <input type="checkbox" id="hs-small-switch" class="check_all ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                            <div class="flex items-center"> <input @checked(!is_null($perm->access) && in_array('apisproviders.cronjob',$perm->access)) name="access[]" value="apisproviders.cronjob"  type="checkbox" id="hs-small-switch" class="ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5"></div>
                                         </td>
                                     </tr>
                                     <tr>

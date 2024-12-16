@@ -43,8 +43,10 @@
             @yield('content')
         </main>
     </div>
-@stack('js')
+<script src="{{asset('assets/js/jquery-3.7.1.min.js')}}" ></script>
 <script src="{{asset('assets/app.js?v=1.06')}}"></script>
+
+@stack('js')
 @if (get_setting('enable_google_sign_in') == 'active')
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 

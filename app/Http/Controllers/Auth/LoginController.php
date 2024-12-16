@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Support\Facades\Cookie;
 
 class LoginController extends Controller
 {
@@ -48,6 +49,8 @@ class LoginController extends Controller
             'user_agent' => request()->userAgent(),
             'login_at' => now(),
         ]);
+
+        Cookie::queue('rember_me_email', Auth::user()->email, 525600);
 
         if(Auth::user()->role_as == 'superadmin' || Auth::user()->role_as == 'admin') 
         {

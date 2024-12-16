@@ -11,17 +11,42 @@
                         <img src="{{asset('assets/images/'.get_setting('logo'))}}" class="block dark:hidden" alt="Website_logo" style="height: 6rem;">
                         <img src="{{asset('assets/images/'.get_setting('darklogo'))}}" class=" hidden dark:block" alt="Website_logo" style="height: 6rem;">
                     </div>
-                    <h1 class="font-bold md:text-4xl text-2xl mb-2 dark:text-gray-200">مرحباً بعودتك!</h1>
-                    <p class="mb-7 text-sm font-light text-gray-500 dark:text-gray-400">
-                        ليس لديك حساب؟ <a href="{{ route('register') }}" class="font-medium text-indigo-600 hover:underline dark:text-indigo-100">سجل الان</a>
-                    </p>
                     <form method="POST" action="{{ route('login') }}">
                         @csrf
-                        <div>
-                            @error('email') <span class="text-red-500" role="alert"> {{ $message }} </span> @enderror
-
-                            <input type="email" name="email" id="email" value="{{ old('email') }}" class=" bg-white border border-gray-400 text-gray-900 sm:text-sm rounded-lg focus:border-indigo-600 block w-full p-3.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-gray-200 mb-4" placeholder="الإيميل" required="">
+                        @php
+                            $tempUser = '';
+                            $email = Cookie::get('rember_me_email');
+                            if ($email) {
+                            $tempUser = App\Models\User::where('email',$email)->first();
+                            }
+                        @endphp
+                        @if ($tempUser)
+                            
+                        <h1 class="font-bold md:text-4xl text-xl mb-10 dark:text-gray-200 text-center">مرحباً بعودتك</h1>
+                        <div class="text-center mb-5">
+                            <div>
+                                <img src="{{ $tempUser->image_url }}" width="80px" class="m-auto rounded-full" alt="user image">
+                                <h4 class="text-lg">{{$tempUser->name}}</h4>
+                            </div>
+                            <div class="not_me">
+                                <a href="javascript:void(0)" class="text-xs text-blue-600 underline notMe">ليس انت؟</a>
+                            </div>
+                            <div class="hidden">
+                                <input readonly type="email" name="email" value="{{$email}}" class="form-style" placeholder="الإيميل" id="logemail">
+                            </div>
                         </div>
+
+                        @else
+                            <p class="mb-7 text-sm font-light text-gray-500 dark:text-gray-400">
+                                ليس لديك حساب؟ <a href="{{ route('register') }}" class="font-medium text-indigo-600 hover:underline dark:text-indigo-100">سجل الان</a>
+                            </p>
+                            <div>
+                                @error('email') <span class="text-red-500" role="alert"> {{ $message }} </span> @enderror
+                                <input type="email" name="email" id="email" value="{{ old('email') }}" class=" bg-white border border-gray-400 text-gray-900 sm:text-sm rounded-lg focus:border-indigo-600 block w-full p-3.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-gray-200 mb-4" placeholder="الإيميل" required="">
+                            </div>
+
+                        @endif
+                        
                         <div>
                             @error('password') <span class="text-red-500" role="alert"> {{ $message }} </span> @enderror
                             <input type="password" name="password" id="password" value="{{ old('password') }}" class="bg-white border border-gray-400 text-gray-900 sm:text-sm rounded-lg focus:border-indigo-600 block w-full p-3.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-gray-200 mb-4" placeholder="كلمة السر" required="">
@@ -30,10 +55,10 @@
                         <div class="flex items-center justify-between">
                             <div class="flex items-start">
                                 <div class="flex items-center h-5">
-                                  <input name="remember" id="remember" {{ old('remember') ? 'checked' : '' }} aria-describedby="remember" type="checkbox" class="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-primary-600 dark:ring-offset-gray-800">
+                                <input name="remember" id="remember" {{ old('remember') ? 'checked' : '' }} aria-describedby="remember" type="checkbox" class="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-primary-600 dark:ring-offset-gray-800">
                                 </div>
                                 <div class="mr-1 text-sm">
-                                  <label for="remember" class="text-gray-500 dark:text-gray-300 font-medium">تذكرني</label>
+                                <label for="remember" class="text-gray-500 dark:text-gray-300 font-medium">تذكرني</label>
                                 </div>
                             </div>
                             @if (Route::has('password.request'))
@@ -60,3 +85,20 @@
 </section>
 
 @endsection
+@push('js')
+    <script>
+        $('html').on('click', '.notMe', function(e) {
+            $.ajax({
+                url: '{{route('user_delete_cockies')}}',
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                type: "POST",
+                success: function(response) {
+                    window.location.reload();
+                }
+            });
+            
+        });
+    </script>
+@endpush

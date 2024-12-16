@@ -51,7 +51,7 @@
                           <div class="grid md:grid-cols-2 gap-4">
                             <div>
                               <div class="space-y-2 mb-5">
-                                <label class="ti-form-label mb-0">الإسم </label>
+                                <label class="ti-form-label mb-0">الإسم <span class="text-danger">*</span></label>
                                 <input type="text" class="my-auto ti-form-input " name="name" placeholder="الإسم" value="{{$company->name}}"  >
                             </div>
                             <div class="space-y-2 mb-5">
@@ -76,7 +76,7 @@
                                 </select>
                             </div>
                               <div class="space-y-2 mb-2">
-                                <label class="ti-form-label mb-0">الصورة</label>
+                                <label class="ti-form-label mb-0">الصورة <span class="text-danger">*</span></label>
                                 <input required type="file" name="image" class="filepond basic-filepond" data-allow-reorder="true" data-max-file-size="3MB" data-max-files="1">
                               </div>  
                             </div>
@@ -248,7 +248,6 @@
     });
     $("html").on('change','.cities_visibility', function() {
         var type = $('option:selected', this).val();
-        console.log(type);
           if (type != 'all') {
             $('.select_city').slideDown();
           }else{
@@ -334,7 +333,14 @@
             }],
       });
       $("html").on('submit','#addForm ', function(e) {
-          e.preventDefault();
+        e.preventDefault();
+        if($('.cities_visibility').val() != 'all' && $('.selected_cities').val() == ''){
+          Swal.fire({
+            icon: 'warning',
+            title: 'يرجى إختيار المناطق',
+            showConfirmButton: false,
+          })
+        }else{
           $("#saveBtn").html('<span class="animate-spin inline-block w-4 h-4 border-[3px] border-current border-t-transparent text-white rounded-full" role="status" aria-label="loading"> <span class="sr-only">Loading...</span> </span> <span> قيد التعديل ...').attr('disabled', 'disabled');
           var link = $("#addForm").attr('action');
           $.ajax({
@@ -378,7 +384,9 @@
               error: function(response) {
                   $("#saveBtn").html('تعديل').removeAttr('disabled');
               }
-          });
+            });
+          }
+          
       });
 
   })();
