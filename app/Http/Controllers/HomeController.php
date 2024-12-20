@@ -42,13 +42,14 @@ class HomeController extends Controller
         $user = User::where('webauthn_id',$request->rawId)->first();
         if ($user) {
             Auth::login($user);
-            
+            $request->session()->put('2fa_authenticated', true);
             AuthLog::create([
                 'user_id' => Auth::id(),
                 'ip_address' => get_user_ip(),
                 'user_agent' => request()->userAgent(),
                 'login_at' => now(),
             ]);
+
             Cookie::queue('rember_me_email', Auth::user()->email, 525600);
     
             return response()->json([
