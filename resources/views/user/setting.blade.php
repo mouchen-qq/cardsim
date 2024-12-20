@@ -446,7 +446,7 @@ button.swal2-cancel.swal2-styled.swal2-default-outline {
                 challenge: challenge,
                 rp: {
                     name: "{{config('app.name')}}", 
-                    id: "{{url('/')}}"
+                    id: "{{ str_replace(['https://', 'www.'], '', config('app.url')) }}"
                 },
                 user: {
                     id: userId, 
