@@ -249,6 +249,29 @@
                             <label for="googlefactor" class="font-semibold">Google Authenticator</label>
                             <button type="button"  data-hs-overlay="#hs-focus-management-modal" class="reactivity-add hidden" id="reactivity-add">show</button>
                         </div>
+                        <div>
+                          <div class="flex gap-2 mb-3">
+                            <svg class="w-7 h-7 dark:text-gray-300" data-slot="icon" fill="none" stroke-width="1.5" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M7.864 4.243A7.5 7.5 0 0 1 19.5 10.5c0 2.92-.556 5.709-1.568 8.268M5.742 6.364A7.465 7.465 0 0 0 4.5 10.5a7.464 7.464 0 0 1-1.15 3.993m1.989 3.559A11.209 11.209 0 0 0 8.25 10.5a3.75 3.75 0 1 1 7.5 0c0 .527-.021 1.049-.064 1.565M12 10.5a14.94 14.94 0 0 1-3.6 9.75m6.633-4.596a18.666 18.666 0 0 1-2.485 5.33"></path>
+                            </svg>
+                            <h3 class="dark:text-gray-300">المصادقة البيومترية </h3>
+                          </div>
+                          @if (auth()->user()->googlefactor == '1')
+                            @if (auth()->user()->enable_biometric == 'on')
+                            <button class="bg-green-500 hover:opacity-80 rounded-md text-white disable_biometric p-2" type="button">إلغاء التفعيل</button>
+                            @else 
+                              <div class="isNotMobile hidden">
+                                <p class="text-xs text-gray-700 dark:text-gray-400 mb-1">يمكنك الوصول إلى هذا الإعداد على هاتفك المحمول لتمكين هذه الميزة. </p>
+                                <p class="text-xs text-gray-700 dark:text-gray-400">بمجرد تمكينها، ستتمكن من استخدام المصادقة البيومترية لتسجيل الدخول بشكل أسرع والمصادقة بسرعة. </p>
+                              </div>
+                              <div class="isMobile hidden">
+                                <button class="bg-gray-500 rounded-md text-white enable_biometric p-2" type="button">تفعيل الخاصية</button>
+                              </div>
+                            @endif
+                          @else 
+                          <p class="text-xs text-gray-700 dark:text-gray-400 mb-1">يتوجب تفعيل مصادقة جوجل لتفعيل هدا الخيار</p>
+                          @endif
+                        </div>
                       </div>
                       <div class="mt-5 text-left">
                         <button type="submit" name="" class="ti-btn m-0 ti-btn-soft-primary"><i class="ri ri-refresh-line"></i> تحديت البيانات </button>
@@ -363,7 +386,13 @@
 <script src="{{asset('assets/js/filepond/filepond.min.js')}}"></script>
 <script src="https://unpkg.com/sortablejs-make/Sortable.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jquery-sortablejs@latest/jquery-sortable.js"></script>
+<script src="{{asset('assets/js/detectDevice.js')}}"></script>
 <script>
+    if (jQuery.browser.mobile) {
+    $('.isMobile').removeClass('hidden');
+} else {
+    $('.isNotMobile').removeClass('hidden');
+}
   $('#choose_dist').select2();
   $('.drag_company').sortable({
     group: 'list',
@@ -525,7 +554,100 @@ function reportActivity() {
         document.execCommand('copy');
         tempTextarea.remove();
         notifier.success('تم نسخ النص')
-      });   
+      });  
+      
+          
+function arrayBufferToBase64(buffer) {
+    let binary = '';
+    const bytes = new Uint8Array(buffer);
+    const len = bytes.byteLength;
+    for (let i = 0; i < len; i++) {
+        binary += String.fromCharCode(bytes[i]);
+    }
+    return window.btoa(binary);
+}
+
+$("html").on('click', '.disable_biometric', function() {
+    var rawId = '';
+    $.ajax({
+      url: '{{route('admin.settings_biometric')}}', // Adjust to your backend route
+      headers: {
+          'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+      },
+      type: "POST",
+      data: {
+          "_token": "{{ csrf_token() }}",
+          rawId: rawId,
+          status: 'disable',
+      },
+      success: function(response) {
+          location.reload();
+      },
+      error: function(xhr, status, error) {
+      
+      }
+  });
+});
+
+
+$("html").on('click', '.enable_biometric', async function(e) {
+
+    try {
+        const challenge = Uint8Array.from('dummy_challenge', c => c.charCodeAt(0)); // Replace with a secure, random challenge from your server
+
+        const userId = Uint8Array.from('{{auth()->user()->id}}', c => c.charCodeAt(0)); // Use your user's unique ID here
+
+        const options = {
+            publicKey: {
+                challenge: challenge,
+                rp: {
+                    name: "{{config('app.name')}}", 
+                    id: "{{ str_replace(['https://', 'www.'], '', config('app.url')) }}"
+                },
+                user: {
+                    id: userId, 
+                    name: "user@example.com", 
+                    displayName: "User's Display Name"
+                },
+                pubKeyCredParams: [ { type: "public-key", alg: -7 }],
+                authenticatorSelection: {
+                    authenticatorAttachment: "platform",
+                    userVerification: "required"
+                },
+                timeout: 60000, 
+                attestation: "direct" 
+            }
+        };
+
+        const credential = await navigator.credentials.create(options);
+        
+        if (credential) {
+          
+            const rawId = credential.rawId;
+          
+            $.ajax({
+                url: '{{route('admin.settings_biometric')}}',  
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                type: "POST",
+                data: {
+                    "_token": "{{ csrf_token() }}",
+                    rawId: arrayBufferToBase64(rawId),
+                    status: 'enable'
+                },
+                success: function(response) {
+                    location.reload();
+                },
+                error: function(xhr, status, error) {
+               
+                }
+            });
+        }
+    } catch (error) {
+        console.error("Error creating biometric credential:", error);
+    }
+});
 </script>
 @if(session()->has('success'))
 <script>

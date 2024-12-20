@@ -6,7 +6,7 @@ use App\Models\ApiProvider;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
-class ApiproviderPolicy
+class ApiProviderPolicy
 {
    /**
      * Determine whether the user can view any models.

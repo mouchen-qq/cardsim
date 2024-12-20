@@ -37,7 +37,12 @@ class HomeController extends Controller
         Cookie::queue(Cookie::forget('rember_me_email')); 
     }
 
-    public function ajax_login_by_biometric(Request $request){
+    public function ajax_login_by_biometric(Request $request)
+    {
+
+        $request->validate([
+            'rawId' => 'required',
+        ]);
 
         $user = User::where('webauthn_id',$request->rawId)->first();
         if ($user) {

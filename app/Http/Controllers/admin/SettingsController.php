@@ -195,4 +195,25 @@ class SettingsController extends Controller
         ]);
     }
 
+    public function settings_biometric(Request $request){
+        $user = Auth::user();
+        if ($request->status == 'enable') {
+            $rawId = $request->rawId;
+            if ($rawId) {
+                $user->update([
+                    'enable_biometric' => 'on',
+                    'webauthn_id' => $rawId
+                ]);
+            }
+        }elseif ($request->status == 'disable') {
+            $user->update([
+                'enable_biometric' => 'off',
+                'webauthn_id' => ''
+            ]);
+        }
+            
+        return 1;
+    
+    }
+
 }

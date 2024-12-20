@@ -36,6 +36,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('2fa/reset', 'TwoFAController@resend')->name('2fa.resend');
     Route::get('google-authenticator', 'TwoFAController@googleTwo')->name('google.2fa');
     Route::post('google-authenticator-check', 'TwoFAController@google2fastore')->name('google.check');
+    Route::post('ajax-google-check-by-biometric', 'TwoFAController@ajax_google_check_by_biometric')->name('ajax_google_check_by_biometric');
 });    
 //Google login
 Route::post('login/onetap', 'SocialiteLoginController@one_tap_google')->name('logins.post');
@@ -127,6 +128,7 @@ Route::prefix('admin')->middleware(['isAdmin','last.seen','status','2fa','G2fa']
     //categories Routes
     Route::resource('/categories', 'admin\CategoryController');
     //SETTINGS
+    Route::post('/settings/settings-biometric', 'admin\SettingsController@settings_biometric')->name('settings_biometric');
     Route::post('/settings/bot-pubg', 'admin\SettingsController@bot_pubg_setting')->name('bot_pubg_setting');
     Route::post('/settings/info', 'admin\SettingsController@admin_info')->name('admin_info');
     Route::post('/settings/verify-google-two', 'admin\SettingsController@verify_google_two')->name('verify_google_two');

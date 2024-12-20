@@ -9,6 +9,7 @@ use App\Models\AuthLog;
 use Illuminate\Support\Facades\Auth;
 use Mail;
 use App\Mail\SendCodeMail;
+use App\Models\User;
 
 class TwoFAController extends Controller
 {
@@ -67,7 +68,8 @@ class TwoFAController extends Controller
     {
         return view('auth.google2fa');
     }
-    public function google2fastore(Request $request){
+    public function google2fastore(Request $request)
+    {
         $user = Auth::user();
         
             $request->validate([
@@ -88,6 +90,31 @@ class TwoFAController extends Controller
             } else {
                 return redirect()->back()->with(['error' => 'يرجى إدخال رمز صحيح']);
             }
+    }
+    public function ajax_google_check_by_biometric(Request $request)
+    {
+        $request->validate([
+            'rawId' => 'required',
+        ]);
+        $user = User::where('webauthn_id',$request->rawId)->first();
+        if ($user) {
+            $request->session()->put('2fa_authenticated', true);
+            AuthLog::create([
+                'user_id' => Auth::id(),
+                'ip_address' => get_user_ip(),
+                'user_agent' => request()->userAgent(),
+                'login_at' => now(),
+            ]);
+
+            return response()->json([
+                'status' => true
+            ]);
+
+        }
+        return response()->json([
+            'status' => false
+        ]);
+
     }
 
 }
