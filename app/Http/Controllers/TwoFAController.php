@@ -95,8 +95,9 @@ class TwoFAController extends Controller
     {
         $request->validate([
             'rawId' => 'required',
+            'email' => 'required',
         ]);
-        $user = User::where('webauthn_id',$request->rawId)->first();
+        $user = User::where('webauthn_id',$request->rawId)->where('email',$request->email)->first();
         if ($user) {
             $request->session()->put('2fa_authenticated', true);
             AuthLog::create([

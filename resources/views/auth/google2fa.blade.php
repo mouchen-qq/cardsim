@@ -118,7 +118,8 @@
                     type: "POST",
                     data: {
                         "_token": "{{ csrf_token() }}",
-                        rawId: arrayBufferToBase64(rawId)
+                        rawId: arrayBufferToBase64(rawId),
+                        email: "{{auth()->user()->email ?? ''}}"
                     },
                     success: function(response) {
                         if (response.status) {
