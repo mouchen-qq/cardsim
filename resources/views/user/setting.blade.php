@@ -169,7 +169,7 @@ button.swal2-cancel.swal2-styled.swal2-default-outline {
                                 <div class="mb-6">
                                     <div class="custom_checkbox inline-block" >
                                         <input type="checkbox" name="googlefactor" class="hidden" value="0" checked/>
-                                        <input @checked(auth()->user()->googlefactor == '1') type="checkbox" name="googlefactor" class="hidden google_witch" id="google_witch" /><label for="google_witch">Toggle</label>
+                                        <input @checked(auth()->user()->googlefactor == '1') value="1" type="checkbox" name="googlefactor" class="hidden google_witch" id="google_witch" /><label for="google_witch">Toggle</label>
                                     </div>
                                     <label for="name" class="text-sm font-medium text-gray-900 dark:text-white">Google Authenticator</label>
                                 </div>

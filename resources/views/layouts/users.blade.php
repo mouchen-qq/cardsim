@@ -420,7 +420,7 @@
 
 <script src="{{asset('assets/js/jquery-3.7.1.min.js')}}" ></script>
 
-<script src="{{asset('assets/app.js?v=3.5553')}}"></script>
+<script src="{{asset('assets/app.js?v=3.5560')}}"></script>
 @stack('js')
 
 <script>
