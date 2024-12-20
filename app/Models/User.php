@@ -50,7 +50,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'selected_bots',
         'remember_token',
         'googlefactor',
-        'google2fa_secret'
+        'google2fa_secret',
+        'enable_biometric'
     ];
 
     /**

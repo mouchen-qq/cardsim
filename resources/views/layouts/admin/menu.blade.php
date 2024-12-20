@@ -201,7 +201,7 @@
                 || $user->can('cronjob', App\Models\ApiProvider::class) )
 
 
-                @endif
+                
                 
                 <li class="slide has-sub">
                   <a href="javascript:void(0);" class="side-menu__item">
@@ -221,7 +221,7 @@
                     @endcan
                   </ul>
                 </li>
-              
+                @endif
                 @can('view-any', App\Models\Slider::class)
                 <li class="slide">
                   <a href="{{route('admin.sliders.index')}}" class="side-menu__item">

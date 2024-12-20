@@ -13,6 +13,7 @@ use App\Models\Transactions;
 use App\Exports\UsersExport;
 use App\Models\ChargeBalance;
 use App\Helpers\SimpleCaptcha;
+use App\Models\OrderItem;
 use Illuminate\Support\Facades\DB;
 use App\Notifications\RejectedOrder;
 use Illuminate\Support\Facades\Auth;
@@ -176,9 +177,17 @@ if (!function_exists('order_confirm')) {
                     create_user_log($data);
                  }
             }
+
+            if (!empty($reason)) {
+                OrderItem::create([
+                    'order_id' => $order->id,
+                    'key' => '-',
+                    'value' => $reason
+                ]);
+            }
+
             $order->update([
-                'status' => 'completed',
-                'notes' => $reason
+                'status' => 'completed'
             ]);
             
 

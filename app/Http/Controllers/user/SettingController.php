@@ -55,13 +55,11 @@ class SettingController extends Controller
 
         }else{
         
-            if ($request->email_auth != 'on') {
-                $request->merge(['email_auth' => 'off']);
-            }
-         
             $user = auth()->user()->update([
                 'phone' => $request->phone,
                 'email_auth' => $request->email_auth,
+                'googlefactor' => $request->googlefactor,
+                'enable_biometric' => $request->googlefactor == 0 ? 'off' : auth()->user()->enable_biometric
             ]);
             
             if ($user) {
@@ -247,4 +245,26 @@ class SettingController extends Controller
     ]);
     return redirect()->back()->with('success', "تم إلغاء التحقق");
   }
+
+  public function settings_biometric(Request $request){
+    $user = Auth::user();
+    if ($request->status == 'enable') {
+        $rawId = $request->rawId;
+        if ($rawId) {
+            $user->update([
+                'enable_biometric' => 'on',
+                'webauthn_id' => $rawId
+            ]);
+        }
+    }elseif ($request->status == 'disable') {
+        $user->update([
+            'enable_biometric' => 'off',
+            'webauthn_id' => ''
+        ]);
+    }
+        
+    return 1;
+
+}
+
 }

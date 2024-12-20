@@ -46,27 +46,13 @@ class OrderController extends Controller
         
         $data = $orders->map(function ($order) {
 
-                $orderDetails = [];
-                if ($order->product->company->type == "apis") {
-
-                    $orderDetails = [
-                        'additional_data' => $order->api_orderdata
+                $orderDetails = $order->orderItems->map(function ($item) {
+                    return [
+                        'key' => $item->key,
+                        'value' => $item->value,
                     ];
-
-                }elseif ($order->product->company->type == "numbers") {
-
-                    $orderDetails = [
-                        'number' => $order->api_orderdata,
-                        'sms_code' => empty($order->number_smscode) ? 'waiting...' : $order->number_smscode
-                    ];
-
-                }elseif ($order->product->company->type == "cards") {
-
-                    $orderDetails = [
-                        'cards' => $order->result_cards
-                    ];
-
-                }
+                })->toArray();
+                
 
 
                 return [
@@ -83,10 +69,9 @@ class OrderController extends Controller
                         'value' => $order->custom_field,
                         'value_checked_name' => $order->field_name,
                     ],
-                    'order_details' => [],
+                    'order_details' => $orderDetails,
                     'status' => $order->status,
                     'reject_reason' => $order->status == 'reject' ? $order->reject_reason : '',
-                    'added_details' => $order->status == 'complete' ? $order->notes : '',
                     'created_at' => $order->created_at->format('Y-m-d H:i:s')
                 ];
         });

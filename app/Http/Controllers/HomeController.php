@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AuthLog;
 use App\Models\Pages;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 
 class HomeController extends Controller
@@ -34,5 +37,29 @@ class HomeController extends Controller
         Cookie::queue(Cookie::forget('rember_me_email')); 
     }
 
+    public function ajax_login_by_biometric(Request $request){
 
+        $user = User::where('webauthn_id',$request->rawId)->first();
+        if ($user) {
+            Auth::login($user);
+            
+            AuthLog::create([
+                'user_id' => Auth::id(),
+                'ip_address' => get_user_ip(),
+                'user_agent' => request()->userAgent(),
+                'login_at' => now(),
+            ]);
+            Cookie::queue('rember_me_email', Auth::user()->email, 525600);
+    
+            return response()->json([
+                'status' => true
+            ]);
+
+        }
+
+        return response()->json([
+            'status' => false
+        ]);
+
+    } 
 }

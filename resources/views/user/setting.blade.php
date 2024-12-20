@@ -130,7 +130,12 @@ button.swal2-cancel.swal2-styled.swal2-default-outline {
                         <div>
                         <form autocapitalize="false" autocomplete="off" action="{{route('user.settings.store')}}" id="addForm1" method="POST">
                             @csrf
-                            <h3 class="text-md font-medium mb-6 dark:text-white">البيانات الشخصية</h3>
+                                <div class="flex gap-2 mb-3">
+                                    <svg class="w-7 h-7 dark:text-gray-300" data-slot="icon" fill="none" stroke-width="1.5" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"></path>
+                                    </svg>
+                                    <h3 class="dark:text-gray-300">البيانات الشخصية</h3>
+                                </div>
                                 <div class="mb-6">
                                     <label for="name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">الإسم الكامل</label>
                                     <input type="text" value="{{auth()->user()->name}}" id="name" disabled class="shadow-sm bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 dark:shadow-sm-light" placeholder="الإسم الكامل" >
@@ -155,6 +160,7 @@ button.swal2-cancel.swal2-styled.swal2-default-outline {
                                 
                                 <div class="mb-6">
                                     <div class="custom_checkbox inline-block" >
+                                        <input type="checkbox" name="email_auth" class="hidden" value="off" checked/>
                                         <input @checked(auth()->user()->email_auth == 'on') type="checkbox" name="email_auth" class="hidden" id="switch_custom" /><label for="switch_custom">Toggle</label>
                                     </div>
                                     <label for="name" class="text-sm font-medium text-gray-900 dark:text-white">المصادقة التنائية</label>
@@ -162,17 +168,48 @@ button.swal2-cancel.swal2-styled.swal2-default-outline {
 
                                 <div class="mb-6">
                                     <div class="custom_checkbox inline-block" >
+                                        <input type="checkbox" name="googlefactor" class="hidden" value="0" checked/>
                                         <input @checked(auth()->user()->googlefactor == '1') type="checkbox" name="googlefactor" class="hidden google_witch" id="google_witch" /><label for="google_witch">Toggle</label>
                                     </div>
                                     <label for="name" class="text-sm font-medium text-gray-900 dark:text-white">Google Authenticator</label>
                                 </div>
 
-                                <button type="submit" id="saveBtn1" class="mt-5 text-white bg-indigo-500 hover:opacity-80 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">حفظ البيانات</button>
+                                <div class="flex gap-2 mb-3">
+                                    <svg class="w-7 h-7 dark:text-gray-300" data-slot="icon" fill="none" stroke-width="1.5" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.864 4.243A7.5 7.5 0 0 1 19.5 10.5c0 2.92-.556 5.709-1.568 8.268M5.742 6.364A7.465 7.465 0 0 0 4.5 10.5a7.464 7.464 0 0 1-1.15 3.993m1.989 3.559A11.209 11.209 0 0 0 8.25 10.5a3.75 3.75 0 1 1 7.5 0c0 .527-.021 1.049-.064 1.565M12 10.5a14.94 14.94 0 0 1-3.6 9.75m6.633-4.596a18.666 18.666 0 0 1-2.485 5.33"></path>
+                                    </svg>
+                                    <h3 class="dark:text-gray-300">المصادقة البيومترية </h3>
+                                </div>
+                                @if (auth()->user()->googlefactor == '1')
                                 
+                                    @if (auth()->user()->enable_biometric == 'on')
+                                        <div>
+                                            <button class="bg-green-500 hover:opacity-80 text-xs rounded-md text-white disable_biometric p-2" type="button">إلغاء التفعيل</button>
+                                        </div>
+                                    @else 
+                                    <div class="isNotMobile hidden">
+                                        <p class="text-xs text-gray-700 dark:text-gray-400 mb-1">يمكنك الوصول إلى هذا الإعداد على هاتفك المحمول لتمكين هذه الميزة. </p>
+                                        <p class="text-xs text-gray-700 dark:text-gray-400">بمجرد تمكينها، ستتمكن من استخدام المصادقة البيومترية لتسجيل الدخول بشكل أسرع والمصادقة بسرعة. </p>
+                                    </div>
+                                    <div class="isMobile hidden">
+                                        <button class="bg-gray-500 rounded-md hover:opacity-80 text-white text-xs enable_biometric p-2" type="button">تفعيل الخاصية</button>
+                                    </div>
+                                    @endif
+                                @else 
+                                <p class="text-xs text-gray-700 dark:text-gray-400 mb-1">يتوجب تفعيل مصادقة جوجل لتفعيل هدا الخيار</p>
+                                @endif
+
+                                <button type="submit" id="saveBtn1" class="mt-5 text-white bg-indigo-500 hover:opacity-80 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">حفظ البيانات</button>
+
                             </form>
                         </div>
                         <div>
-                            <h3 class="text-md font-medium mb-6 dark:text-white">تغيير كلمة السر</h3>
+                            <div class="flex gap-2 mb-3">
+                                <svg class="w-7 h-7 dark:text-gray-300" data-slot="icon" fill="none" stroke-width="1.5" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z"></path>
+                                  </svg>
+                                <h3 class="dark:text-gray-300">تغيير كلمة السر</h3>
+                            </div>
                             <form autocapitalize="false" id="addForm" autocomplete="off" action="{{route('user.change_password')}}" method="POST">
                                 @csrf
                                 <div class="mb-6">
@@ -316,9 +353,14 @@ button.swal2-cancel.swal2-styled.swal2-default-outline {
 <script src="{{asset('assets/js/filepond/filepond-plugin-image-resize.min.js')}}"></script>
 <script src="{{asset('assets/js/filepond/filepond-plugin-image-transform.min.js')}}"></script>
 <script src="{{asset('assets/js/filepond/filepond.min.js')}}"></script>
+<script src="{{asset('assets/js/detectDevice.js')}}"></script>
 
     <script>
-
+  if (jQuery.browser.mobile) {
+    $('.isMobile').removeClass('hidden');
+} else {
+    $('.isNotMobile').removeClass('hidden');
+}
           //-------upload image
     FilePond.registerPlugin(
     FilePondPluginImagePreview,
@@ -390,6 +432,67 @@ button.swal2-cancel.swal2-styled.swal2-default-outline {
                     },
                 }],
         });
+
+
+    $("html").on('click', '.enable_biometric', async function(e) {
+
+    try {
+        const challenge = Uint8Array.from('dummy_challenge', c => c.charCodeAt(0)); // Replace with a secure, random challenge from your server
+
+        const userId = Uint8Array.from('{{auth()->user()->id}}', c => c.charCodeAt(0)); // Use your user's unique ID here
+
+        const options = {
+            publicKey: {
+                challenge: challenge,
+                rp: {
+                    name: "{{config('app.name')}}", 
+                    id: "{{url('/')}}"
+                },
+                user: {
+                    id: userId, 
+                    name: "{{auth()->user()->email}}", 
+                    displayName: "{{auth()->user()->name}}"
+                },
+                pubKeyCredParams: [ { type: "public-key", alg: -7 }],
+                authenticatorSelection: {
+                    authenticatorAttachment: "platform",
+                    userVerification: "required"
+                },
+                timeout: 60000, 
+                attestation: "direct" 
+            }
+        };
+
+        const credential = await navigator.credentials.create(options);
+        
+        if (credential) {
+        
+            const rawId = credential.rawId;
+        
+            $.ajax({
+                url: '{{route('user.settings_biometric')}}', // Adjust to your backend route
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                type: "POST",
+                data: {
+                    "_token": "{{ csrf_token() }}",
+                    rawId: arrayBufferToBase64(rawId),
+                    status: 'enable'
+                },
+                success: function(response) {
+                    location.reload();
+                },
+                error: function(xhr, status, error) {
+            
+                }
+            });
+        }
+    } catch (error) {
+        console.error("Error creating biometric credential:", error);
+    }
+    });
+
 $("html").on('submit','#addForm1', function(e) {
     e.preventDefault();
     $("#saveBtn1").attr('disabled', 'disabled');

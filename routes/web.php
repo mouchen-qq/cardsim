@@ -23,6 +23,7 @@ Route::get('/', function () {
 
 
 Route::post('ajax-user-delete-cockies', 'HomeController@user_delete_cockies')->name('user_delete_cockies');
+Route::post('ajax-login-biometric', 'HomeController@ajax_login_by_biometric')->name('ajax_login_by_biometric');
 
 //auth
 Auth::routes(['verify' => true]);
@@ -174,6 +175,8 @@ Route::prefix('panel')->middleware(['isUser','2fa','verified','last.seen','statu
     Route::resource('/invoices', 'user\invoicesController');
     Route::get('/transactions', 'user\invoicesController@transactions')->name('transactions');
     Route::post('/verify-google-two', 'user\SettingController@verify_google_two')->name('verify_google_two');
+    
+    Route::post('/settings/settings-biometric', 'user\SettingController@settings_biometric')->name('settings_biometric');
     Route::post('/change-password', 'user\SettingController@change_password')->name('change_password');
     Route::post('/profile-image', 'user\SettingController@profile_image')->name('profile_image');
     Route::delete('/destory-profile-image', 'user\SettingController@destroy_profile_image')->name('destroy_profile_image');

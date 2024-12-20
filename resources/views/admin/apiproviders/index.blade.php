@@ -22,7 +22,9 @@
         <div class="box-header flex justify-between items-center">
           <h5 class="box-title">مزودي الخدمة (API)</h5>
           <div>
-            <a href="{{route('admin.apis-providers.create')}}" class="ti-btn ti-btn-primary hover:bg-indigo-500" id="reactivity-add"><i class="ri-add-circle-line"></i> إضافة مزود حدمة</a>
+            @can('create', App\Models\ApiProvider::class)
+              <a href="{{route('admin.apis-providers.create')}}" class="ti-btn ti-btn-primary hover:bg-indigo-500" id="reactivity-add"><i class="ri-add-circle-line"></i> إضافة مزود حدمة</a>
+            @endcan
           </div>
         </div>
         <div class="box-body ">
