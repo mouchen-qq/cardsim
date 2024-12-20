@@ -51,7 +51,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'remember_token',
         'googlefactor',
         'google2fa_secret',
-        'enable_biometric'
+        'enable_biometric',
+        'webauthn_id'
     ];
 
     /**

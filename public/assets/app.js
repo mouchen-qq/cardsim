@@ -83,7 +83,6 @@ $(function () {
     
 });
 
-
 function base64ToArrayBuffer(base64) {
     const binaryString = window.atob(base64);
     const len = binaryString.length;

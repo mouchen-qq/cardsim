@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->string('enable_biometric')->default('off');
+            $table->string('webauthn_id')->nullable();
         });
     }
 
