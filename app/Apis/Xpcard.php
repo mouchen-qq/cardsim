@@ -116,8 +116,7 @@ class Xpcard
         return $this->makeRequest($endpoint, 'POST' , $apiData, true, function ($response) {
             
             $api_order_status = $response['items']['status'] ?? 'pending';
-
-            $status = $api_order_status;    
+            $status = $this->mapApiOrderStatus($api_order_status);    
 
             $api_data = '';//for now there's no data on dip api
             $api_message = '';//for now there's no data on dip api
