@@ -100,7 +100,16 @@ if (!function_exists('sale_price')) {
             $ifHasFixedPrice = ProductLevels::where('level_id',$user->level_id)->where('product_id',$value->id)->first();//check if this product has fixed price on this level
 
             if (!empty($ifHasFixedPrice)) {
-                $price = $ifHasFixedPrice->level_price;
+                $level = $user->level; //find user level
+
+            $ifHasFixedPrice = ProductLevels::where('level_id',$user->level_id)->where('product_id',$value->id)->first();//check if this product has fixed price on this level
+
+            if (!empty($ifHasFixedPrice)) {
+                if ($ifHasFixedPrice->level_type == 'fixed') {
+                    $price = $ifHasFixedPrice->level_price;
+                }elseif ($ifHasFixedPrice->level_type == 'ratio') {
+                    $price = $value->cost_price + ($value->cost_price * ($ifHasFixedPrice->level_price / 100));
+                }
             }elseif ($level->ratio > 0) {
                 $ratio = $level->ratio / 100;
                 $price = $value->cost_price + ($value->cost_price * $ratio);
