@@ -96,12 +96,7 @@ if (!function_exists('sale_price')) {
         }elseif(count($levels) > 0){
 
             $level = $user->level; //find user level
-
-            $ifHasFixedPrice = ProductLevels::where('level_id',$user->level_id)->where('product_id',$value->id)->first();//check if this product has fixed price on this level
-
-            if (!empty($ifHasFixedPrice)) {
-                $level = $user->level; //find user level
-
+       
             $ifHasFixedPrice = ProductLevels::where('level_id',$user->level_id)->where('product_id',$value->id)->first();//check if this product has fixed price on this level
 
             if (!empty($ifHasFixedPrice)) {
