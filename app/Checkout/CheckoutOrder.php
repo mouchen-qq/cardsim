@@ -107,7 +107,15 @@ class CheckoutOrder
                 }
                 //end dist profit 
 
-                if ($order_total > $user->balance) {
+                if (($user->enable_negative == 'on' && $user->negative_value != 0)) {
+                    if (($user->balance - $order_total) < -$user->negative_value) {
+                        $ret['msg'] = 'warning';
+    
+                        $ret['message'] = 'ليس لديك رصيد كافي';
+                        
+                        return response()->json($ret);
+                    }
+                }elseif ($order_total > $user->balance) {
 
                     $ret['msg'] = 'warning';
     

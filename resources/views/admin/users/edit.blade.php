@@ -288,7 +288,7 @@
                             <label class="ti-form-label mb-0">السكور </label>
                             <input type="number" step="0.01" class="my-auto ti-form-input " value="{{$user->level_score}}" name="level_score"   >
                           </div> 
-                          <h3 class="text-md font-semibold col-span-2">بيانات API </h3>
+                        <h3 class="text-md font-semibold col-span-2">بيانات API </h3>
                         <div class="mb-10">
                             <div class="space-y-2 ">
                                 <input type="checkbox" name="enable_api" id="hs-basic-usage6" @checked($user->enable_api == 'on')  class="ti-switch toggleshow ">
@@ -328,12 +328,25 @@
                                 </div>
                             </div>
                         </div>
-                          <div></div>
-                          <div class="space-y-2 mb-2">
+                        <h3 class="text-md font-semibold col-span-2 mb-3">الارصدة </h3>
+                        <div>
+                            <div class="mb-5">
+                                <div class="space-y-2 ">
+                                    <input type="checkbox" name="enable_negative" id="hs-basic-usage6" @checked($user->enable_negative == 'on')  class="ti-switch toggleshow ">
+                                    <label for="hs-basic-usage6" class="font-semibold" >رصيد سالب</label>
+                                </div>
+                                <div class="space-y-2 mt-6" @if($user->enable_negative != 'on') style="display:none"  @endif>
+                                    <label class="ti-form-label mb-0">الحد المسموح للرصيد السالب </label>
+                                    <input type="number" step="0.01" class="my-auto ti-form-input " value="{{$user->negative_value}}" name="negative_value"   >
+                                </div>
+                            </div>
+                        </div>
+                        <div></div>
+                        <div class="space-y-2 mb-2">
                             <label class="ti-form-label mb-0">الصورة</label>
                             <input required type="file" name="image" class="filepond basic-filepond" data-allow-reorder="true" data-max-file-size="3MB" data-max-files="1">
-                          </div>  
-                        </div>
+                        </div>  
+                    </div>
                         
                   </div> 
                   <button type="submit" id="saveBtn" class="ti-btn ti-btn-primary" >  تعديل</button>  

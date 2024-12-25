@@ -77,7 +77,15 @@ class ApiCheckoutOrder
         }
         //end dist profit 
 
-        if ($order_total > $user->balance) {
+        if (($user->enable_negative == 'on' && $user->negative_value != 0)) {
+            if (($user->balance - $order_total) < -$user->negative_value) {
+                $ret['status'] = 'error';
+                $ret['message'] = 'Your Balance Is Insufficient';
+                $ret['message_ar'] = 'ليس لديك رصيد كافي';
+                
+                return response()->json($ret);
+            }
+        }elseif ($order_total > $user->balance) {
 
             $ret['status'] = 'error';
 

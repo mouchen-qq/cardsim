@@ -38,7 +38,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('google-authenticator-check', 'TwoFAController@google2fastore')->name('google.check');
     Route::post('ajax-google-check-by-biometric', 'TwoFAController@ajax_google_check_by_biometric')->name('ajax_google_check_by_biometric');
 });    
-//Google login
+//Google login 
 Route::post('login/onetap', 'SocialiteLoginController@one_tap_google')->name('logins.post');
 Route::get('/login/google', 'SocialiteLoginController@redirectToProvider')->name('login_provider');
 Route::get('/googlecallback', 'SocialiteLoginController@handleProviderCallback');

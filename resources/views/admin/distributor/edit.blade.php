@@ -439,6 +439,19 @@
                                 </div>
                             </div>
                         </div>
+                        <h3 class="text-md font-semibold col-span-2 mb-3">الارصدة </h3>
+                        <div>
+                            <div class="mb-5">
+                                <div class="space-y-2 ">
+                                    <input type="checkbox" name="enable_negative" id="hs-basic-usage6" @checked($user->enable_negative == 'on')  class="ti-switch toggleshow ">
+                                    <label for="hs-basic-usage6" class="font-semibold" >رصيد سالب</label>
+                                </div>
+                                <div class="space-y-2 mt-6" @if($user->enable_negative != 'on') style="display:none"  @endif>
+                                    <label class="ti-form-label mb-0">الحد المسموح للرصيد السالب </label>
+                                    <input type="number" step="0.01" class="my-auto ti-form-input " value="{{$user->negative_value}}" name="negative_value"   >
+                                </div>
+                            </div>
+                        </div>
                           <div></div>
                       <div class="space-y-2 mb-5 col-span-2">
                         <label for="input-label" class="ti-form-label mb-0">الملاحظة</label>

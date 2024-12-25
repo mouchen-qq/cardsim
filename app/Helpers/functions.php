@@ -109,7 +109,6 @@ if (!function_exists('sale_price')) {
                 $ratio = $level->ratio / 100;
                 $price = $value->cost_price + ($value->cost_price * $ratio);
             }
-           
         }else{
             $price = $value->sale_price;
         }
