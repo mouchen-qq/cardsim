@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title','المصادقة التنائية')
 @section('content')
+
 <section>
     <div class="">
         <div class="grid md:grid-cols-2 gap-10 h-screen ">
@@ -28,10 +29,11 @@
                         <div class="flex gap-2 mt-5">
                             <input type="submit" name="submit" id="submit" class="font-semibold duration-300 cursor-pointer dark:hover:bg-gray-600 bg-indigo-500 border hover:opacity-80 border-gray-300 sm:text-sm rounded-lg focus:ring-primary-600 w-full py-2 px-3.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 text-white dark:focus:ring-blue-500 dark:focus:border-gray-200 mb-4" value="تحقق">
                             @if (auth()->user()->enable_biometric == 'on')
-                            <button   type="button" class="login_by_biometric hidden font-semibold duration-300 cursor-pointer dark:hover:bg-gray-600 bg-indigo-500 border hover:opacity-80 border-gray-300 sm:text-sm rounded-lg focus:ring-primary-600 py-2 px-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 text-white dark:focus:ring-blue-500 dark:focus:border-gray-200 mb-4">
+                            <button type="button" class="login_by_biometric hidden font-semibold duration-300 cursor-pointer dark:hover:bg-gray-600 bg-indigo-500 border hover:opacity-80 border-gray-300 sm:text-sm rounded-lg focus:ring-primary-600 py-2 px-3 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 text-white dark:focus:ring-blue-500 dark:focus:border-gray-200 mb-4">
                                 <svg style="width: 27px" data-slot="icon" fill="none" stroke-width="1.5" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M7.864 4.243A7.5 7.5 0 0 1 19.5 10.5c0 2.92-.556 5.709-1.568 8.268M5.742 6.364A7.465 7.465 0 0 0 4.5 10.5a7.464 7.464 0 0 1-1.15 3.993m1.989 3.559A11.209 11.209 0 0 0 8.25 10.5a3.75 3.75 0 1 1 7.5 0c0 .527-.021 1.049-.064 1.565M12 10.5a14.94 14.94 0 0 1-3.6 9.75m6.633-4.596a18.666 18.666 0 0 1-2.485 5.33"></path>
                                 </svg>
+                                <img class="invert w-7 h-7" src="https://raw.githubusercontent.com/n3r4zzurr0/svg-spinners/abfa05c49acf005b8b1e0ef8eb25a67a7057eb20/svg-smil/90-ring.svg" alt="">
                             </button>
                             @endif
                         </div>
@@ -82,8 +84,8 @@
     }
         
     $('html').on('click', '.login_by_biometric', async function(e) {
+        $(this).addClass('loading');
         try {
-            
             const challenge = Uint8Array.from('dummy_challenge', c => c.charCodeAt(0)); 
             const userId = Uint8Array.from('user_id', c => c.charCodeAt(0));
         
@@ -122,17 +124,21 @@
                         email: "{{auth()->user()->email ?? ''}}"
                     },
                     success: function(response) {
+                        $(this).removeClass('loading');
                         if (response.status) {
-                            location.reload();
+                            window.location.href = '{{route('login')}}';
+                        }else{
+                            alert('خطأ')
                         }
                     },
                     error: function(xhr, status, error) {
-                
+                        $(this).removeClass('loading');
                     }
                 });
             }
         } catch (error) {
             console.error("Error creating biometric credential:", error);
+            $(this).removeClass('loading');
         }
         
         

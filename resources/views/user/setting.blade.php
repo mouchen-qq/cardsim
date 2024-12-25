@@ -662,6 +662,28 @@ $('html').on('click','.close_modal',function(){
             $('.tooltip').fadeOut();
         }, 1000);
       });
+
+      $("html").on('click', '.disable_biometric', function() {
+            var rawId = '';
+                $.ajax({
+                url: '{{route('user.settings_biometric')}}', // Adjust to your backend route
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                type: "POST",
+                data: {
+                    "_token": "{{ csrf_token() }}",
+                    rawId: rawId,
+                    status: 'disable',
+                },
+                success: function(response) {
+                    location.reload();
+                },
+                error: function(xhr, status, error) {
+                
+                }
+            });
+        });
     </script>
 @endpush
 
