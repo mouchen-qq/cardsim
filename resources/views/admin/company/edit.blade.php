@@ -65,16 +65,6 @@
                                   @endif
                               </select>
                             </div>  
-                            <div class="space-y-2 mb-5">
-                                <label class="ti-form-label mb-0">الفئة </label>
-                                <select class="ti-form-select " name="type" >
-                                    <option value="">إختر</option>
-                                    <option @selected($company->type == 'manually') value="manually">تعامل يدوي</option>
-                                    <option @selected($company->type == 'apis') value="apis">apis</option>
-                                    <option @selected($company->type == 'numbers') value="numbers">أرقام</option>
-                                    <option @selected($company->type == 'cards') value="cards">قسائم</option>
-                                </select>
-                            </div>
                               <div class="space-y-2 mb-2">
                                 <label class="ti-form-label mb-0">الصورة <span class="text-danger">*</span></label>
                                 <input required type="file" name="image" class="filepond basic-filepond" data-allow-reorder="true" data-max-file-size="3MB" data-max-files="1">

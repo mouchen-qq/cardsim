@@ -64,16 +64,6 @@
                                     @endif
                                 </select>
                               </div>
-                              <div class="space-y-2 mb-5">
-                                  <label class="ti-form-label mb-0">الفئة <span class="text-danger">*</span></label>
-                                  <select class="ti-form-select " name="type" >
-                                      <option value="">إختر</option>
-                                      <option value="manually">تعامل يدوي</option>
-                                      <option value="apis">apis</option>
-                                      <option value="numbers">أرقام</option>
-                                      <option value="cards">قسائم</option>
-                                  </select>
-                              </div>
                               
                               <div class="space-y-2 mb-2">
                                 <label class="ti-form-label mb-0">الصورة <span class="text-danger">*</span></label>

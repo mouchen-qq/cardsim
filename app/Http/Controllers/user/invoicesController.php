@@ -243,7 +243,7 @@ class invoicesController extends Controller
                     'amount' => $card->amount,
                     'prevbalnce' => $user->balance - $card->amount,
                     'newbalance' => $user->balance,
-                    'action_id' => '',
+                    'action_id' => $request->card,
                     'action' => 'byvoucher'
                 ];
                 create_user_log($data);

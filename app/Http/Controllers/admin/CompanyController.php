@@ -88,7 +88,6 @@ class CompanyController extends Controller
         $validator = Validator::make($request->all(), [
 
             'name'=>'required',
-            'type'=>'required',
             'category_id'=>'required',
             'minimum' => [
                 function (string $attribute, mixed $value, Closure $fail) use($request) {
@@ -193,7 +192,6 @@ class CompanyController extends Controller
         $validator = Validator::make($request->all(), [
 
             'name'=>'required',
-            'type'=>'required',
             'category_id'=>'required',
             'minimum' => [
                 function (string $attribute, mixed $value, Closure $fail) use($request) {

@@ -66,7 +66,7 @@ class Mzg
      */
     public function createOrder(array $data)
     {
-        $endpoint = 'orders/request-order?product_id='.$data['product_id'].'&user_id='.$data['field'].'&quantity='.$data['quantity'];
+        $endpoint = 'orders/request-order?product_id='.$data['product_id'].'&user_id='.$data['field'].'&phone_number='.$data['field'].'&quantity='.$data['quantity'];
         $apiData = [
             'order_id' => $data['order_id'],
             'body' => []
