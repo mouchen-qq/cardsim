@@ -9,6 +9,13 @@
   .select2{
     width: 100% !important;
   }
+  .for_qty_xwith {
+    width: 110px !important;
+}
+.custom_api_rows input[type="number"],
+.custom_api_rows input[type="text"] {
+    min-width: 140px;
+}
 </style>
 <div class="grid grid-cols-12 gap-6">
     <div class="col-span-12">

@@ -12,6 +12,10 @@
   .for_qty_xwith {
     width: 110px !important;
 }
+.custom_api_rows input[type="number"],
+.custom_api_rows input[type="text"] {
+    min-width: 140px;
+}
 </style> 
 <form class="ti-validation" id="addForm" action="{{route('admin.products.store')}}" method="POST" enctype="multipart/form-data">  
   @csrf 
