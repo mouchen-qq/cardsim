@@ -197,17 +197,17 @@
                                 <input type="checkbox" name="panel_api_status_draft" id="hs-small-switch" class="update_this_api_checkbox ti-switch shrink-0 w-11 h-6 before:w-5 before:h-5" {{$productApi->status == 'on' ? 'checked' : ''}}>
                               </td>
                               <td>
-                                <input type="text" readonly class="border-none p-0 text-sm" value="{{$productApi->provider_name}}" name="panel_api_provider[]" />
+                                <input type="text" readonly class="ti-form-input border-none p-0 text-sm" value="{{$productApi->provider_name}}" name="panel_api_provider[]" />
                               </td>
                               <td title="product api ID : {{$productApi->provider_product_id}}">
-                                <input type="text" readonly class="border-none p-0 text-sm"  value="{{$productApi->provider_product_name}}" name="panel_api_product_name[]"  />
+                                <input type="text" readonly class="ti-form-input border-none p-0 text-sm"  value="{{$productApi->provider_product_name}}" name="panel_api_product_name[]"  />
                                 <input type="hidden" value="{{$productApi->provider_product_id}}" name="panel_api_product_id[]"  />
                               </td>
                               <td>
                                 <input type="number" name="panel_api_for_quantity[]" class="my-auto ti-form-input p-2 text-sm for_qty_xwith panel_api_for_quantity" value="{{$productApi->panel_api_for_quantity}}" />
                               </td>
                               <td>
-                                <input type="text" readonly class="border-none p-0 text-sm panel_api_price panel_api_price_show" value="{{$productApi->price * $productApi->panel_api_for_quantity}}"  />
+                                <input type="text" readonly class="ti-form-input border-none p-0 text-sm panel_api_price panel_api_price_show" value="{{$productApi->price * $productApi->panel_api_for_quantity}}"  />
                                 <input type="hidden" readonly class="border-none p-0 text-sm panel_api_price panel_api_price_def" value="{{$productApi->price}}" name="panel_api_price[]"  />
                               </td>
                               <td><input type="hidden" value="{{$productApi->available}}" class="panel_api_available" name="panel_api_available[]"/> <span class="w-4 h-4 bg-{{$productApi->available ? 'success' : 'danger'}} panel_api_available_bg rounded-full block"></span></td>

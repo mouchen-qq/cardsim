@@ -474,10 +474,14 @@
                   
                   if (response.msg == 'success') {
                     if (response.data != '') {
+                      var qty = _this.closest('tr').find('.panel_api_for_quantity').val();
                       var arr = response.data;
                       var price = arr.price;
                       var available = arr.available;
-                      _this.closest('tr').find('.panel_api_price').val(price);
+                      var newP = price * Number(qty);
+                      
+                      _this.closest('tr').find('.panel_api_price_show').val(newP.toFixed(7));
+                      _this.closest('tr').find('.panel_api_price_def').val(price);
                       _this.closest('tr').find('.panel_api_available').val(available ? '1' : '0');
                       _this.closest('tr').find('.panel_api_available_bg').removeClass('bg-success bg-danger').addClass(available ? 'bg-success' : 'bg-danger');
 

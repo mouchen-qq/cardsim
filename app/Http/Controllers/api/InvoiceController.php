@@ -44,6 +44,7 @@ class InvoiceController extends Controller
                 'image' => $transaction->image_url,
                 'status' => $transaction->status,
                 'notes' => $transaction->notes,
+                'reason' => $transaction->status == 'reject' ? $transaction->reason : '',
                 'created_at' => $transaction->created_at->format('Y-m-d H:i:s')
             ];
     });
