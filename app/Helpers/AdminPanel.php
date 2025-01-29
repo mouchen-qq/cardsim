@@ -713,9 +713,9 @@ class AdminPanel {
                                         <div class="mb-2 "><span class="text-xs font-semibold">ملاحضات : </span>'. $item->notes .'</div>
                                         ';
                                         if (!empty($item->reason) && $item->status == 'reject') {
-                                            $return = '<div class="mb-2 "><span class="text-xs font-semibold">سبب الرفض : </span>'. $item->reason .'</div>';
+                                            $return .= '<div class="mb-2 "><span class="text-xs font-semibold">سبب الرفض : </span>'. $item->reason .'</div>';
                                         }
-                                        $return = '<div class="mb-2 "><span class="text-xs font-semibold">تاريخ الطلب : </span>'. $item->created_at->format('Y/m/d') .' - '. $item->created_at->isoFormat('h:mm a') .'</div>
+                                        $return .= '<div class="mb-2 "><span class="text-xs font-semibold">تاريخ الطلب : </span>'. $item->created_at->format('Y/m/d') .' - '. $item->created_at->isoFormat('h:mm a') .'</div>
 
                                     </div>
                                 </div>
