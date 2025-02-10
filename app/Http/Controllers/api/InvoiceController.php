@@ -98,7 +98,7 @@ class InvoiceController extends Controller
 
             return [
                 'id' => $currency->id,
-                'short' => $currency->name,
+                'name' => $currency->name,
                 'short' => $currency->short,
                 'code' => $currency->code,
                 'exchange_rate' => $currency->exchange_rate
