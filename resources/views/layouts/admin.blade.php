@@ -76,7 +76,7 @@
 </div>
     
 <div id="responsive-overlay"></div>
-        
+         
 <!-- Simplebar JS -->
 <script src="{{asset('assets/js/popper.min.js')}}"></script>
 <script src="{{asset('assets/js/defaultmenu.js')}}"></script>
