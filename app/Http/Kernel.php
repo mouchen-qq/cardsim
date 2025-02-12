@@ -42,6 +42,7 @@ class Kernel extends HttpKernel
             // \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
             \Illuminate\Routing\Middleware\ThrottleRequests::class.':api',
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            \Illuminate\Session\Middleware\StartSession::class,
         ],
     ];
 
@@ -73,5 +74,6 @@ class Kernel extends HttpKernel
         'api.token' => \App\Http\Middleware\ApiTokenStatus::class,
         'G2fa' => \App\Http\Middleware\CheckGoogle2FA::class,
         'api.dist' => \App\Http\Middleware\Api\CheckDist::class,
+        'api.g2fa' => \App\Http\Middleware\Api\Google2fa::class,
     ];
 }

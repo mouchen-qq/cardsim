@@ -32,19 +32,26 @@ Route::post('/forget-password', 'api\UserController@forgetPassword')->name('pass
 
 Route::post('/login/google', 'SocialiteLoginController@api_google_login');
 
-Route::group(['middleware' => 'auth:sanctum'], function () {
+//catgeories
+Route::get('/categories', 'api\CategoryController@index');
+
+//companies
+Route::get('/companies', 'api\CompanyController@index');
+
+Route::post('/enter-google-code', 'api\UserController@submitGoogleVerify')->middleware(['auth:sanctum']);
+
+Route::middleware(['auth:sanctum','api.g2fa'])->group(function () {
     Route::get('/me', 'api\UserController@me');
     Route::post('/logout', 'api\UserController@logout');
+    Route::post('/delete-account', 'api\UserController@softDelete')->name('softDelete');
+    Route::get('/notifications', 'api\UserController@notifications');
+    Route::post('/enable-2fa-google', 'api\UserController@enable2FASecret');
+    Route::post('/update-device-token', 'api\UserController@updateDeviceToken');
+
     //user log
     Route::get('/user-logs', 'api\UserController@user_logs');
     Route::get('/distributors', 'api\UserController@distributors');
     
-    //catgeories
-    Route::get('/categories', 'api\CategoryController@index');
-
-    //companies
-    Route::get('/companies', 'api\CompanyController@index');
-
     //products
     Route::get('/products/{companyId}', 'api\ProductController@index');
 

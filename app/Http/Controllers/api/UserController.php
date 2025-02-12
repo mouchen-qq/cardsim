@@ -263,5 +263,127 @@ class UserController extends Controller
         }
         
     }
- 
+
+    public function softDelete(Request $request)
+    {
+        $user = $request->user();
+
+        $user->delete();
+
+        $user->tokens()->delete();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'تم حذف الحساب وتسجيل الخروج'
+        ]);
+    }
+
+    public function notifications(Request $request)
+    {
+        $user = $request->user();
+
+        $perPage = $request->perPage ?? 10;
+
+       return $user->Notifications()->latest()->paginate($perPage);
+    }
+
+    public function submitGoogleVerify(Request $request)
+    {
+        $user = $request->user();
+        
+        $clientIp = $request->header('X-Client-IP');
+
+        if (empty($clientIp)) {
+            return response()->json([
+                'status' => false,
+                'message' => 'make X-Client-IP on the header'
+            ], 422);
+        }
+
+        $request->validate([
+            'insert_code' => 'required|string',
+        ]);
+
+        $google2fa = app('pragmarx.google2fa');
+
+        $valid = $google2fa->verifyKey($user->google2fa_secret, $request->insert_code);
+
+        if ($valid) {
+            $request->session()->put('2fa_authenticated', true);
+
+            AuthLog::create([
+                'user_id' => $user->id,
+                'ip_address' => $clientIp,
+                'user_agent' => 'from api',
+                'login_at' => now(),
+            ]);
+
+            
+            return response()->json([
+                'status' => true,
+                'message' => 'تم تسجيل الرمز بنجاح'
+            ]);
+
+        } else {
+            return response()->json([
+                'status' => false,
+                'message' => 'يرجى إدخال رمز صحيح'
+            ], 422);
+        }
+    }
+
+    public function enable2FASecret(Request $request)
+    {
+        $request->validate([
+            'google2fa_secret' => 'required|string',
+            'insert_code' => 'required|string'
+        ]);
+
+        $user = $request->user();
+
+        $google2fa = app('pragmarx.google2fa');
+        
+        $valid = $google2fa->verifyKey($request->google2fa_secret, $request->insert_code);
+        
+        if ($valid) {
+
+            $user->update([
+                'googlefactor' => '1',
+                'google2fa_secret' => $request->google2fa_secret,
+            ]);
+
+            $request->session()->put('2fa_authenticated', true);    
+
+            return response()->json([
+                'status' => true,
+                'message' => 'تم تفعيل المصادقة عبر جوجل'
+            ]);
+
+        } else {
+            return response()->json([
+                'status' => true,
+                'message' => 'يرجى إدخال رمز صحيح'
+            ], 422);
+        }
+
+    }
+
+    public function updateDeviceToken(Request $request) {
+
+        $request->validate([
+            'device_token' => 'required|string'
+        ]);
+    
+        $user = $request->user();
+
+        $user->update([
+            'device_token' => $request->device_token
+        ]);
+    
+        return response()->json([
+            'status' => true,
+            'message' => 'تم تحديت رمز المستخدم'
+        ]);
+    }
+
 }
