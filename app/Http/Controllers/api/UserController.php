@@ -291,14 +291,7 @@ class UserController extends Controller
     {
         $user = $request->user();
         
-        $clientIp = $request->header('X-Client-IP');
-
-        if (empty($clientIp)) {
-            return response()->json([
-                'status' => false,
-                'message' => 'make X-Client-IP on the header'
-            ], 422);
-        }
+        $clientIp = $this->getIp();
 
         $request->validate([
             'insert_code' => 'required|string',
@@ -384,6 +377,20 @@ class UserController extends Controller
             'status' => true,
             'message' => 'تم تحديت رمز المستخدم'
         ]);
+    }
+
+    public function getIp(){
+        foreach (array('HTTP_CLIENT_IP', 'HTTP_X_FORWARDED_FOR', 'HTTP_X_FORWARDED', 'HTTP_X_CLUSTER_CLIENT_IP', 'HTTP_FORWARDED_FOR', 'HTTP_FORWARDED', 'REMOTE_ADDR') as $key){
+            if (array_key_exists($key, $_SERVER) === true){
+                foreach (explode(',', $_SERVER[$key]) as $ip){
+                    $ip = trim($ip); 
+                    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false){
+                        return $ip;
+                    }
+                }
+            }
+        }
+        return request()->ip(); 
     }
 
 }
