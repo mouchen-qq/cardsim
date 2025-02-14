@@ -40,6 +40,7 @@ Route::get('/companies', 'api\CompanyController@index');
 
 Route::post('/enter-google-code', 'api\UserController@submitGoogleVerify')->middleware(['auth:sanctum']);
 
+Route::get('/settings', 'api\SettingController@index');
 Route::middleware(['auth:sanctum','api.g2fa'])->group(function () {
     Route::get('/me', 'api\UserController@me');
     Route::post('/logout', 'api\UserController@logout');
@@ -87,7 +88,6 @@ Route::middleware(['auth:sanctum','api.g2fa'])->group(function () {
     });
 
     //settings
-    Route::get('/settings', 'api\SettingController@index');
 });
 //Info apis
 Route::get('/levels-info', 'api\SettingController@levels_info');
