@@ -345,6 +345,13 @@ class UserController extends Controller
             ]);
 
             $request->session()->put('2fa_authenticated', true);    
+            $clientIp = $this->getIp();
+            AuthLog::create([
+                'user_id' => $user->id,
+                'ip_address' => $clientIp,
+                'user_agent' => 'from api',
+                'login_at' => now(),
+            ]);
 
             return response()->json([
                 'status' => true,

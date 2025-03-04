@@ -29,7 +29,7 @@ class Google2fa
 
             $checkip = AuthLog::where('user_id', $user->id)->where('ip_address', $clientIp)->first();
 
-            if (!$request->session()->has('2fa_authenticated') || is_null($checkip)) {
+            if (is_null($checkip)) {
 
                 return response()->json([
                     'status' => false,
