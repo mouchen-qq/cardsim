@@ -268,7 +268,9 @@ class UserController extends Controller
     {
         $user = $request->user();
 
-        $user->delete();
+        $user->update([
+            'status' => 'inactive'
+        ]);
 
         $user->tokens()->delete();
 
@@ -393,4 +395,23 @@ class UserController extends Controller
         return request()->ip(); 
     }
 
+    public function updateUserInfo(Request $request)
+    {
+        $request->validate([
+            'phone' => 'required',
+        ]);
+
+        $user = $request->user();
+
+        $user->update([
+            'phone' => $request->phone,
+            'google_2fa' => $request->google_2fa == false ? 0 : $user->googlefactor,
+        ]);
+
+        return response()->json([
+            'status' => true,
+            'message' => 'تم تحديت بيانات المستخدم'
+        ]);
+
+    }
 }

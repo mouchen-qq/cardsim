@@ -28,7 +28,7 @@ class ProductController extends Controller
                 $status = 'active';
                 if ($product->visibility != 'active') {
                     $status = 'inactive';
-                }elseif ($product->company->type == 'cards' && $product->productcards->where('status','new')->count() == 0) {
+                }elseif ($product->type == 'cards' && $product->productcards->where('status','new')->count() == 0) {
                     $status = 'inactive';
                 }
                 

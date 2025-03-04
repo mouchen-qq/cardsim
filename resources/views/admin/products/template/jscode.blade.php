@@ -329,7 +329,7 @@
           var sale_price = parseFloat($(this).val()) || 0;
           var for_quantity = parseFloat($('.for_quantity').val()) || 1;
           $('.sale_price').closest('.space-y-2').find('.show_for_quantity_price').val(fix_number(sale_price / for_quantity));
-          $('.sale_price').val(fix_number(sale_price));
+          //$('.sale_price').val(fix_number(sale_price));
     });
     $("html").on('change keyup','.profit_rate,.cost_price,.for_quantity', function() {
       CalcSalePrice();
