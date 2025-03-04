@@ -58,14 +58,11 @@ class UserController extends Controller
             'password' => 'required',
         ]);
         
-        $user = User::where('email', $request->email)
+        $user = User::where('email', $request->email)->where('status','active')
                     ->first();
 
         if (!$user || !Hash::check($request->password, $user->password)) {
             return response()->json(['message' => 'No authenticated user'], 401);
-        }
-        if ($user->status != 'active') {
-            return response()->json(['message' => 'Account inactive'], 403);
         }
 
         return response()->json([
