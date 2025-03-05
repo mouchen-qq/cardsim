@@ -204,6 +204,7 @@ class ApiCheckoutOrder
                 $ret['msg'] = 'warning';
     
                 $ret['message'] = $msg;
+                $ret['message_ar'] = $msg;
                 
                 return response()->json($ret);
             }

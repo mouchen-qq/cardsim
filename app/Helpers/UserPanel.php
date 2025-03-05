@@ -35,7 +35,7 @@ class UserPanel
                         $user_price = sale_price($value,$user);
                         
                         if ($key == 0) {
-                            $temptotal = $data->enable_qty == 'on' ? ($data->minimum * sale_price($value,$user)) : sale_price($value,$user);
+                            $temptotal = $data->enable_qty == 'on' ? ($value->minimum * sale_price($value,$user)) : sale_price($value,$user);
                         }
                         if ($value->cities_visibility == 'all' || ($value->cities_visibility == 'only_for' && in_array($user->city,$value->selected_cities)) || ($value->cities_visibility == 'all_except' && !in_array($user->city,$value->selected_cities)) ) {
                             $return .= '<div class="relative">';
@@ -96,14 +96,14 @@ class UserPanel
                             $return .= '<div class="quantity my-5">
                             <div class="md:flex justify-center">
                                 <div class="md:ml-5">
-                                    <label for="quantity" class="dark:text-gray-200 block mb-2 text-sm text-right font-medium text-rose-500"><span class="">أقل كمية '. $data->minimum .'</span> - <span>أقصى كمية '. $data->maximum .'</span></label>
+                                    <label for="quantity" class="dark:text-gray-200 block mb-2 text-sm text-right font-medium text-rose-500"><span class="">أقل كمية '. $value->minimum .'</span> - <span>أقصى كمية '. $value->maximum .'</span></label>
                                     <span class="flex" title="يمكنك أيضا كتابة الكمية">
                                         <button class="bg-indigo-500 hover:opacity-80 minus px-2" type="button" >
                                             <svg class="w-6 text-gray-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M18 12H6"></path>
                                             </svg>
                                         </button>
-                                        <input style="direction: ltr;" id="quantity_dashboard" name="quantity" type="number" class="checkout_quantity md:w-28 w-full outline-none bg-indigo-500 text-center text-white text-md block p-2.5 " name="quantity" value="'.$data->minimum.'" min="'. $data->minimum .'" max="'. $data->maximum .'" step="1" placeholder="" inputmode="numeric" autocomplete="off">
+                                        <input style="direction: ltr;" id="quantity_dashboard" name="quantity" type="number" class="checkout_quantity md:w-28 w-full outline-none bg-indigo-500 text-center text-white text-md block p-2.5 " name="quantity" value="'.$value->minimum.'" min="'. $value->minimum .'" max="'. $value->maximum .'" step="1" placeholder="" inputmode="numeric" autocomplete="off">
                                         <button class="bg-indigo-500 hover:opacity-80 plus px-2" type="button">
                                             <svg class="w-6 text-gray-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6"></path>
