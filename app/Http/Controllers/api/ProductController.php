@@ -37,8 +37,8 @@ class ProductController extends Controller
                     'name' => $product->name,
                     'price' => fix_number(sale_price($product,$user)),
                     'quantite' => $product->company->enable_qty == 'on' ? [
-                        'min' => $product->minimum,
-                        'max' => $product->maximum,
+                        'min' => $product->company->minimum,
+                        'max' => $product->company->maximum,
                     ] : null,
                     'field' => $product->company->enable_field == 'on' ? [
                         'name' => $product->company->custom_field,
