@@ -49,6 +49,7 @@ Route::middleware(['auth:sanctum','api.g2fa'])->group(function () {
     Route::post('/enable-2fa-google', 'api\UserController@enable2FASecret');
     Route::post('/update-device-token', 'api\UserController@updateDeviceToken');
     Route::post('/update-user-info', 'api\UserController@updateUserInfo');
+    Route::post('/update-user-password', 'Api\UserController@updatePassword');
 
     //user log
     Route::get('/user-logs', 'api\UserController@user_logs');

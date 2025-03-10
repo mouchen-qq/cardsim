@@ -418,4 +418,37 @@ class UserController extends Controller
         ]);
 
     }
+
+    public function updatePassword(Request $request)
+    {
+        $request->validate([
+            'old_password' => 'required',
+            'new_password' => 'required|confirmed',
+        ]);
+        
+        $user = $request->user();
+
+        if(!Hash::check($request->old_password, $user->password)){
+            return response()->json(
+                [
+                    'message' => __('Old password does not match'),
+                    'message_ar' => 'كلمة السر غير متطابقة',
+                    'success' => false
+                ],
+                400
+            );
+        }
+
+        $user->update([
+            'password' => Hash::make($request->new_password),    
+            'remember_token' => null
+        ]);
+
+        return response()->json([
+            'message' => 'User info updated',
+            'success' => true,
+            'message_ar' => 'تم تحديت كلمة السر',
+        ]);
+
+    }
 }

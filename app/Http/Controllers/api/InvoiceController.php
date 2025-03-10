@@ -9,6 +9,7 @@ use App\Models\Transactions;
 use App\Models\Vouchers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Log;
 
 class InvoiceController extends Controller
 { 
@@ -190,6 +191,8 @@ class InvoiceController extends Controller
         $request->validate([
             'code' => 'required',
         ]);
+
+        Log::info($request->code);
 
         $card = Vouchers::where('code',$request->code)->where('status','new')->first();
         $user = $request->user();
