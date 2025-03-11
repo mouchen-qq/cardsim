@@ -444,6 +444,8 @@ class UserController extends Controller
             'remember_token' => null
         ]);
 
+        $user->currentAccessToken()->delete();
+        
         return response()->json([
             'message' => 'User info updated',
             'success' => true,
