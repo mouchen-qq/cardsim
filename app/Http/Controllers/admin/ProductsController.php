@@ -18,6 +18,7 @@ use Illuminate\Http\Request;
 use App\Helpers\AdminPanel;
 use App\Http\Controllers\Controller;
 use App\Models\ApiProvider;
+use App\Models\ApiSyncLogs;
 use App\Models\ProductApi;
 use App\Models\ProductLevels;
 use Closure;
@@ -514,6 +515,15 @@ class ProductsController extends Controller
             return response()->json(['msg' => 'success', 'message' => 'تم تحديت البيانات', 'data' => $filteredArray]);
         }
         return response()->json(['msg' => 'danger', 'message' => 'لم يتم إيجاد المنتج']);
+    }
+
+    public function product_synclogs(Request $request) {
+        $apisynclogs = ApiSyncLogs::query();
+
+        $empty_filter =false;
+
+        $apisynclogs = $apisynclogs->latest()->paginate(20);
+        return view('admin.products.synclog',compact('apisynclogs'));
     }
 
 }
