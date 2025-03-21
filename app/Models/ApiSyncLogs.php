@@ -18,12 +18,15 @@ class ApiSyncLogs extends Model
      protected $table = 'api_sync_logs';
 
      protected $fillable = [
-         'api_provider',
-         'product_name',
-         'price_before',
-         'price_after',
-         'status_before',
-         'status_after'
+         'product_id',
+         'content'
      ];
+
+     public function product()
+     {
+ 
+         return $this->belongsTo(Products::class, 'product_id', 'id');
+ 
+     }
 
 }
