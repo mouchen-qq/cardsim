@@ -22,10 +22,8 @@
               <table class="ti-custom-table ti-custom-table-head pt-3">
                 <thead>
                   <tr>
-                    <th scope="col">اسم المزود</th>
-                    <th scope="col">اسم المنتج</th>
-                    <th scope="col">السعر</th>
-                    <th scope="col">الحالة</th>
+                    <th scope="col">المنتج</th>
+                    <th scope="col">اسنتج</th>
                     <th scope="col">تحديت بتاريخ</th>
                   </tr>
                 </thead>
@@ -33,25 +31,29 @@
                   @if (count($apisynclogs) > 0)
                       @foreach ($apisynclogs as $item)
                      
-                          <tr>
-                            <td> {{$item->api_provider}} </td>
-                            <td>{{$item->product_name}}</td>
-                            <td>{!! 'قبل : ' . $item->price_before . '<br>بعد : ' . $item->price_after !!}</td>
-                            <td>
-                                <span>قبل : {!! $item->status_before == 'active' ? '<b class="text-success">شغال</b>' : '<b class="text-danger">متوقف</b>' !!}</span><br>
-                                <span>بعد : {!! $item->status_after == 'active' ? '<b class="text-success">شغال</b>' : '<b class="text-danger">متوقف</b>' !!}</span>
-                            </td>
+                         <tr>
+                            <td>المنتج</td>
+                            <td>{{$item->product->name ?? ''}}</td>
+                         </tr>
+                         <tr>
+                            <td>العمليات</td>
+                            <td>{!! nl2br(e($item->content)) !!}</td>
+                         </tr>
+                         <tr>
+                            <td>بتاريخ</td>
                             <td>{{$item->created_at}}</td>
-                            
-                          </tr>
+                         </tr>
                       @endforeach
-                @else
+                @else 
                           <tr>
                             <td colspan="5" class="text-center"> لايوجد بيانات لعرضها</td>
                           </tr>
                   @endif
                 </tbody>
               </table>
+              <div class="py-5 px-4">
+                {{ $apisynclogs->appends($_GET)->links() }}
+              </div>
             </div>
           </div>
         </div>

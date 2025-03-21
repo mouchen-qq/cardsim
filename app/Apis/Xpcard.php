@@ -80,7 +80,7 @@ class Xpcard
           //get data we need 
           $api_order_id = $response['order_id'] ?? '';
           $api_order_status = $response['result'] ?? '';
-          $api_data = '';
+          $api_data = $response['order_data'] ?? '';
           
           $status = $this->mapApiOrderStatus($api_order_status);    
       

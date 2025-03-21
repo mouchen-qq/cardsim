@@ -61,6 +61,9 @@
                         @can('productdata', App\Models\Products::class)
                         <li class="slide"><a href="{{route('admin.productsdata.index')}}" class="side-menu__item">بيانات المنتجات</a></li>
                         @endcan
+                        @can('productauto', App\Models\Products::class)
+                          <li class="slide"><a href="{{route('admin.product_synclogs')}}" class="side-menu__item">سجل مزامنة المنتجات</a></li>
+                        @endcan
                         @can('view-any', App\Models\Cities::class)
                         <li class="slide"><a href="{{route('admin.cities.index')}}" class="side-menu__item">المناطق</a></li>
                         @endcan

@@ -23,8 +23,6 @@ class Google2fa
 
         $clientIp = $this->getIp();
 
-        Log::info($clientIp);
-
         if ($user->googlefactor == 1) {
 
             $checkip = AuthLog::where('user_id', $user->id)->where('ip_address', $clientIp)->first();
