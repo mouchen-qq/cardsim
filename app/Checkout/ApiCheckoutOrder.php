@@ -129,7 +129,7 @@ class ApiCheckoutOrder
             'status' => $status,
             'dist_id' => $user->distributor,
             'field_name' => $request->field_name,
-            'by_api' => $request->by_mobile ? 'mobile' : 'api',
+            'by_api' => $request->by_mobile ? 'mobile' : 'yes',
             'type' => $product->type,
             'provider_api' => $product->selected_api
         ]);
