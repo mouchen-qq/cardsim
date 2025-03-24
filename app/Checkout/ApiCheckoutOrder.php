@@ -10,6 +10,7 @@ use App\Apis\Helper\ApiTrait;
 use App\Apis\SmsProviders;
 use App\Models\ApiProvider;
 use App\Models\OrderItem;
+use Carbon\Carbon;
 
 class ApiCheckoutOrder
 {
@@ -98,7 +99,7 @@ class ApiCheckoutOrder
         $prevBalance = $user->balance; 
         $newBalance = $prevBalance - $order_total; 
         $status = 'processing';
-        $checking = Orders::where('user_id','=', Auth::id())
+        $checking = Orders::where('user_id','=', $user->id)
                 ->where('price','=', $product_price)
                 ->where('total','=', $order_total)
                 ->where('product_id','=', $product->id)
