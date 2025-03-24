@@ -110,6 +110,8 @@ class OrderController extends Controller
             
             return response()->json($ret);
         }
+        
+        $request->merge(['by_mobile' => true]);
 
         return $checkout->api_checkout($request,$user,$product);
         

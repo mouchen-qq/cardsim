@@ -34,6 +34,7 @@ class UserController extends Controller
         ]);
 
         if ($user) {
+            $user->markEmailAsVerified();
             AuthLog::create([
                 'user_id' => $user->id,
                 'ip_address' => get_user_ip(),
@@ -444,7 +445,7 @@ class UserController extends Controller
             'remember_token' => null
         ]);
 
-        $user->currentAccessToken()->delete();
+        $user->tokens()->delete();
         
         return response()->json([
             'message' => 'User info updated',

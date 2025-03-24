@@ -45,7 +45,7 @@ class ApiCheckoutOrder
             $ret['status'] = 'error';
 
             $ret['message'] = $msg;
-            $ret['message_ar'] = $msg_ar;
+            $ret['message_ar'] = $msg_ar; 
 
             return response()->json($ret);
         }
@@ -98,7 +98,22 @@ class ApiCheckoutOrder
         $prevBalance = $user->balance; 
         $newBalance = $prevBalance - $order_total; 
         $status = 'processing';
-
+        $checking = Orders::where('user_id','=', Auth::id())
+                ->where('price','=', $product_price)
+                ->where('total','=', $order_total)
+                ->where('product_id','=', $product->id)
+                ->where('created_at', '>=', Carbon::now()->subSecond(10)->toDateTimeString())->first();
+            
+        if ($checking) {
+            
+                $msg = 'يرجى الإنتضار 10 تواني لعمل طلب أخر';    
+                $ret['msg'] = 'warning';
+    
+                $ret['message'] = $msg;
+                $ret['message_ar'] = $msg;
+                
+                return response()->json($ret);
+        }
 
         $order = Orders::create([
             'user_id' => $user->id,
@@ -114,7 +129,7 @@ class ApiCheckoutOrder
             'status' => $status,
             'dist_id' => $user->distributor,
             'field_name' => $request->field_name,
-            'by_api' => 'yes',
+            'by_api' => $request->by_mobile ? 'mobile' : 'api',
             'type' => $product->type,
             'provider_api' => $product->selected_api
         ]);

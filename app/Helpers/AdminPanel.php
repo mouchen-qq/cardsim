@@ -19,8 +19,13 @@ class AdminPanel {
                             <div class="">
                                 <input style="border: 1px solid #6366f1" type="checkbox" class="ti-form-checkbox mt-0.5 note_checkbox" value="'.$item->id .'">
                             </div>
-                            <div class="order-tracking">
-                                <span class="">'. ($item->by_api == 'yes' ? '<b class="bg-success w-2 h-2 rounded-full mr-1" style=" display: inline-block;"></b>' : '') .' #'.(!empty($item->tracking) ? $item->tracking : $item->id).' </span><br>
+                            <div class="order-tracking"><div class="flex items-center gap-1 justify-center">';
+                            if ($item->by_api == 'api') {
+                                $return .= '<span class="bg-green-500 w-2 h-2 rounded-full" style=" display: inline-block;"></span>';
+                            }elseif ($item->by_api == 'mobile') {
+                                $return .= '<span style=" display: inline-block;"><svg class="w-4 h-4" data-slot="icon" fill="none" stroke-width="1.5" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"></path> </svg></span>';
+                            }
+                            $return .= '<span class="">#'.(!empty($item->tracking) ? $item->tracking : $item->id).' </span></div>
                                 <span class="text-gray-500">'.($item->type == 'manually' ? 'تعامل يدوي' : ($item->type == 'apis' ? 'API' : ($item->type == 'numbers' ? 'أرقام' : ($item->type == 'cards' ? 'قسائم' : '')))).' </span><br>
                             </div>
                             <div class="order-tracking">
