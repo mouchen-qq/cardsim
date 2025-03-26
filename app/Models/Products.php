@@ -43,6 +43,11 @@ class Products extends Model
         'for_quantity',
         'automatic_choose_lowest_price',
         'enable_stock',
+        'enable_sync',
+        'automatic_every',
+        'automatic_price_update',
+        'automatic_status_update',
+        'last_sync',
         'stock'
 
     ];
