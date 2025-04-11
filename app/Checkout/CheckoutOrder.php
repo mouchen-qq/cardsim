@@ -291,12 +291,19 @@ class CheckoutOrder
                     ]);
                 }
                 
-                  if ($status == 'completed') {
+                if ($status == 'completed') {
                     $user->update([
                         'level_score' => $user->level_score + $order->total
                     ]);
                     $user->upgradeLevel();
                 }    
+
+                if ($status == 'reject') {
+                    $user->update([
+                        'balance' => $user->balance + $order->total
+                    ]);
+                }
+
                 $msg = '';
         
                 $ret['msg'] = 'success';
