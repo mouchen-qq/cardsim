@@ -55,6 +55,29 @@ class A2zProviders
         });
     }
 
+     /**
+     * Get list of products from the API
+     *
+     * @return array
+     */
+    public function getProduct($id): array
+    {
+        return $this->makeRequest('products?products_id='.$id, 'GET', [], false, function ($response) {
+            if (!is_array($response)) {
+                return [];
+            }
+
+            return array_map(function ($product) {
+                return [ 
+                    'id' => $product['id'] ?? null,
+                    'name' => ($product['name'] ?? '') . ' - ' . ($product['category_name'] ?? '') ?? 'بدون إسم',
+                    'price' => $product['price'] ?? 0,
+                    'available' => $product['available'] ?? true,
+                ];
+            }, $response);
+        });
+    }
+
     /**
      * Create a new order in the API
      *

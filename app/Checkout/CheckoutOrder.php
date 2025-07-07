@@ -181,7 +181,7 @@ class CheckoutOrder
                 $blacklist_reason = '';
                 
                 $fetch_blacklist_user = Blackuser::where('user_id',$request->custom_field)->first();
-                if (!empty($fetch_blacklist_user)) {
+                if ($fetch_blacklist_user !== null) {
                         $blacklist = true;
                         $blacklist_reason = $fetch_blacklist_user->user_note;
                     }

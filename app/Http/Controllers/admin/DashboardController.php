@@ -74,34 +74,33 @@ class DashboardController extends Controller
     }
 
     public function charts(Request $request){
-        $orders = Orders::select('id','profit', 'total','dist_profit' , 'created_at')->where('status','completed');
-        if ($request->value == 'today') {
+        $orders = Orders::select('id', 'profit', 'total', 'dist_profit', 'created_at')
+                    ->where('status', 'completed');
 
-            $orders->whereBetween('created_at', [Carbon::now()->startOfDay(), Carbon::now()->endOfDay()]);
+    if ($request->value == 'today') {
+        $orders->whereBetween('created_at', [Carbon::now()->startOfDay(), Carbon::now()->endOfDay()]);
+    } elseif ($request->value == 'yesterday') { // Corrected typo: 'yestrday' to 'yesterday'
+        $orders->whereDate('created_at', Carbon::yesterday()); // Using Carbon::yesterday() is cleaner
+    } elseif ($request->value == 'this_week') {
+        $orders->whereBetween('created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]);
+    } elseif ($request->value == 'this_month') {
+        $orders->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
+    } elseif ($request->value == 'last_month') {
+        $lastMonth = Carbon::now()->subMonth();
+        $orders->whereMonth('created_at', $lastMonth->month)
+               ->whereYear('created_at', $lastMonth->year);
+    } elseif ($request->value == 'this_year') {
+        $orders->whereBetween('created_at', [Carbon::now()->startOfYear(), Carbon::now()->endOfYear()]);
+    }
 
-        }elseif ($request->value == 'yestrday') {
-            $yesterday = date("Y-m-d", strtotime( '-1 days' ) );
-            $orders->whereDate('created_at', $yesterday )->get();
+    // You should only call `get()` or `sum()` once, at the very end,
+    // after all conditions have been applied to the query builder.
+    // The sum methods automatically execute the query.
 
-        }elseif ($request->value == 'this_week') {
+    $data['total'] = $orders->sum('total');
+    $data['profit'] = $orders->sum('profit');
+    $data['dist_profit'] = $orders->sum('dist_profit');
 
-            $orders->whereBetween('created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]);
-
-        }elseif ($request->value == 'this_month') {
-
-            $orders->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
-
-        }elseif ($request->value == 'last_month') {
-
-            $orders->whereMonth('created_at', '=', Carbon::now()->subMonth()->month);
-
-        }elseif ($request->value == 'this_year') {
-
-            $orders->whereBetween('created_at', [Carbon::now()->startOfYear(), Carbon::now()->endOfYear()]);
-        }
-        $data['total'] = $orders->sum('total');
-        $data['profit'] = $orders->sum('profit');
-        $data['dist_profit'] = $orders->sum('dist_profit');
-        return response()->json($data);
+    return response()->json($data);
     }
 }

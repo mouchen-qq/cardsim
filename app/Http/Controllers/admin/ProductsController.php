@@ -498,18 +498,25 @@ class ProductsController extends Controller
         if (!$apiProvider) {
             return response()->json(['msg' => 'danger', 'message' => ' لم يتم ايجاد المزود ' . $request->provider_name]);
         }
+        
         $api = ApiConfig::initializeApi($apiProvider);
         if (!$api) {
             return response()->json(['msg' => 'danger', 'message' => 'حصل خطأ فالإتصال بالمزود']);
         }
-        $products_json = $api->getProducts();
-
         $provider_id = $request->provider_product_id;
+        if ($apiProvider->type == "A2zProviders") {
+            $product_json = $api->getProduct($provider_id);
 
-        $filteredArray = array_filter($products_json, function($product) use ($provider_id) {
-            return $product['id'] == $provider_id;
-        });
-        $filteredArray = array_shift($filteredArray) ?? '';
+            $filteredArray = array_shift($product_json) ?? '';
+        }else{
+            $products_json = $api->getProducts();
+
+
+            $filteredArray = array_filter($products_json, function($product) use ($provider_id) {
+                return $product['id'] == $provider_id;
+            });
+            $filteredArray = array_shift($filteredArray) ?? '';
+        }
 
         if (!empty($filteredArray)) {
             return response()->json(['msg' => 'success', 'message' => 'تم تحديت البيانات', 'data' => $filteredArray]);
